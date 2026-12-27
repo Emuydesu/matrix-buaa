@@ -98,8 +98,3 @@ h1{font-size:19px}
 .alt{gap:4px}
 }
 @media(max-width:365px){.brand{display:none}.actions button{padding-inline:3px}}
-
-.report-row{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:10px 0 16px}
-.report-row small{color:#566a70;font-size:13px;line-height:1.6}
-.report-row button{font-size:14px;color:#873b27;border:1px solid #dab9ad;border-radius:8px;background:#fff;padding:6px 12px;line-height:1.5;cursor:pointer}
-.report-row button:hover,.report-row button:focus-visible{background:#fff5ed;border-color:#873b27}

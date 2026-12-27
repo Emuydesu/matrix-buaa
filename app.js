@@ -157,7 +157,6 @@ function explain(){
   const ok=pick===cur.a;
   const note=reading?'自主复习 · 未计分':(ok?'回答正确':'回答错误')+'　你的答案 '+pick;
   box.append(make('div',note+'　参考答案 '+cur.a,'result '+(reading?'':ok?'ok':'bad')));
-  addReportButton(box.querySelector('.result'),'daily/'+cur.i+(alt?'/alt':''),'日常练习 · 第 '+cur.num+' 题'+(alt?'（变式）':''),cur.topic);
   const lesson=make('div','','lesson');
   const summary=make('p',''); summary.append(fmt(cur.summary));
   lesson.append(make('b','知识点 · '+cur.topic),summary);
@@ -267,4 +266,3 @@ async function start(){
   rebuild();bind();$('app').hidden=false;filter(true);
 }
 start().catch(()=>warn('题库载入失败，请刷新页面。离线调试请通过本地 HTTP 服务打开。'));
-
