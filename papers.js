@@ -132,15 +132,7 @@
     if(scroll)window.scrollTo(0,0);
   }
   function fit(){
-    if(desk.hidden)return;
-    desk.querySelectorAll('.longmath').forEach(w=>w.replaceWith(w.firstChild));
-    desk.querySelectorAll('math,.pmat').forEach(m=>{
-      const parent=m.parentElement, css=getComputedStyle(parent);
-      const width=parent.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
-      if(Math.max(m.scrollWidth,m.getBoundingClientRect().width)>width-4){
-        const w=document.createElement('span');w.className='longmath';m.before(w);w.append(m);
-      }
-    });
+    if(!desk.hidden)formulaLayout.fit(desk);
   }
   function draw(){
     const q=paper.items[pos],a=store.answers[pos],tf=isAuto(q),scored=Number.isFinite(a.score);
@@ -212,6 +204,7 @@
         r.append('自评',s,b);
       }
     }
+    formulaLayout.format(el("prompt"),solution);
     stats();fit();
   }
   el('choose').onchange=()=>{whole();init(Number(el('choose').value))};
@@ -240,5 +233,6 @@
     if(!desk.hidden||modes.contains(e.target))e.stopImmediatePropagation();
   },true);
   window.addEventListener('resize',fit);
+  document.fonts?.ready.then(fit);
   switchMode(location.hash==='#papers');
 })();

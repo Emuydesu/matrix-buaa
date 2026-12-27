@@ -142,6 +142,7 @@ function paint(){
     b.className=(done||reading)?(cur.a.includes(k)?'ok':sel?'bad':''):sel?'on':'';
     return b;
   }));
+  formulaLayout.format($('stem'),$('opts'));
   $('go').disabled=reading||!pick;
 }
 function advance(){
@@ -166,6 +167,7 @@ function explain(){
   const review=make('details','');
   review.append(make('summary','一句话复盘'),fmt(cur.e));
   box.append(lesson,make('h2','解题过程'),steps,review);
+  formulaLayout.format(box);
   const links=make('div','','row');
   for(const id of cur.related||[]){
     const x=db.find(it=>it.i===id);
