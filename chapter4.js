@@ -1,33 +1,70 @@
 'use strict';
-// Chapter numbers are for navigation only. Grading and bookmarks use the daily ID.
-function chapterOnly(){return document.getElementById('ch4').checked}
-function questionNumber(question){return chapterOnly()?question.ch4:question.num}
-function setChapter(active){
-  document.getElementById('ch4').checked=active;
+// One daily ID may occur at several positions, even within a single chapter.
+const chapterNames=['全部章节','第一章','第二章','第三章','第四章'];
+const chapterLists=[[],[],[],[],[]];
+function chapterOnly(){return Number(document.getElementById('chapter').value)}
+function practiceScope(){return chapterLists[chapterOnly()]}
+function questionNumber(q){return q.chapterNumber ?? q.num}
+function slotLabel(slot){
+  const [c,n]=slot.split('-');
+  return chapterNames[c]+'第 '+n+' 题';
+}
+function chapterLabel(q){
+  const slots=q.slot?[q.slot]:q.slots||[];
+  return slots.map(slot=>' · '+slotLabel(slot)).join('');
+}
+function setChapter(c){
+  c=Number(c);
+  document.getElementById('chapter').value=String(c);
   const search=document.getElementById('search');
-  search.placeholder=active?'第四章题号、题干或考点':'日常题号、题干或考点';
-  if(location.hash==='#papers')return;
-  const hash=active?'#chapter4':'#practice';
-  if(hash!==location.hash && (active || location.hash==='#chapter4')){
+  search.placeholder=(c?chapterNames[c]:'日常')+'题号、题干或考点';
+  const hash=c?'#chapter'+c:'#practice';
+  if(hash!==location.hash && (c || /^#chapter[1-4]$/.test(location.hash))){
     try{history.replaceState(null,'',hash)}catch{}
   }
 }
 function setupChapter(refresh){
-  const toggle=document.getElementById('ch4');
-  setChapter(location.hash==='#chapter4');
-  toggle.onchange=()=>{
+  const picker=document.getElementById('chapter');
+  chapterLists[0]=db;
+  const versions=new Set(['3-25','3-52','3-66','3-70','3-79','3-80']);
+  for(const q of db){
+    for(const slot of q.slots||[]){
+      const [c,n]=slot.split('-').map(Number);
+      chapterLists[c].push({...q,slot,chapterNumber:n,defaultAlt:versions.has(slot)});
+    }
+  }
+  for(const [c,items] of chapterLists.entries()){
+    if(c)items.sort((a,b)=>a.chapterNumber-b.chapterNumber);
+    picker.add(new Option(chapterNames[c]+' · '+items.length+' 题',String(c)));
+  }
+  const fromHash=()=>Number(location.hash.match(/^#chapter([1-4])$/)?.[1]||0);
+  setChapter(fromHash());
+  picker.onchange=()=>{
     document.getElementById('search').value='';
-    setChapter(toggle.checked);
+    setChapter(chapterOnly());
     refresh();
   };
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#chapter4'&&!chapterOnly()){
-      toggle.checked=true;
-      toggle.onchange();
+    if(location.hash && location.hash!=='#practice' && !fromHash())return;
+    if(fromHash()!==chapterOnly()){
+      picker.value=String(fromHash());
+      picker.onchange();
     }
   });
 }
+
 function showChapterNotes(box,q){
+  const clarification={
+    '3-25':'本题与第 2 题交换了 A、B。正确表述为“初等因子全为一次”，按当前选项顺序判分。',
+    '3-38':'原记录与本章第 79 题判分相反。两者命题相同，下方反例说明均应判错。',
+    '3-87':'平台判对。满秩分解不唯一，下方反例说明等式与正规性并不等价。',
+    '1-21':'原题只写“投影”。沿 W₁ 投到 W₂ 得 (0,1,0)ᵀ。本练习明确为正交投影，故按 (1,1,0)ᵀ 判定。'
+  }[q.slot];
+  if(clarification){
+    const el=document.createElement('div');
+    el.className='ch-dispute';el.textContent=clarification;
+    box.querySelector('.result').after(el);
+  }
   if(!q.ch4)return;
   const notice={
     12:'平台原题判「错」。本题将等号左边的 x 修正为 ‖x‖ₚ，按修正后的公式判「对」。',

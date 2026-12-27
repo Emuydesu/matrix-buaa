@@ -59,7 +59,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   function entry(q,p){
     const exam=p&&matrixPapers[p.n],cat=exam?q.cat:q.g,topic=cat+' '+q.topic;
     const from=exam?'历年试卷':'日常练习';
-    const label=exam?exam.title+' · '+display(q):'雨X堂 · 日常第 '+q.num+' 题'+(q.ch4?' · 第四章第 '+q.ch4+' 题':'');
+    const label=exam?exam.title+' · '+display(q):'雨X堂 · 日常第 '+q.num+' 题'+chapterLabel(q);
     const type=exam?(q.type==='选择'?'单选':q.type):q.t;
     const tags=new Set([cat==='线性空间与子空间'?'线性空间':cat]);
     if(!exam&&/奇异值|谱范数|Frobenius 范数/.test(q.topic))tags.add('范数与奇异值');

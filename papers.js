@@ -266,7 +266,7 @@
     }
     window.scrollTo(0,0);
   }
-  normal.onclick=()=>{location.hash=chapterOnly()?'chapter4':'practice'};
+  normal.onclick=()=>{location.hash=chapterOnly()?'chapter'+chapterOnly():'practice'};
   exams.onclick=()=>{if(examView.hidden)location.hash='papers'};
   mixed.onclick=()=>{location.hash='mixed'};
   window.addEventListener('hashchange',switchMode);

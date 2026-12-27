@@ -42,11 +42,9 @@ function rebuild(){
   results=new Map(state.history.map(x=>[x.id,x.ok]));
 }
 function filter(resume=false,target=null){
-  const chapter=chapterOnly();
   const mode=$('mode').selectedIndex;
   const term=$('search').value.trim().toLowerCase();
-  list=db.filter(x=>{
-    if(chapter && !x.ch4)return false;
+  list=practiceScope().filter(x=>{
     if(mode===1 && results.has(x.i))return false;
     if(mode===2 && results.get(x.i)!==false)return false;
     if(mode===3 && !state.favorites.includes(x.i))return false;
@@ -54,9 +52,8 @@ function filter(resume=false,target=null){
     if($('topic').selectedIndex && x.g!==$('topic').value)return false;
     if(!term)return true;
     if(/^\d+$/.test(term))return questionNumber(x)===Number(term);
-    return [x.q,...x.o,x.topic,x.variant?.q].join(' ').toLowerCase().includes(term);
+    return [x.q,...x.o,x.topic,x.variant?.q,...(x.variant?.o||[])].join(' ').toLowerCase().includes(term);
   });
-  if(chapter)list.sort((a,b)=>a.ch4-b.ch4);
   if(random)for(let j=list.length-1;j>0;j--){
     const k=Math.floor(Math.random()*(j+1));
     [list[j],list[k]]=[list[k],list[j]];
@@ -65,7 +62,7 @@ function filter(resume=false,target=null){
   show(Math.max(0,list.findIndex(x=>x.i===id)));
 }
 function jump(id,alternate=false){
-  setChapter(false);
+  setChapter(0);
   for(const name of ['mode','type','topic'])$(name).selectedIndex=0;
   $('search').value='';
   filter(false,id);
@@ -75,7 +72,7 @@ function jump(id,alternate=false){
 function toTop(){document.querySelector('article').scrollIntoView({block:'start'})}
 function goTo(j){show(j);toTop()}
 function grid(){
-  const scope=chapterOnly()?db.filter(x=>x.ch4):db;
+  const scope=practiceScope();
   const answered=scope.filter(x=>results.has(x.i)).length;
   const right=scope.filter(x=>results.get(x.i)).length;
   $('count').textContent=answered+' / '+scope.length;
@@ -98,7 +95,7 @@ function grid(){
   const here=$('grid').querySelector('.here');
   if(here)$('grid').scrollTop+=here.getBoundingClientRect().top-$('grid').getBoundingClientRect().top-145;
 }
-function show(j,alternate=false){
+function show(j,alternate=list[j]?.defaultAlt){
   pos=j;
   const x=list[pos];
   alt=!!(x?.variant&&alternate);
@@ -120,7 +117,7 @@ function show(j,alternate=false){
   if(!cur){$('stem').textContent='没有符合条件的题目，请调整筛选条件。';return}
   state.last=cur.i;
   save();
-  $('tag').textContent=(chapterOnly()?'日常第 ':'第 ')+cur.num+' 题 · '+cur.t+' · '+cur.g;
+  $('tag').textContent=(cur.slot?slotLabel(cur.slot):'第 '+cur.num+' 题')+' · '+cur.t+' · '+cur.g;
   $('stem').replaceChildren(fmt(cur.q));
   $('note').textContent=[cur.n,cur.t==='多选'?'多选题，全部选对才计为正确':''].filter(Boolean).join(' · ');
   $('version').textContent=alt?'切回原题':cur.variant?.q?'换个问法':'换选项顺序';

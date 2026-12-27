@@ -13,7 +13,7 @@ def convert(source):
     ids = {x['i'] for x in db}
     assert len(ids)==len(db)>0
     for x in db:
-        row = {k:x[k] for k in ('i','g','t','q','o','a','e','n','topic','summary','steps','refs','related','variant','ch4') if k in x}
+        row = {k:x[k] for k in ('i','g','t','q','o','a','e','n','topic','summary','steps','refs','related','variant','ch4','slots') if k in x}
         assert set(row.get('related',[]))<=ids
         assert all(row['steps']) and row['refs']
         for version in (row, {**row,**row.get('variant',{})}):
@@ -21,6 +21,9 @@ def convert(source):
             assert len(version['o'])==len(labels)
             assert version['a'] and version['a']==''.join(k for k in labels if k in version['a'])
         rows.append(row)
+    slots = [slot for row in rows for slot in row.get('slots',[])]
+    if len(slots) != len(set(slots)) or any(not re.fullmatch(r'[1-4]-[1-9][0-9]*', slot) for slot in slots):
+        raise ValueError('Invalid or duplicate chapter position')
     refs = {k:sources[k][:3] for k in sorted({r for x in rows for r in x['refs']})}
     return {'sources':refs,'questions':rows}
 

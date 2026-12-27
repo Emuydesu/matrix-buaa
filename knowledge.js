@@ -401,7 +401,7 @@ const knowledge = (() => {
     tag.parentElement.nextElementSibling?.classList.contains('quiz-source') && tag.parentElement.nextElementSibling.remove();
     if(!q)return;
     const label=document.createElement('div');label.className='quiz-source';
-    label.textContent='题目来源：雨X堂'+(q.ch4?' · 第四章第 '+q.ch4+' 题':'')+(/补拟|改编/.test(q.n||'')?' · '+q.n:'');
+    label.textContent='题目来源：雨X堂'+(q.slot?' · 日常第 '+q.num+' 题':chapterLabel(q))+(/补拟|改编/.test(q.n||'')?' · '+q.n:'');
     tag.parentElement.after(label);
   }
   return {attach,sourceLabel};

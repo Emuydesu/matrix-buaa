@@ -7,16 +7,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <title>矩阵理论 · 在线练习</title>
 <link rel="stylesheet" href="./style.css?v=6">
-<link rel="stylesheet" href="./knowledge.css?v=7">
+<link rel="stylesheet" href="./knowledge.css?v=8">
 <link rel="stylesheet" href="./formula-layout.css">
 <script defer src="./formula-layout.js"></script>
-<script defer src="./knowledge.js?v=7"></script>
-<script defer src="./chapter4.js?v=1"></script>
-<script defer src="./app.js?v=7"></script>
+<script defer src="./knowledge.js?v=8"></script>
+<script defer src="./chapter4.js?v=2"></script>
+<script defer src="./app.js?v=8"></script>
 <link rel="stylesheet" href="./papers.css?v=7">
 <script defer src="./papers-data.js?v=6"></script>
-<script defer src="./mixed.js?v=2"></script>
-<script defer src="./papers.js?v=9"></script>
+<script defer src="./mixed.js?v=3"></script>
+<script defer src="./papers.js?v=10"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -29,7 +29,7 @@
 <p id="msg" role="status">正在载入题库…</p>
 <div id="app" hidden>
 <div class="toolbar">
-<label class="chapter-pick"><input id="ch4" type="checkbox">第四章 · 90 题</label>
+<select id="chapter" class="chapter-pick" aria-label="按章节筛选"></select>
 <select id="mode" aria-label="练习范围"><option>全部习题</option><option>未做题</option><option>错题</option><option>收藏</option></select>
 <select id="type" aria-label="题型"><option>全部题型</option><option>单选</option><option>多选</option><option>判断</option></select>
 <select id="topic" aria-label="知识点"><option>全部知识点</option></select>
