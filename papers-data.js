@@ -544,7 +544,7 @@ const matrixPapers = [
         ]
       }
     ],
-    "note": "按原题顺序练习。判断每题 2 分，填空每题 4 分。"
+    "note": "2025 年 1 月 2 日，第一学期期末 A 卷。判断每题 2 分，填空每题 4 分。"
   },
   {
     "id": "23s",
@@ -1433,7 +1433,7 @@ const matrixPapers = [
     "id": "21jan",
     "title": "2021.01.11 · 矩阵理论 2 班",
     "src": "V",
-    "note": "与压缩包同日答案合并。填空按共 39 分分配练习分。",
+    "note": "2021 年 1 月 11 日 B 卷。配套答案到第六题为止，第七题沿用汇编及推导。填空按共 39 分分配练习分。",
     "items": [
       {
         "topic": "Schur 分解",
@@ -1901,7 +1901,7 @@ const matrixPapers = [
       {
         "topic": "重根插值",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>-1</span><span>1</span><span>2</span><span>-1</span><span>2</span><span>1</span><span>0</span></span>。求不变因子、初等因子、Jordan 形、sin A。",
-        "a": "1,1,(λ−1)(λ−2)²。初等因子 λ−1、(λ−2)²。J=diag(1,J₂(2))。",
+        "a": "1,1,(λ−1)(λ−2)²。初等因子 λ−1、(λ−2)²。J=diag(1,J₂(2))。<br>记 <math><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>sin</mi><mn>1</mn></mrow></math>，<math><mrow><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>sin</mi><mn>2</mn></mrow></math>，<math><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>cos</mi><mn>2</mn></mrow></math>。<br><math><mrow><mi>sin</mi><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>1</mn></msub></mtd><mtd><msub><mi>s</mi><mn>2</mn></msub></mtd><mtd><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>1</mn></msub></mtd><mtd><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
         "steps": [
           "沿第一行展开，特征式为 (λ−3)[λ(λ−2)+1]+(2−λ)+1+2(λ−2)。化简得 λ³−5λ²+8λ−4。",
           "展开特征式得 (λ−1)(λ−2)²，A−2I 秩为 2，故根 2 只有一个块。",
@@ -1910,7 +1910,8 @@ const matrixPapers = [
           "令 B=A−2I，在 2 处匹配函数值和导数，在 1 处匹配值。",
           "于是 sin A=sin 2 I+cos 2 B+(sin 1−sin 2+cos 2)B²。",
           "列出系数方程。令 p(z)=u+v(z−2)+w(z−2)²，则 u=sin 2，v=cos 2，u−v+w=sin 1。所以 w=sin 1−sin 2+cos 2。",
-          "计算 B²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>1</span></span>。代入 sin A=uI+vB+wB² 即得所求，无需再求 Jordan 基。"
+          "计算 B²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>1</span></span>。代入 sin A=uI+vB+wB² 即得所求，无需再求 Jordan 基。",
+          "按对应位置相加。记 <math><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mi>sin</mi><mn>1</mn></mrow></math>，<math><mrow><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>sin</mi><mn>2</mn></mrow></math>，<math><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>cos</mi><mn>2</mn></mrow></math>。<br><math><mrow><mi>sin</mi><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>1</mn></msub></mtd><mtd><msub><mi>s</mi><mn>2</mn></msub></mtd><mtd><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>s</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>s</mi><mn>1</mn></msub></mtd><mtd><msub><mi>c</mi><mn>2</mn></msub></mtd><mtd><msub><mi>s</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -2316,7 +2317,7 @@ const matrixPapers = [
     "id": "20jan",
     "title": "2020.01.08 · 第一学期 B 卷",
     "src": "V",
-    "note": "合并 B试题2020.1.8.pdf。填空按每空 3 分。",
+    "note": "2020 年 1 月 8 日，2019–2020 学年第一学期。已核对合卷，第一大题按每空 3 分。",
     "items": [
       {
         "topic": "子空间的和与交",
@@ -2599,7 +2600,7 @@ const matrixPapers = [
       {
         "topic": "谱上一致多项式",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>3</span></span>，用谱上一致多项式求 sin A。",
-        "a": "sin 2 I+cos 2 (A−2I)",
+        "a": "<math><mrow><mi>sin</mi><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mi>sin</mi><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mi>cos</mi><mn>2</mn></mtd><mtd><mi>sin</mi><mn>2</mn><mo>&#x02212;</mo><mi>cos</mi><mn>2</mn></mtd><mtd><mi>cos</mi><mn>2</mn></mtd></mtr><mtr><mtd><mi>cos</mi><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mi>cos</mi><mn>2</mn></mtd><mtd><mi>sin</mi><mn>2</mn><mo>&#x0002B;</mo><mi>cos</mi><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
         "steps": [
           "把唯一可能的特征值 2 从对角线上减去。N=A−2I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span></span>。可写成列向量 u=(0,1,1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>1</span></span> 的乘积。",
           "vᵀu=(1)×(0)+(−1)×(1)+(1)×(1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
@@ -7106,5 +7107,375 @@ const matrixPapers = [
       }
     ],
     "course": "矩阵理论"
+  },
+  {
+    "id": "25s",
+    "title": "2025 春 · 6 月 19 日",
+    "course": "矩阵理论与应用 I",
+    "src": "2025 年 6 月试题",
+    "note": "判断 7 题，填空 4 题共 5 空，解答 4 题。随卷解答的疑点已在对应解析中标注。",
+    "items": [
+      {
+        "topic": "子空间对加法的封闭性",
+        "cat": "线性空间与子空间",
+        "link": "1-4",
+        "more": [
+          "1-5"
+        ],
+        "summary": "子空间必须对加法及数乘封闭。要否定一个子空间命题，找到一组违反条件的向量即可。",
+        "q": "集合 <math><mrow><mo stretchy=\"false\">&#x0007B;</mo><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>3</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mn>3</mn></msup><mi>:</mi><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 是线性空间 <math><mrow><msup><mi mathvariant=\"double-struck\">C</mi><mn>3</mn></msup></mrow></math> 的子空间。",
+        "a": "错",
+        "steps": [
+          "条件 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 表示前两个分量至少有一个为零。集合由两个坐标平面并成。",
+          "取 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 和 <math><mrow><mi>v</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。两者的前两个分量乘积都为零，故均属于该集合。",
+          "但 <math><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 的前两个分量乘积为 1。集合对加法不封闭，故不是子空间。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "1",
+        "ref": "第一章 · 线性空间与内积空间 · 第 4 页"
+      },
+      {
+        "topic": "实内积的度量矩阵",
+        "cat": "内积与正交化",
+        "link": "1-10",
+        "more": [
+          "3-9"
+        ],
+        "summary": "实双线性型 <math><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>G</mi><mi>y</mi></mrow></math> 构成内积，当且仅当度量矩阵 <math><mrow><mi>G</mi></mrow></math> 实对称且正定。",
+        "q": "对于 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup></mrow></math> 中的向量 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 和 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，函数<br><math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>2</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>4</mn><msub><mi>x</mi><mn>2</mn></msub><msub><mi>y</mi><mn>2</mn></msub></mrow></math><br>是 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup></mrow></math> 上的一个内积。",
+        "a": "对",
+        "steps": [
+          "按各项系数写成 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mi>T</mi></msup><mi>G</mi><mi>y</mi></mrow></math>，其中 <math><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。该表达式对两个变量分别线性。",
+          "由于 <math><mrow><msup><mi>G</mi><mi>T</mi></msup><mo>&#x0003D;</mo><mi>G</mi></mrow></math>，交换 <math><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math> 不改变结果，满足对称性。",
+          "令 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>，则 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>4</mn><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>3</mn><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mrow></math>。两项同时为零等价于 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故正定。三项要求全部满足。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "2",
+        "ref": "第一章 · 线性空间与内积空间 · 第 10 页"
+      },
+      {
+        "topic": "函数组的线性相关性",
+        "cat": "线性空间与子空间",
+        "link": "1-3",
+        "more": [
+          "1-6"
+        ],
+        "summary": "若有一组不全为零的常数，使函数的线性组合在定义域上恒为零，则函数组线性相关。",
+        "q": "在实值函数空间中，函数组 <math><mrow><mn>1</mn><mo>&#x0002C;</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>&#x0002C;</mo><mi>cos</mi><mn>2</mn><mi>x</mi></mrow></math> 线性相关。",
+        "a": "对",
+        "steps": [
+          "从余弦二倍角公式出发，<math><mrow><mi>cos</mi><mn>2</mn><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi></mrow></math>。",
+          "移项得到 <math><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>&#x02212;</mo><mi>cos</mi><mn>2</mn><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，等式对所有 <math><mrow><mi>x</mi></mrow></math> 成立。",
+          "系数 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 不全为零，满足线性相关的定义。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "3",
+        "ref": "第一章 · 线性空间与内积空间 · 第 3 页"
+      },
+      {
+        "topic": "两条直线互为正交补",
+        "cat": "内积与正交化",
+        "link": "1-11",
+        "more": [
+          "7-5"
+        ],
+        "summary": "在欧氏空间中，正交且维数之和等于空间维数的两个子空间互为正交补。",
+        "q": "对于线性空间 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup></mrow></math>，<math><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup><mo>&#x02223;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 是子空间 <math><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup><mo>&#x02223;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 的正交补空间。",
+        "a": "对",
+        "steps": [
+          "按通常内积，<math><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow></math> 中每个向量可写成 <math><mrow><mi>t</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "设 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。它与 <math><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow></math> 的所有向量正交等价于 <math><mrow><mi>t</mi><mo stretchy=\"false\">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 对任意实数 <math><mrow><mi>t</mi></mrow></math> 成立。",
+          "于是 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math>，故 <math><mrow><msubsup><mi>V</mi><mn>2</mn><mi>&#x027C2;</mi></msubsup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mi>:</mi><mi>a</mi><mo>&#x02208;</mo><mi mathvariant=\"double-struck\">R</mi><mo stretchy=\"false\">&#x0007D;</mo><mo>&#x0003D;</mo><msub><mi>V</mi><mn>1</mn></msub></mrow></math>。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "4",
+        "ref": "第一章 · 线性空间与内积空间 · 第 11 页"
+      },
+      {
+        "topic": "线性变换的矩阵表示",
+        "cat": "线性变换",
+        "link": "2-4",
+        "more": [
+          "2-7"
+        ],
+        "summary": "线性变换保持加法与数乘。每个输出分量都是输入分量的齐次线性组合时，可以直接写成固定矩阵乘向量。",
+        "q": "映射 <math><mrow><mi>T</mi><mi>:</mi><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup><mo>&#x02192;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup></mrow></math>，<math><mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>3</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x021A6;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>1</mn></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 是线性变换。",
+        "a": "对",
+        "steps": [
+          "从三个输出分量依次读出系数，得到 <math><mrow><mi>M</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。逐行相乘即得 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mi>x</mi></mrow></math>。",
+          "对任意实数 <math><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math> 和向量 <math><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></math>，有 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>a</mi><mi>u</mi><mo>&#x0002B;</mo><mi>b</mi><mi>v</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo stretchy=\"false\">&#x00028;</mo><mi>a</mi><mi>u</mi><mo>&#x0002B;</mo><mi>b</mi><mi>v</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>M</mi><mi>u</mi><mo>&#x0002B;</mo><mi>b</mi><mi>M</mi><mi>v</mi><mo>&#x0003D;</mo><mi>a</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>b</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>v</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "定义域与陪域均为 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup></mrow></math>，故该映射是线性变换。随卷解答第 1 页标为“否”，与题面及线性判据矛盾，本题按“对”判分。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "5",
+        "ref": "第二章 · 线性映射与线性变换 · 第 4 页"
+      },
+      {
+        "topic": "正规矩阵的特征值",
+        "cat": "正规矩阵与谱定理",
+        "link": "3-18",
+        "more": [
+          "3-19"
+        ],
+        "summary": "正规矩阵可酉相似对角化。若需保证特征值全实，还需额外条件，例如 Hermite 性。",
+        "q": "设 <math><mrow><mi>A</mi></mrow></math> 是正规矩阵，则 <math><mrow><mi>A</mi></mrow></math> 的特征值均为实数。",
+        "a": "错",
+        "steps": [
+          "取实矩阵 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。其共轭转置等于转置，且 <math><mrow><msup><mi>A</mi><mi>H</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>A</mi></mrow></math>。",
+          "计算 <math><mrow><msup><mi>A</mi><mi>H</mi></msup><mi>A</mi><mo>&#x0003D;</mo><mi>A</mi><msup><mi>A</mi><mi>H</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，所以它是正规矩阵。",
+          "但 <math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>&#x003BB;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math>，两个特征值为 <math><mrow><mi>i</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>i</mi></mrow></math>，均非实数。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "6",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 18 页"
+      },
+      {
+        "topic": "可逆幂等矩阵",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "more": [
+          "3-17"
+        ],
+        "summary": "幂等意味着变换作用两次与一次等效。可逆条件允许在等式两边消去该矩阵。",
+        "q": "如果 <math><mrow><mi>A</mi></mrow></math> 是幂等矩阵且 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>A</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则有 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，其中 <math><mrow><mi>I</mi></mrow></math> 表示单位矩阵。",
+        "a": "对",
+        "steps": [
+          "由幂等性得 <math><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>A</mi></mrow></math>，即 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "由 <math><mrow><mo movablelimits=\"true\">det</mo><mi>A</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，知 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 存在。等式两边左乘 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 得 <math><mrow><mi>I</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "因此 <math><mrow><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，即 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math>。若删去可逆条件，零矩阵也满足幂等性。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 3,
+        "type": "判断",
+        "sec": "一 判断题",
+        "label": "7",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "反 Hermite 矩阵空间的实维数",
+        "cat": "线性空间与子空间",
+        "link": "1-2",
+        "more": [
+          "1-9"
+        ],
+        "summary": "在实数域上计数，任意复数有两个实自由度，纯虚数只有一个。受共轭关系约束的两个位置不能重复计数。",
+        "q": "对于矩阵通常的加法和数乘运算，实数域 <math><mrow><mi mathvariant=\"double-struck\">R</mi></mrow></math> 上的线性空间 <math><mrow><mi>V</mi><mo stretchy=\"false\">&#x00028;</mo><mi mathvariant=\"double-struck\">R</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>n</mi></mrow></msup><mi>:</mi><msup><mi>A</mi><mi>H</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 的维数等于 ____。",
+        "a": "<math><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></math>",
+        "steps": [
+          "对角元满足 <math><mrow><mover><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow><mo accent=\"true\">&#x02015;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow></math>，故为纯虚数或零。写成 <math><mrow><mi>i</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></math>，其中 <math><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math> 为实数，共有 <math><mrow><mi>n</mi></mrow></math> 个实参数。",
+          "每个上三角位置 <math><mrow><mi>i</mi><mo>&#x0003C;</mo><mi>j</mi></mrow></math> 可以任取 <math><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><mi>i</mi><msub><mi>v</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>。下三角对应元 <math><mrow><msub><mi>a</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mover><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mo accent=\"true\">&#x02015;</mo></mover></mrow></math> 已随之确定。",
+          "严格上三角共有 <math><mrow><mi>n</mi><mo stretchy=\"false\">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math> 个位置，各贡献两个实参数。相加得 <math><mrow><msub><mi>dim</mi><mrow><mi mathvariant=\"double-struck\">R</mi></mrow></msub><mi>V</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>2</mn><mo>&#x000B7;</mo><mi>n</mi><mo stretchy=\"false\">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 4,
+        "type": "填空",
+        "sec": "二 填空题",
+        "label": "1",
+        "ref": "第一章 · 线性空间与内积空间 · 第 2 页"
+      },
+      {
+        "topic": "特征值之和与迹",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "more": [
+          "3-13"
+        ],
+        "summary": "按代数重数计，方阵全部特征值之和等于迹，无需先求出特征值。",
+        "q": "设 <math><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mn>4</mn></msub></mrow></math> 是矩阵 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math> 的特征值，求 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>4</mn></msubsup><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003D;</mo></mrow></math> ____。",
+        "a": "6",
+        "steps": [
+          "特征多项式 <math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 的三次项系数为 <math><mrow><mo>&#x02212;</mo><mo>tr</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "从因式分解 <math><mrow><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>4</mn></msubsup><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 读取同一项，得系数为 <math><mrow><mo>&#x02212;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>4</mn></msubsup><msub><mi>&#x003BB;</mi><mi>i</mi></msub></mrow></math>。",
+          "比较系数，<math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>4</mn></msubsup><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>tr</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>6</mn></mrow></math>。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 4,
+        "type": "填空",
+        "sec": "二 填空题",
+        "label": "2",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "秩一投影、谱半径与矩阵幂相关性",
+        "cat": "谱半径",
+        "link": "4-12",
+        "more": [
+          "3-15",
+          "3-22"
+        ],
+        "summary": "最小多项式次数是使单位阵与后续各次幂首次线性相关的最高次数。先在投影的像和核上分别考察矩阵的作用。",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mn>3</mn><mi>w</mi><msup><mi>w</mi><mi>T</mi></msup></mrow></math>，其中 <math><mrow><mi>I</mi></mrow></math> 为单位矩阵，<math><mrow><mi>w</mi></mrow></math> 是给定的单位实向量。求谱半径 <math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo></mrow></math> ____。<br>若 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mi>l</mi></msup></mrow></math> 线性无关，而 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mrow><mi>l</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup></mrow></math> 线性相关，则 <math><mrow><mi>l</mi><mo>&#x0003D;</mo></mrow></math> ____。",
+        "a": "<math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>，<math><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>（按向量维数至少为 2 作答）。",
+        "steps": [
+          "记 <math><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>w</mi><msup><mi>w</mi><mi>T</mi></msup></mrow></math>，由 <math><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 得 <math><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>P</mi></mrow></math>。于是 <math><mrow><mi>A</mi><mi>w</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><mi>w</mi></mrow></math>，而 <math><mrow><mi>x</mi><mi>&#x027C2;</mi><mi>w</mi></mrow></math> 时 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>。",
+          "当 <math><mrow><mi>n</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math> 时两个特征值 <math><mrow><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math> 都出现，故 <math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>max</mo><mo stretchy=\"false\">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x0007D;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>。又因 <math><mrow><mi>A</mi></mrow></math> 非标量阵，<math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>A</mi></mrow></math> 线性无关。",
+          "展开 <math><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mn>6</mn><mi>P</mi><mo>&#x0002B;</mo><mn>9</mn><msup><mi>P</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mn>3</mn><mi>P</mi><mo>&#x0003D;</mo><mn>2</mn><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math>。所以 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mn>2</mn></msup></mrow></math> 线性相关，首次出现关系的次数为 <math><mrow><mi>l</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math>，即 <math><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。",
+          "原题没有注明维数，随卷解答按 <math><mrow><mi>n</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math> 给出。若允许一维，则 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">[</mo><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">]</mo></mrow></math>，谱半径仍为 2，而 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>A</mi></mrow></math> 已相关，此时 <math><mrow><mi>l</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 8,
+        "type": "填空",
+        "sec": "二 填空题",
+        "label": "3",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "由幂零指数求最小多项式",
+        "cat": "最小多项式",
+        "link": "3-15",
+        "more": [
+          "3-29"
+        ],
+        "summary": "若矩阵只有一个特征值，减去该特征值乘单位阵后，首次使矩阵幂为零的正整数就是所求因子的指数。",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则 <math><mrow><mi>A</mi></mrow></math> 的最小多项式 <math><mrow><mi>m</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo></mrow></math> ____。",
+        "a": "<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup></mrow></math>",
+        "steps": [
+          "<math><mrow><mi>A</mi></mrow></math> 是下三角矩阵，对角元全为 1。其最小多项式形如 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>s</mi></msup></mrow></math>，其中 <math><mrow><mn>1</mn><mo>&#x02264;</mo><mi>s</mi><mo>&#x02264;</mo><mn>3</mn></mrow></math>。",
+          "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，计算 <math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x02260;</mo><mn>0</mn></mrow></math>。",
+          "<math><mrow><msup><mi>N</mi><mn>2</mn></msup></mrow></math> 的第三行乘 <math><mrow><mi>N</mi></mrow></math> 只取第一行的 4 倍，因此 <math><mrow><msup><mi>N</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。最小的指数为 3，故 <math><mrow><mi>m</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup></mrow></math>。"
+        ],
+        "page": 1,
+        "key": 1,
+        "pts": 4,
+        "type": "填空",
+        "sec": "二 填空题",
+        "label": "4",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 15 页"
+      },
+      {
+        "topic": "换基矩阵与核、像的维数",
+        "cat": "坐标与换基",
+        "link": "2-8",
+        "more": [
+          "2-6",
+          "5-1"
+        ],
+        "summary": "把新基向量在旧基下的坐标依次排成列得到过渡矩阵 <math><mrow><mi>C</mi></mrow></math>。同一映射在两组基下的矩阵满足 <math><mrow><mi>A</mi><mi>C</mi><mo>&#x0003D;</mo><mi>C</mi><mi>B</mi></mrow></math>。",
+        "q": "已知 <math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mn>4</mn></msub></mrow></math> 是线性空间 <math><mrow><mi>V</mi></mrow></math> 的一组基，线性变换 <math><mrow><mi>T</mi></mrow></math> 在这组基下的矩阵为<br><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。<br>设 <math><mrow><msub><mi>&#x003B7;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>&#x003BE;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>4</mn></msub></mrow></math>，<math><mrow><msub><mi>&#x003B7;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>3</mn><msub><mi>&#x003BE;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BE;</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BE;</mi><mn>4</mn></msub></mrow></math>，<math><mrow><msub><mi>&#x003B7;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BE;</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>4</mn></msub></mrow></math>，<math><mrow><msub><mi>&#x003B7;</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mn>4</mn><msub><mi>&#x003BE;</mi><mn>4</mn></msub></mrow></math>。<br>（1）证明这四个向量也构成 <math><mrow><mi>V</mi></mrow></math> 的一组基。<br>（2）求 <math><mrow><mi>T</mi></mrow></math> 在新基下的矩阵 <math><mrow><mi>B</mi></mrow></math>。<br>（3）求 <math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 与 <math><mrow><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 的维数。",
+        "a": "（1）四个向量构成基，<math><mrow><mo movablelimits=\"true\">det</mo><mi>C</mi><mo>&#x0003D;</mo><mn>12</mn></mrow></math>。<br>（2）<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>3</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>10</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>20</mn></mrow><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>8</mn><mn>3</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mrow><mn>16</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>40</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>80</mn></mrow><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mn>7</mn><mn>2</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mn>8</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。<br>（3）<math><mrow><mi>dim</mi><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>，<math><mrow><mi>dim</mi><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>。",
+        "steps": [
+          "（1）记两组基为 <math><mrow><mi>&#x003BE;</mi></mrow></math> 和 <math><mrow><mi>&#x003B7;</mi></mrow></math>。由 <math><mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mi>&#x003BE;</mi><mi>C</mi></mrow></math>，逐列写出 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。下三角阵的行列式为 <math><mrow><mn>1</mn><mo>&#x000B7;</mo><mn>3</mn><mo>&#x000B7;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>12</mn><mo>&#x02260;</mo><mn>0</mn></mrow></math>，因此 <math><mrow><mi>C</mi></mrow></math> 可逆，新向量构成一组基。",
+          "（2）由 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003B7;</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BE;</mi><mo stretchy=\"false\">&#x00029;</mo><mi>C</mi><mo>&#x0003D;</mo><mi>&#x003BE;</mi><mi>A</mi><mi>C</mi></mrow></math>，又有 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003B7;</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003B7;</mi><mi>B</mi><mo>&#x0003D;</mo><mi>&#x003BE;</mi><mi>C</mi><mi>B</mi></mrow></math>，比较坐标得 <math><mrow><mi>B</mi><mo>&#x0003D;</mo><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>A</mi><mi>C</mi></mrow></math>。",
+          "解 <math><mrow><mi>C</mi><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>。由前两行得 <math><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></math>，<math><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>3</mn></mrow></math>。第三行给出 <math><mrow><msub><mi>y</mi><mn>3</mn></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mn>2</mn></msub></mrow></math>，第四行给出 <math><mrow><msub><mi>y</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>4</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>4</mn></mrow></math>。因此<br><math><mrow><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "先求 <math><mrow><mi>A</mi><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>3</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>12</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>4</mn></mtd><mtd><mn>10</mn></mtd><mtd><mn>20</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mo>&#x02212;</mo><mn>5</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>8</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。再左乘 <math><mrow><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>，得到<br><math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>3</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>10</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>20</mn></mrow><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>8</mn><mn>3</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mrow><mn>16</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>40</mn></mrow><mn>3</mn></mfrac></mtd><mtd><mfrac><mrow><mn>80</mn></mrow><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mfrac><mn>7</mn><mn>2</mn></mfrac></mtd><mtd><mo>&#x02212;</mo><mn>8</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。例如第二行是 <math><mrow><mi>A</mi><mi>C</mi></mrow></math> 第一行的 <math><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math> 加第二行的 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math>。",
+          "（3）对 <math><mrow><mi>A</mi></mrow></math> 依次作 <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>&#x02190;</mo><msub><mi>R</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>R</mi><mn>1</mn></msub></mrow></math>，<math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>&#x02190;</mo><msub><mi>R</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>R</mi><mn>1</mn></msub></mrow></math>，<math><mrow><msub><mi>R</mi><mn>4</mn></msub><mo>&#x02190;</mo><msub><mi>R</mi><mn>4</mn></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>R</mi><mn>1</mn></msub></mrow></math>。后三行依次为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 及 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "第三行减第二行，第四行加第二行，得 <math><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。所以 <math><mrow><mi>dim</mi><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math>，<math><mrow><mi>dim</mi><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>T</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>4</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>2</mn></mrow></math>。",
+          "补充核与像的基。原基坐标满足 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><msub><mi>x</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>4</mn></msub></mrow></math>，<math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>3</mn><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>x</mi><mn>4</mn></msub></mrow></math>。令 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 分别取 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，得核的一组基坐标 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>4</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 与 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。原矩阵前两列 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 是像的一组基坐标。"
+        ],
+        "page": 2,
+        "key": 2,
+        "pts": 15,
+        "type": "解答",
+        "sec": "解答题",
+        "label": "三",
+        "ref": "第二章 · 线性映射与线性变换 · 第 8 页"
+      },
+      {
+        "topic": "盖氏圆盘隔离与行列式下界",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "more": [
+          "4-15"
+        ],
+        "summary": "行圆盘的圆心为对角元，半径为同行其余元素的模之和。每个孤立圆盘包含一个特征值，按代数重数计。实矩阵的非实根成共轭对。",
+        "q": "用盖氏圆盘定理证明下列矩阵 <math><mrow><mi>A</mi></mrow></math> 有 <math><mrow><mi>n</mi></mrow></math> 个互异实特征根，并且 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>A</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003E;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>3</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x022EF;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。<br><math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>2</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mo>&#x022EF;</mo></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd></mtr><mtr><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mo>&#x022EF;</mo></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd></mtr><mtr><mtd><mo>&#x022EE;</mo></mtd><mtd><mo>&#x022EE;</mo></mtd><mtd><mo>&#x022F1;</mo></mtd><mtd><mo>&#x022F1;</mo></mtd><mtd><mo>&#x022EE;</mo></mtd></mtr><mtr><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mo>&#x022EF;</mo></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd></mtr><mtr><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mo>&#x022EF;</mo></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mtd><mtd><mn>2</mn><mi>n</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。<br>其中 <math><mrow><msub><mi>a</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math>，其余非对角元均为 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math>。",
+        "a": "每个圆盘恰含一个实根。按圆盘编号，<math><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02265;</mo><mn>1</mn></mrow></math>，其余 <math><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>2</mn><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math>，故 <math><mrow><mo movablelimits=\"true\">det</mo><mi>A</mi><mo>&#x0003E;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+        "steps": [
+          "第 <math><mrow><mi>i</mi></mrow></math> 行的圆心为 <math><mrow><mn>2</mn><mi>i</mi></mrow></math>。第一行的半径 <math><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。其余各行 <math><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math>。",
+          "任意两圆心间距至少为 2，半径和至多为 <math><mrow><mn>2</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x0003C;</mo><mn>2</mn></mrow></math>。闭圆盘两两分离，由隔离定理，每个盘内恰有一个根，所以这些根互异。<figure class=\"discs\"><figcaption>取 n = 4 时的四个行盖尔圆盘</figcaption><svg viewBox=\"0 0 610 235\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 1。D₂　4，半径 3/4。D₃　6，半径 3/4。D₄　8，半径 3/4\"><rect width=\"610\" height=\"235\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V210\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M101.29 17 V210\" stroke=\"#dae6eb\"/><text x=\"101.29\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M159.57 17 V210\" stroke=\"#dae6eb\"/><text x=\"159.57\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M217.86 17 V210\" stroke=\"#dae6eb\"/><text x=\"217.86\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M276.14 17 V210\" stroke=\"#dae6eb\"/><text x=\"276.14\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M334.43 17 V210\" stroke=\"#dae6eb\"/><text x=\"334.43\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">5</text><path d=\"M392.71 17 V210\" stroke=\"#dae6eb\"/><text x=\"392.71\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M451.0 17 V210\" stroke=\"#dae6eb\"/><text x=\"451.0\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">7</text><path d=\"M509.29 17 V210\" stroke=\"#dae6eb\"/><text x=\"509.29\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M567.57 17 V210\" stroke=\"#dae6eb\"/><text x=\"567.57\" y=\"229\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M32 175.79 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"181.79\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 117.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"123.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 59.21 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.21000000000001\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M31 117.5 H589 l-9 -4 m9 4 l-9 4 M43.0 210 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"107.5\">Re</text><text x=\"52.0\" y=\"22\">Im</text></g><circle cx=\"159.57\" cy=\"117.5\" r=\"58.29\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"159.57\" cy=\"117.5\" r=\"4\" fill=\"#006d66\"/><text x=\"159.57\" y=\"47.21\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"276.14\" cy=\"117.5\" r=\"43.71\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"276.14\" cy=\"117.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"276.14\" y=\"61.78999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"392.71\" cy=\"117.5\" r=\"43.71\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"392.71\" cy=\"117.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"392.71\" y=\"61.78999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"509.29\" cy=\"117.5\" r=\"43.71\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"509.29\" cy=\"117.5\" r=\"4\" fill=\"#814298\"/><text x=\"509.29\" y=\"61.78999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M149.1 111.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M270.3 111.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M387.2 111.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M507.11 111.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 1</span><span style=\"color:#365ec0\">D₂　4，半径 3/4</span><span style=\"color:#a44c10\">D₃　6，半径 3/4</span><span style=\"color:#814298\">D₄　8，半径 3/4</span></div><p>首盘最左端为 1。其余各盘的左端分别为 3.25、5.25、7.25，均严格大于对应的奇数。</p><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1.923，4.003，6.008，8.066。这些近似值仅用于核对图形。</p></details></figure>",
+          "因为 <math><mrow><mi>A</mi></mrow></math> 是实矩阵，非实根必与其共轭根同时出现。圆心都在实轴上，这两个根到同一圆心等距，会落在同一盘内，与每盘恰有一个根矛盾。故全部根为实数。",
+          "把第 <math><mrow><mi>i</mi></mrow></math> 个盘中的根记作 <math><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub></mrow></math>。第一盘给出 <math><mrow><mn>1</mn><mo>&#x02264;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02264;</mo><mn>3</mn></mrow></math>。当 <math><mrow><mi>i</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math> 时，<math><mrow><mn>2</mn><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003C;</mo><mn>2</mn><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi><mo>&#x02264;</mo><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x02264;</mo><mn>2</mn><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math>。",
+          "各下界都为正，且至少第二个根满足严格不等式。因此 <math><mrow><mo movablelimits=\"true\">det</mo><mi>A</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>3</mn><mo>&#x022EF;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。随卷解答后段把其余行半径写成 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math>，这里按行求和采用 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mi>n</mi></mrow></math>。"
+        ],
+        "page": 2,
+        "key": "2–3",
+        "pts": 12,
+        "type": "解答",
+        "sec": "解答题",
+        "label": "四",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "三阶 Jordan 块的矩阵指数",
+        "cat": "矩阵函数",
+        "link": "4-21",
+        "more": [
+          "4-20",
+          "4-23"
+        ],
+        "summary": "把 Jordan 块拆成标量阵与幂零矩阵之和。两者可交换，指数可拆成乘积，幂零部分的级数在有限项后截断。",
+        "q": "设矩阵 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，求矩阵 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup></mrow></math>。",
+        "a": "<math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+        "steps": [
+          "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mn>2</mn><mi>I</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。直接相乘得 <math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><msup><mi>N</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "由于 <math><mrow><mn>2</mn><mi>I</mi></mrow></math> 与 <math><mrow><mi>N</mi></mrow></math> 可交换，<math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi><mi>I</mi></mrow></msup><msup><mi>e</mi><mrow><mi>t</mi><mi>N</mi></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><msup><mi>e</mi><mrow><mi>t</mi><mi>N</mi></mrow></msup></mrow></math>。展开后 <math><mrow><msup><mi>e</mi><mrow><mi>t</mi><mi>N</mi></mrow></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>t</mi><mi>N</mi><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>N</mi><mn>2</mn></msup></mrow></math>，三次及以上各项均为零。",
+          "将三项逐个代入，<math><mrow><msup><mi>e</mi><mrow><mi>t</mi><mi>N</mi></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mi>t</mi></mtd><mtd><msup><mi>t</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>t</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。右上角系数来自二次项，必须保留分母 2。",
+          "各元素乘 <math><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>，即<br><math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd><mtd><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。取 <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得 <math><mrow><mi>I</mi></mrow></math>，在零点求导得 <math><mrow><mi>A</mi></mrow></math>。",
+          "也可以按随卷解答做谱上插值。因最小多项式为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup></mrow></math>，在 2 处匹配函数值和前两阶导数，得 <math><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">[</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow></math>。代入 <math><mrow><mi>A</mi></mrow></math> 与上式一致。"
+        ],
+        "page": 2,
+        "key": 3,
+        "pts": 16,
+        "type": "解答",
+        "sec": "解答题",
+        "label": "五",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 21 页"
+      },
+      {
+        "topic": "秩一实对称矩阵及其三次幂的谱分解",
+        "cat": "谱分解",
+        "link": "3-18",
+        "more": [
+          "3-22",
+          "3-13"
+        ],
+        "summary": "实对称矩阵的不同特征子空间相互正交。将单位阵分解为谱投影之和，对矩阵取幂时保留投影并对相应的特征值取幂。",
+        "q": "设矩阵 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。<br>（1）证明矩阵 <math><mrow><mi>A</mi></mrow></math> 是正规矩阵。<br>（2）求矩阵 <math><mrow><mi>A</mi></mrow></math> 的谱分解。<br>（3）求矩阵 <math><mrow><msup><mi>A</mi><mn>3</mn></msup></mrow></math> 的谱分解。",
+        "a": "（1）<math><mrow><mi>A</mi></mrow></math> 正规。<br>（2）<math><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mn>5</mn><msub><mi>P</mi><mn>5</mn></msub></mrow></math>。<br>（3）<math><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0</mn><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mn>125</mn><msub><mi>P</mi><mn>5</mn></msub></mrow></math>。",
+        "steps": [
+          "（1）由实对称性得 <math><mrow><msup><mi>A</mi><mi>H</mi></msup><mo>&#x0003D;</mo><mi>A</mi></mrow></math>，所以 <math><mrow><mi>A</mi><msup><mi>A</mi><mi>H</mi></msup><mo>&#x0003D;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mi>A</mi><mi>H</mi></msup><mi>A</mi></mrow></math>，按定义 <math><mrow><mi>A</mi></mrow></math> 正规。",
+          "（2）取 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。由 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup></mrow></math> 和 <math><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>u</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math> 得 <math><mrow><mi>A</mi><mi>u</mi><mo>&#x0003D;</mo><mn>5</mn><mi>u</mi></mrow></math>。若 <math><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，则 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。该正交补维数为 2，因此特征值为 <math><mrow><mn>5</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn></mrow></math>。",
+          "将 <math><mrow><mi>u</mi></mrow></math> 单位化，<math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002F;</mo><msqrt><mn>5</mn></msqrt></mrow></math>。特征值 5 的谱投影为 <math><mrow><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup><mo>&#x0003D;</mo><mi>A</mi><mo>&#x0002F;</mo><mn>5</mn></mrow></math>，即 <math><mrow><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "特征值 0 的谱投影 <math><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><msub><mi>P</mi><mn>5</mn></msub></mrow></math>，即 <math><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。检查 <math><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，<math><mrow><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，二者都对称幂等。故 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mn>5</mn><msub><mi>P</mi><mn>5</mn></msub></mrow></math>。",
+          "（3）由投影正交性，<math><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>&#x0003D;</mo><msup><mn>0</mn><mn>3</mn></msup><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mn>3</mn></msup><msub><mi>P</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mn>125</mn><msub><mi>P</mi><mn>5</mn></msub></mrow></math>。展开得到 <math><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>25</mn><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>25</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>50</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>50</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>100</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "随卷解答第 4 页中零特征值谱阵的右上角有符号笔误。由 <math><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo>&#x0002F;</mo><mn>5</mn></mrow></math>，位置 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 和 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 都应为 <math><mrow><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></math>。"
+        ],
+        "page": 2,
+        "key": "3–4",
+        "pts": 16,
+        "type": "解答",
+        "sec": "解答题",
+        "label": "六",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 18 页"
+      }
+    ]
   }
 ];

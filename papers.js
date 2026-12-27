@@ -49,6 +49,8 @@
   const section=label=>{const opt=document.createElement('optgroup');opt.label=label;el('choose').append(opt);return opt};
   const formal=section('历年期末卷'),extra=section('补充练习 · 回忆、模拟与大作业'),arch=section('早年扫描资料');
   matrixPapers.forEach((p,i)=>(p.id.startsWith('old')?arch:['mock','24memory','project22','project20'].includes(p.id)?extra:formal).append(new Option(p.title,i)));
+  const latest=formal.querySelector('option[value="'+matrixPapers.findIndex(p=>p.id==='25s')+'"]');
+  if(latest)formal.prepend(latest);
   for(const cat of ['全部知识点',...Array.from(new Set(all.map(x=>x.q.cat))).sort((a,b)=>a.localeCompare(b,'zh-CN'))])
     el('concept').add(new Option(cat,cat==='全部知识点'?'':cat));
   function filtered(){return el('scope').selectedIndex!==0 || !!el('concept').value}
@@ -186,7 +188,7 @@
       const ref=(name,href)=>local?'<a target="_blank" rel="noopener" href="'+href+'">'+name+'</a>':name;
       const knowledgeIds=[q.link,...(q.more||[])];
       if(!paper.src && !q.link.startsWith('6-'))knowledgeIds.push('6-'+q.review);
-      const answer=paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
+      const answer=paper.id==='25s'?'试题第 '+q.page+' 页 · 随卷解答第 '+q.key+' 页':paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
         paper.src?paper.src+' · 第 '+q.page+' 页':ref('本卷答案第 '+q.key+' 页','历年卷/2024-2025矩阵理论I期末考试答案 (1).pdf#page='+String(q.key)[0]);
       solution.innerHTML=`<div class="why"><div class="result ${cls}">${desc}<strong>参考答案</strong>　${q.a}</div>
         <div id="paper-rating" class="line"></div>
@@ -195,6 +197,7 @@
         <small>题源 · ${answer}</small><button id="paper-related">跨卷练习 · ${q.cat}</button></div>`;
       knowledge.attach(solution.querySelector('.theory'),knowledgeIds,local?sources:null);
       el('related').onclick=()=>{el('scope').selectedIndex=2;el('concept').value=q.cat;applyFilter();window.scrollTo(0,0)};
+      if(local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),paper,pos);
       if(!tf){
         const r=el('rating');r.style.marginTop='16px';
         const s=document.createElement('select');s.setAttribute('aria-label','本题自评分');
@@ -210,7 +213,10 @@
     formulaLayout.format(el("prompt"),solution);
     stats();fit();
   }
-  el('choose').onchange=()=>{whole();init(Number(el('choose').value))};
+  el('choose').onchange=()=>{
+    whole();init(Number(el('choose').value));
+    try{history.replaceState(null,'','#papers/'+paper.id)}catch{}
+  };
   const move=delta=>visit(matches[matches.findIndex(x=>x.id===itemKey(pos))+delta]);
   el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
   el('gap').onclick=()=>{
@@ -240,7 +246,8 @@
   }
   window.addEventListener('practice-ready',openMixed);
   function switchMode(){
-    const mix=location.hash==='#mixed',exam=location.hash==='#papers';
+    const target=matrixPapers.findIndex(p=>'#papers/'+p.id===location.hash);
+    const mix=location.hash==='#mixed',exam=location.hash==='#papers'||target>=0;
     document.body.classList.toggle('paperOpen',mix||exam);
     desk.hidden=!mix&&!exam;
     examView.hidden=!exam;mixedView.hidden=!mix;
@@ -249,7 +256,8 @@
     mixed.setAttribute('aria-pressed',String(mix));
     if(mix)openMixed();
     if(exam){
-      if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));
+      if(target>=0&&(!paper||target!==paperIndex)){whole();init(target)}
+      else if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));
       else {applyFilter();fit()}
     }
     if(desk.hidden && cur){
@@ -259,7 +267,7 @@
     window.scrollTo(0,0);
   }
   normal.onclick=()=>{location.hash=chapterOnly()?'chapter4':'practice'};
-  exams.onclick=()=>{location.hash='papers'};
+  exams.onclick=()=>{if(examView.hidden)location.hash='papers'};
   mixed.onclick=()=>{location.hash='mixed'};
   window.addEventListener('hashchange',switchMode);
   document.addEventListener('keydown',e=>{

@@ -219,6 +219,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
           rate.append(b);
         }
       }
+      if(exam&&local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),exam,exam.items.indexOf(q));
       const next=document.createElement('button');
       next.textContent=idx+1<queue.length?'下一题 →':'返回首题';next.className='solid';
       next.onclick=()=>go((idx+1)%queue.length);solution.append(next);
