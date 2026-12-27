@@ -65,3 +65,6 @@
 #paperDesk .theory small{display:inline-block;margin-top:6px}
 #paper-related{display:block;margin-top:14px}
 @media(max-width:600px){#paperDesk .tools select{max-width:100%;font-size:14px;flex:1 1 36%;padding:6px}#paperDesk #paper-jump{flex-basis:100%}#paperDesk .cap select{font-size:15px;width:100%}#paperDesk .tools button{min-height:34px;padding:4px 8px;font-size:14px}#paperDesk .pmat{gap:0 .38em}}
+#paperDesk mfrac:has(msqrt){math-style:normal;margin-inline:.1em}
+#paperDesk mfrac msqrt{padding:.13em .12em .08em}
+#paperDesk math:has(mfrac msqrt){margin-block:.35em}
