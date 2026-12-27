@@ -13,7 +13,7 @@ def convert(source):
     ids = {x['i'] for x in db}
     assert len(ids)==len(db)>0
     for x in db:
-        row = {k:x[k] for k in ('i','g','t','q','o','a','e','n','topic','summary','steps','refs','related','variant') if k in x}
+        row = {k:x[k] for k in ('i','g','t','q','o','a','e','n','topic','summary','steps','refs','related','variant','ch4') if k in x}
         assert set(row.get('related',[]))<=ids
         assert all(row['steps']) and row['refs']
         for version in (row, {**row,**row.get('variant',{})}):

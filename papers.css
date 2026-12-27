@@ -69,24 +69,53 @@
 #paperDesk mfrac msqrt{padding:.13em .12em .08em}
 #paperDesk math:has(mfrac msqrt){margin-block:.35em}
 .quiz-source{color:#526e77;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:6px 0 0}
-#paperDesk .discs{background:#fbfdfd;border:1px solid #d5e4e5;border-radius:12px;margin:14px 0;padding:14px;color:#183943;overflow:hidden;break-inside:avoid}
-#paperDesk .discs figcaption{font-size:16px;color:#154a4b;font-weight:650;line-height:1.5}
-#paperDesk .discs svg{display:block;width:100%;margin:8px auto;font-family:Cambria,"Microsoft YaHei",sans-serif}
-#paperDesk .disc-key{display:flex;gap:4px 15px;flex-wrap:wrap;font-weight:600;font-size:14px}
-#paperDesk .discs p{margin:6px 0 0;color:#4b656c;font-size:14px;line-height:1.6}
-#paperDesk .discs details{border-top:1px solid #d5e4e5;padding-top:7px;margin:10px 0 0;font-size:14px}
-#paperDesk .discs summary{cursor:pointer;color:#00695b;font-weight:600}
-#paperDesk .discs:not(:has(details[open])) .eigmarks{display:none}
-#paperDesk .disc-table{overflow-x:auto;margin:12px 0}
-#paperDesk .disc-table table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;line-height:1.65}
-#paperDesk .disc-table th{background:#edf6f4;color:#11584d}
-#paperDesk .disc-table :is(td,th){border:1px solid #d6e5e3;padding:8px 5px;font-variant-numeric:tabular-nums;overflow-wrap:normal}
-#paperDesk .disc-table td:first-child{white-space:nowrap}
+:is(#paperDesk,#explain) .discs{background:#fbfdfd;border:1px solid #d5e4e5;border-radius:12px;margin:14px 0;padding:14px;color:#183943;overflow:hidden;break-inside:avoid}
+:is(#paperDesk,#explain) .discs figcaption{font-size:16px;color:#154a4b;font-weight:650;line-height:1.5}
+:is(#paperDesk,#explain) .discs svg{display:block;width:100%;margin:8px auto;font-family:Cambria,"Microsoft YaHei",sans-serif}
+:is(#paperDesk,#explain) .disc-key{display:flex;gap:4px 15px;flex-wrap:wrap;font-weight:600;font-size:14px}
+:is(#paperDesk,#explain) .discs p{margin:6px 0 0;color:#4b656c;font-size:14px;line-height:1.6}
+:is(#paperDesk,#explain) .discs details{border-top:1px solid #d5e4e5;padding-top:7px;margin:10px 0 0;font-size:14px}
+:is(#paperDesk,#explain) .discs summary{cursor:pointer;color:#00695b;font-weight:600}
+:is(#paperDesk,#explain) .discs:not(:has(details[open])) .eigmarks{display:none}
+:is(#paperDesk,#explain) .disc-table{overflow-x:auto;margin:12px 0}
+:is(#paperDesk,#explain) .disc-table table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;line-height:1.65}
+:is(#paperDesk,#explain) .disc-table th{background:#edf6f4;color:#11584d}
+:is(#paperDesk,#explain) .disc-table :is(td,th){border:1px solid #d6e5e3;padding:8px 5px;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+:is(#paperDesk,#explain) .disc-table td:first-child{white-space:nowrap}
 @media(max-width:560px){
- #paperDesk .discs{margin:12px -5px 12px -18px;padding:9px}
- #paperDesk .disc-table{margin:10px -4px 10px -16px}
- #paperDesk .disc-table table{font-size:13px}
- #paperDesk .disc-table :is(td,th){padding:6px 3px}
- #paperDesk .discs figcaption{font-size:15px}
- #paperDesk .disc-key{font-size:13px;gap:3px 10px}
+ :is(#paperDesk,#explain) .discs{margin:12px -5px 12px -18px;padding:9px}
+ :is(#paperDesk,#explain) .disc-table{margin:10px -4px 10px -16px}
+ :is(#paperDesk,#explain) .disc-table table{font-size:13px}
+ :is(#paperDesk,#explain) .disc-table :is(td,th){padding:6px 3px}
+ :is(#paperDesk,#explain) .discs figcaption{font-size:15px}
+ :is(#paperDesk,#explain) .disc-key{font-size:13px;gap:3px 10px}
 }
+
+/* Cross-bank practice */
+#mixedView .mx-meta{margin:13px 0}
+#mx-search{flex:1;min-width:160px;width:auto}
+#paperDesk #mixedView .tools :is(button,select,input){font-size:14px;min-height:40px;padding:7px 10px}
+#paperDesk #mixedView .tools [aria-pressed=true],#paperDesk #mx-star[aria-pressed=true]{color:#09695d;background:#e1f4eb;border-color:#458b7c}
+#mx-source{display:block;margin-top:6px}
+#mx-grid{max-height:312px;overflow-y:auto;padding:4px;margin:12px -4px}
+#mx-empty{background:white;border-radius:12px;padding:22px}
+#paperDesk .mx-options{grid-template-columns:minmax(0,1fr);gap:9px}
+#paperDesk .mx-options button{display:flex;gap:16px;align-items:center;text-align:left;overflow-wrap:anywhere}
+#paperDesk .mx-options button>span{min-width:0}
+#mx-solution .mx-rating:not(:empty){margin-top:14px}
+#mx-solution .result{overflow-wrap:anywhere}
+#mixedView .sheet{scroll-margin-top:12px}
+#mixedView .matrix,#stem .matrix,#opts .matrix,#explain .matrix{max-width:100%;overflow-x:auto;overflow-wrap:normal}
+@media(max-width:600px){
+ #paperModes button{flex:1;padding-inline:1px;font-size:15px}
+ #mixedView .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #paperDesk #mixedView .tools :is(button,select,input){width:100%;min-width:0;padding:6px 4px}
+ #paperDesk #mx-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #paperDesk .mx-meta{gap:10px;font-size:14px}
+ #paperDesk .mx-meta small{font-size:13px}
+ #paperDesk #mx-star{padding:6px 9px;font-size:14px;min-height:36px}
+ #paperDesk #mixedView .controls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:5px}
+ #paperDesk #mixedView .controls button{padding-inline:2px}
+ #mx-next{grid-column:3}
+}
+#paperDesk #mx-retry{font-size:14px;min-height:32px;padding:4px 9px;color:var(--green)}

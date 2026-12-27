@@ -4,8 +4,8 @@
   const modes=document.createElement('div'), desk=document.createElement('div');
   modes.id='paperModes'; desk.id='paperDesk'; desk.hidden=true;
   main.before(modes,desk);
-  modes.innerHTML='<button>日常练习</button><button>历年试卷</button>';
-  const [normal,exams]=modes.children;
+  modes.innerHTML='<button>日常练习</button><button>综合刷题</button><button>历年试卷</button>';
+  const [normal,mixed,exams]=modes.children;
   const el=id=>desk.querySelector('#paper-'+id);
   const local=location.protocol==='file:';
   let paper,store,key,pos,showSolution=false;
@@ -17,7 +17,10 @@
   let matches=[],paperIndex=0,total=0,autoTotal=0;
   const itemKey=i=>paper.id+'/'+i;
   const display=q=>q.sec==='解答题'?q.label+' · 解答题':q.sec+' · 第 '+q.label+' 题';
-  desk.innerHTML=`
+  const examView=document.createElement('div'),mixedView=document.createElement('div');
+  mixedView.id='mixedView';mixedView.hidden=true;
+  desk.append(examView,mixedView);
+  examView.innerHTML=`
     <div class="line cap"><select id="paper-choose" aria-label="选择历年试卷"></select>
       <small id="paper-info"></small><small class="end" id="paper-status"></small></div>
     <div class="tools">
@@ -132,7 +135,7 @@
     if(scroll)window.scrollTo(0,0);
   }
   function fit(){
-    if(!desk.hidden)formulaLayout.fit(desk);
+    if(!desk.hidden)formulaLayout.fit(mixedView.hidden?examView:mixedView);
   }
   function draw(){
     const q=paper.items[pos],a=store.answers[pos],tf=isAuto(q),scored=Number.isFinite(a.score);
@@ -220,19 +223,52 @@
     if(!confirm('确定清空这张试卷的答案、草稿和评分？日常练习记录会保留。'))return;
     store={pos:0,answers:{}};whole();go(0);
   };
-  function switchMode(on){
-    document.body.classList.toggle('paperOpen',on);desk.hidden=!on;
-    normal.setAttribute('aria-pressed',String(!on));exams.setAttribute('aria-pressed',String(on));
-    if(on){if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));else fit()}
+  let session;
+  function openMixed(){
+    if(mixedView.hidden)return;
+    if(!db || !state){
+      mixedView.textContent=document.getElementById('msg')?.textContent||'正在载入题库…';
+      return;
+    }
+    session??=createMixed(mixedView,{
+      all,display,bookmarks,
+      saveStars(){
+        localStorage.setItem(prefix+'stars',JSON.stringify([...bookmarks]));
+      }
+    });
+    session.open();
+  }
+  window.addEventListener('practice-ready',openMixed);
+  function switchMode(){
+    const mix=location.hash==='#mixed',exam=location.hash==='#papers';
+    document.body.classList.toggle('paperOpen',mix||exam);
+    desk.hidden=!mix&&!exam;
+    examView.hidden=!exam;mixedView.hidden=!mix;
+    normal.setAttribute('aria-pressed',String(desk.hidden));
+    exams.setAttribute('aria-pressed',String(exam));
+    mixed.setAttribute('aria-pressed',String(mix));
+    if(mix)openMixed();
+    if(exam){
+      if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));
+      else {applyFilter();fit()}
+    }
+    if(desk.hidden && cur){
+      star();
+      if(document.getElementById('mode').selectedIndex===3)filter();
+    }
     window.scrollTo(0,0);
   }
-  normal.onclick=()=>{if(location.hash==='#papers')location.hash='practice';else switchMode(false)};
+  normal.onclick=()=>{location.hash=chapterOnly()?'chapter4':'practice'};
   exams.onclick=()=>{location.hash='papers'};
-  window.addEventListener('hashchange',()=>switchMode(location.hash==='#papers'));
+  mixed.onclick=()=>{location.hash='mixed'};
+  window.addEventListener('hashchange',switchMode);
   document.addEventListener('keydown',e=>{
-    if(!desk.hidden||modes.contains(e.target))e.stopImmediatePropagation();
+    if(!desk.hidden||modes.contains(e.target)){
+      if(!mixedView.hidden)session?.shortcut(e);
+      e.stopImmediatePropagation();
+    }
   },true);
   window.addEventListener('resize',fit);
   document.fonts?.ready.then(fit);
-  switchMode(location.hash==='#papers');
+  switchMode();
 })();

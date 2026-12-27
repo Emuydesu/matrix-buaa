@@ -42,18 +42,21 @@ function rebuild(){
   results=new Map(state.history.map(x=>[x.id,x.ok]));
 }
 function filter(resume=false,target=null){
+  const chapter=chapterOnly();
   const mode=$('mode').selectedIndex;
   const term=$('search').value.trim().toLowerCase();
   list=db.filter(x=>{
+    if(chapter && !x.ch4)return false;
     if(mode===1 && results.has(x.i))return false;
     if(mode===2 && results.get(x.i)!==false)return false;
     if(mode===3 && !state.favorites.includes(x.i))return false;
     if($('type').selectedIndex && x.t!==$('type').value)return false;
     if($('topic').selectedIndex && x.g!==$('topic').value)return false;
     if(!term)return true;
-    if(/^\d+$/.test(term))return x.num===Number(term);
+    if(/^\d+$/.test(term))return questionNumber(x)===Number(term);
     return [x.q,...x.o,x.topic,x.variant?.q].join(' ').toLowerCase().includes(term);
   });
+  if(chapter)list.sort((a,b)=>a.ch4-b.ch4);
   if(random)for(let j=list.length-1;j>0;j--){
     const k=Math.floor(Math.random()*(j+1));
     [list[j],list[k]]=[list[k],list[j]];
@@ -62,6 +65,7 @@ function filter(resume=false,target=null){
   show(Math.max(0,list.findIndex(x=>x.i===id)));
 }
 function jump(id,alternate=false){
+  setChapter(false);
   for(const name of ['mode','type','topic'])$(name).selectedIndex=0;
   $('search').value='';
   filter(false,id);
@@ -71,10 +75,11 @@ function jump(id,alternate=false){
 function toTop(){document.querySelector('article').scrollIntoView({block:'start'})}
 function goTo(j){show(j);toTop()}
 function grid(){
-  const answered=db.filter(x=>results.has(x.i)).length;
-  const right=db.filter(x=>results.get(x.i)).length;
-  $('count').textContent=answered+' / '+db.length;
-  $('bar').max=db.length;
+  const scope=chapterOnly()?db.filter(x=>x.ch4):db;
+  const answered=scope.filter(x=>results.has(x.i)).length;
+  const right=scope.filter(x=>results.get(x.i)).length;
+  $('count').textContent=answered+' / '+scope.length;
+  $('bar').max=scope.length;
   $('bar').value=answered;
   const stats=[[right,'答对'],[answered-right,'答错'],[answered?Math.round(right/answered*100)+'%':'—','正确率']];
   $('stats').replaceChildren(...stats.map(([n,t])=>{
@@ -84,9 +89,9 @@ function grid(){
   $('position').textContent=list.length ? (pos+1)+' / '+list.length : '';
   $('grid').replaceChildren(...list.map((x,j)=>{
     const status=results.has(x.i)?results.get(x.i)?'ok':'bad':'';
-    const b=button(x.num,()=>goTo(j),status+(j===pos?' here':''));
+    const b=button(questionNumber(x),()=>goTo(j),status+(j===pos?' here':''));
     b.title=x.q;
-    b.setAttribute('aria-label','第 '+x.num+' 题 '+({ok:'答对',bad:'答错'}[status]||'未做'));
+    b.setAttribute('aria-label','第 '+questionNumber(x)+' 题 '+({ok:'答对',bad:'答错'}[status]||'未做'));
     if(j===pos)b.setAttribute('aria-current','true');
     return b;
   }));
@@ -115,7 +120,7 @@ function show(j,alternate=false){
   if(!cur){$('stem').textContent='没有符合条件的题目，请调整筛选条件。';return}
   state.last=cur.i;
   save();
-  $('tag').textContent='第 '+cur.num+' 题 · '+cur.t+' · '+cur.g;
+  $('tag').textContent=(chapterOnly()?'日常第 ':'第 ')+cur.num+' 题 · '+cur.t+' · '+cur.g;
   $('stem').replaceChildren(fmt(cur.q));
   $('note').textContent=[cur.n,cur.t==='多选'?'多选题，全部选对才计为正确':''].filter(Boolean).join(' · ');
   $('version').textContent=alt?'切回原题':cur.variant?.q?'换个问法':'换选项顺序';
@@ -168,6 +173,7 @@ function explain(){
   const review=make('details','');
   review.append(make('summary','一句话复盘'),fmt(cur.e));
   box.append(lesson,make('h2','解题过程'),steps,review);
+  showChapterNotes(box,cur);
   formulaLayout.format(box);
   const links=make('div','','row');
   for(const id of cur.related||[]){
@@ -263,6 +269,8 @@ async function start(){
     const old=JSON.parse(localStorage.getItem(key));
     if(valid(old))state=old;
   }catch{warn('无法读取本地记录，请检查浏览器设置。')}
-  rebuild();bind();$('app').hidden=false;filter(true);
+  setupChapter(()=>filter());
+  rebuild();bind();$('app').hidden=false;filter(!chapterOnly());
+  window.dispatchEvent(new Event('practice-ready'));
 }
 start().catch(()=>warn('题库载入失败，请刷新页面。离线调试请通过本地 HTTP 服务打开。'));
