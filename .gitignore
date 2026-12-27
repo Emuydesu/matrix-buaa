@@ -1,0 +1,9 @@
+matrix-buaa-progress*.json
+__pycache__/
+*.pdf
+*.png
+*.zip
+*.log
+.env*
+*.html
+!index.html

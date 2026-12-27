@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>矩阵理论 · 在线练习</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect fill="#11584d" width="36" height="36" rx="9"/><path d="M11 8H8V28H11M25 8H28V28H25" stroke="white" fill="none" stroke-width="1.7"/><path d="M13 13h4v4h-4zm6 6h4v4h-4z" fill="#bdfa93"/><path d="M19 13h4v4h-4zm-6 6h4v4h-4z" fill="white"/></svg>
+<h1>矩阵理论</h1><span class="brand">在线练习</span>
+<button class="push subtle" id="settings">练习记录</button>
+</div></header>
+<main class="wrap">
+<p id="msg" role="status">正在载入题库…</p>
+<div id="app" hidden>
+<div class="toolbar">
+<select id="mode" aria-label="练习范围"><option>全部习题</option><option>未做题</option><option>错题</option><option>收藏</option></select>
+<select id="type" aria-label="题型"><option>全部题型</option><option>单选</option><option>多选</option><option>判断</option></select>
+<select id="topic" aria-label="知识点"><option>全部知识点</option></select>
+<input type="search" id="search" placeholder="搜索题号、题干或考点" aria-label="搜索题号、题干或考点">
+<button id="mix">随机练习</button>
+</div>
+<div class="layout">
+<article>
+<div class="row"><b id="tag"></b><button class="push subtle" id="fav">☆ 收藏</button></div>
+<div id="stem"></div>
+<div class="hint" id="note"></div>
+<div id="opts"></div>
+<div class="row actions"><button id="prev">上一题</button><button id="go" class="primary">提交答案</button><button id="next">下一题</button></div>
+<div class="row alt"><button id="read">直接看解析</button><button id="again" hidden>重做本题</button><button id="version" hidden>换个问法</button><span class="hint push" id="position"></span></div>
+<div id="explain" hidden aria-live="polite"></div>
+</article>
+<aside>
+<div class="row"><h2>练习进度</h2><span id="count" class="push"></span></div>
+<progress id="bar"></progress>
+<div id="stats"></div>
+<div class="row"><h2>答题卡</h2><span class="hint push" id="range"></span></div>
+<div id="grid"></div>
+<div class="legend"><span>未做</span><span>答对</span><span>答错</span></div>
+</aside>
+</div>
+<footer>记录仅保存在此浏览器 · A–D 或 1–4 选择，回车提交，方向键切题</footer>
+</div>
+</main>
+<dialog id="panel"><div class="row"><h2>练习记录</h2><button class="subtle push" id="close">关闭</button></div>
+<p>本页将每次作答、收藏和上次停留的题目保存在当前浏览器，不向服务器上传记录。共用同一个浏览器配置的人会看到同一份进度。清除网站数据或关闭隐私窗口可能丢失记录。</p>
+<p>答题卡按最近一次结果显示。直接看解析不计分。资料引用中的页码是讲义 PDF 页序。</p>
+<div class="row"><button id="backup">导出记录</button><button id="restore">导入记录</button><input id="restoreFile" type="file" accept=".json" hidden><button id="clear">清空答题记录</button></div>
+<p class="hint" id="summary"></p><div id="history"></div></dialog>
+</body>
+</html>
