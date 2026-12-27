@@ -1,0 +1,39 @@
+name: 汇总答案报错
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+concurrency:
+  group: answer-reports
+  cancel-in-progress: false
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 汇总所有已提交的题目反馈
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          for try in 1 2 3; do
+            git fetch origin main
+            git switch --detach origin/main
+            python3 .github/reports.py
+            git add -- ANSWER_REPORTS.md
+            git diff --cached --quiet && exit 0
+            git commit -m "更新答案报错记录"
+            git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1

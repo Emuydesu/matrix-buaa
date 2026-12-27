@@ -190,6 +190,7 @@
         <div class="topic">知识点 · ${q.topic}</div><div class="theory">${q.summary}</div><div class="topic">解题过程</div>
         <ol>${q.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
         <small>题源 · ${answer}</small><button id="paper-related">跨卷练习 · ${q.cat}</button></div>`;
+      if(!local)window.addReportButton?.(solution.querySelector('.result'),'paper/'+paper.id+'/'+(pos+1),paper.title+' · '+display(q),q.topic);
       knowledge.attach(solution.querySelector('.theory'),knowledgeIds,local?sources:null);
       el('related').onclick=()=>{el('scope').selectedIndex=2;el('concept').value=q.cat;applyFilter();window.scrollTo(0,0)};
       if(!tf){

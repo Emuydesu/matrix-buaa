@@ -199,7 +199,11 @@ const knowledge = (() => {
  ],
  "4-14": [
   "盖尔圆盘定理",
-  "每行用 aᵢᵢ 作圆心，用其余元素模之和作半径。所有特征值落在圆盘并集中，与其余盘分离的一组 k 个圆盘恰含 k 个根，按代数重数计。可先作对角相似变换调整半径。"
+  "每行用 aᵢᵢ 作圆心，用其余元素模之和作半径。所有特征值落在圆盘并集中，即每个根至少在一个盘内。两个闭盘严格分离的判据是圆心距大于半径和，相等时两盘仍有公共点。"
+ ],
+ "4-15": [
+  "隔离定理与单纯矩阵",
+  "若一组 k 个圆盘组成与其他圆盘分离的连通分支，该分支恰有 k 个特征值，按代数重数计。若 n 个盘两两分离，便有 n 个互异特征值，对应的特征向量线性无关，故矩阵可相似对角化。"
  ],
  "4-17": [
   "矩阵幂的极限",
@@ -254,8 +258,8 @@ const knowledge = (() => {
   "判断全称命题时可从标量阵、二阶 Jordan 块或非标准正交基入手。例如 A=πI 可逆而 sin A=0。证明不等式则可把两边写成同一组非负量再比较。"
  ],
  "6-7": [
-  "投影与反射",
-  "单位向量 u 给出投影 P=uuᴴ。I−P 将 u 变成零向量，I−2P 将 u 变成 −u，二者都固定 u 的正交补。前者不可逆，后者是 Householder 反射。"
+  "填空题 · 解空间、投影与谱",
+  "解空间的交可上下拼接方程组再求核。判单纯矩阵可检验行盖尔圆盘是否两两分离。单位向量 u 给出投影 P=uuᴴ。I−P 将 u 变成零向量，I−2P 将 u 变成 −u，二者都固定 u 的正交补。前者不可逆，后者是 Householder 反射。"
  ],
  "6-8": [
   "幂级数的边界",
@@ -374,5 +378,13 @@ const knowledge = (() => {
       };
     }
   }
-  return {attach};
+  function sourceLabel(q){
+    const tag=document.getElementById('tag');
+    tag.parentElement.nextElementSibling?.classList.contains('quiz-source') && tag.parentElement.nextElementSibling.remove();
+    if(!q)return;
+    const label=document.createElement('div');label.className='quiz-source';
+    label.textContent='题目来源：雨X堂'+(/补拟|改编/.test(q.n||'')?' · '+q.n:'');
+    tag.parentElement.after(label);
+  }
+  return {attach,sourceLabel};
 })();

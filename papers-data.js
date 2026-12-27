@@ -116,6 +116,7 @@ const matrixPapers = [
         "steps": [
           "取 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。交换坐标保持内积，所以它确实是正交变换。选一组基 <math><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
           "因为 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><msub><mi>e</mi><mn>1</mn></msub></mrow></math>，把两组坐标按列排列得到 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "具体地，第一列是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，第二列是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。两列点积为零，但长度分别为 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math> 和 <math><mrow><mn>2</mn></mrow></math>，所以这组坐标没有保持通常的欧氏长度。",
           "计算 <math><mrow><msup><mi>C</mi><mi>T</mi></msup><mi>C</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02260;</mo><mi>I</mi></mrow></math>，故该矩阵不正交。",
           "一般基下有 <math><mrow><msup><mi>C</mi><mi>T</mi></msup><mi>G</mi><mi>C</mi><mo>&#x0003D;</mo><mi>G</mi></mrow></math>，其中 <math><mrow><mi>G</mi></mrow></math> 是基的度量矩阵。若补上“在标准正交基下”，就有 <math><mrow><mi>G</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，结论成立。",
           "再看斜基 β=((1,0)ᵀ,(1,1)ᵀ)。逆时针转 90° 后两列坐标为 (−1,1)ᵀ、(−2,1)ᵀ。C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>-2</span><span>1</span><span>1</span></span>，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>2</span></span>。此时 CᵀGC=G，直接验算 CᵀC 却不等于 I。"
@@ -141,6 +142,7 @@ const matrixPapers = [
         "steps": [
           "由正规矩阵谱定理，<math><mrow><mi>A</mi></mrow></math> 的不同特征子空间互相正交，直和为全空间。对 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>x</mi></mrow></math>，由交换性得 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>B</mi><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>B</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>B</mi><mi>x</mi></mrow></math>。",
           "因此每个特征子空间都在 <math><mrow><mi>B</mi></mrow></math> 下不变。在按这些子空间分组的标准正交基下，<math><mrow><mi>B</mi></mrow></math> 分块对角，且正规性保证每个块都正规。",
+          "写成 <math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>B</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>B</mi><mi>s</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 后，<math><mrow><msup><mi>B</mi><mi>H</mi></msup><mi>B</mi></mrow></math> 与 <math><mrow><mi>B</mi><msup><mi>B</mi><mi>H</mi></msup></mrow></math> 的第 <math><mrow><mi>j</mi></mrow></math> 个对角块分别是 <math><mrow><msubsup><mi>B</mi><mi>j</mi><mi>H</mi></msubsup><msub><mi>B</mi><mi>j</mi></msub></mrow></math> 和 <math><mrow><msub><mi>B</mi><mi>j</mi></msub><msubsup><mi>B</mi><mi>j</mi><mi>H</mi></msubsup></mrow></math>。由整个矩阵正规，逐块比较就得二者相等。",
           "在每块内部再酉对角化 <math><mrow><mi>B</mi></mrow></math>，此时 <math><mrow><mi>A</mi></mrow></math> 在该块内是数量矩阵，仍为对角形。于是有同一酉矩阵 <math><mrow><mi>U</mi></mrow></math> 使 <math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>A</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>1</mn></msub></mrow></math>，<math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>B</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>2</mn></msub></mrow></math>。",
           "所以 <math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>A</mi><mi>B</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>1</mn></msub><msub><mi>D</mi><mn>2</mn></msub></mrow></math> 为对角矩阵。能酉对角化就正规，又 <math><mrow><mi>B</mi><mi>A</mi><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi></mrow></math>，故二者均正规。"
         ],
@@ -161,6 +163,7 @@ const matrixPapers = [
         "a": "对",
         "steps": [
           "按从大到小排列奇异值 <math><mrow><msub><mi>&#x003C3;</mi><mn>1</mn></msub><mo>&#x02265;</mo><mo>&#x022EF;</mo><mo>&#x02265;</mo><msub><mi>&#x003C3;</mi><mi>n</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math>，谱范数等于最大的奇异值 <math><mrow><msub><mi>&#x003C3;</mi><mn>1</mn></msub></mrow></math>。",
+          "把 <math><mrow><mi>A</mi></mrow></math> 写成 <math><mrow><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>H</mi></msup></mrow></math>。左乘酉矩阵保持长度。令 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><msup><mi>V</mi><mi>H</mi></msup><mi>x</mi></mrow></math>，则单位向量 <math><mrow><mi>x</mi></mrow></math> 对应单位向量 <math><mrow><mi>y</mi></mrow></math>，而 <math><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>x</mi><msubsup><mo stretchy=\"false\">‖</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msubsup><mi>&#x003C3;</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><msup><mo stretchy=\"false\">&#x0007C;</mo><mn>2</mn></msup><mo>&#x02264;</mo><msubsup><mi>&#x003C3;</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math>。取 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math> 就能达到这个上界。",
           "Frobenius 范数的平方为 <math><mrow><mo>tr</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mi>H</mi></msup><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msubsup><mi>&#x003C3;</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>。",
           "各项都非负，故 <math><mrow><msubsup><mi>&#x003C3;</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02264;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msubsup><mi>&#x003C3;</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>。开平方即得结论。等号成立当且仅当其余奇异值全为零，即秩不超过 1。",
           "例如 A=diag(3,4)，最大奇异值为 4，平方和开根号为 5。若改成 diag(0,4)，两个范数就都是 4。"
@@ -184,6 +187,7 @@ const matrixPapers = [
           "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>I</mi></mrow></math>。仅有 <math><mrow><msub><mi>N</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 非零，因而 <math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。这里 <math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，要逐项分析收敛性。",
           "把 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>N</mi></mrow></math> 作二项式展开。含 <math><mrow><mi>N</mi></mrow></math> 二次及以上的项全部消失，得到 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>N</mi></mrow></math>。",
           "除以 <math><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math>。对角元产生 <math><mrow><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mi>k</mi><mn>2</mn></msup></mrow></math>，绝对收敛。第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 项产生 <math><mrow><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0002F;</mo><mi>k</mi></mrow></math>，按交错级数判别法收敛。其余元素为零，故矩阵级数收敛。",
+          "还可以直接写出和。由交错调和级数及交错平方倒数级数，<math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mi>k</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>12</mn><mo stretchy=\"false\">&#x00029;</mo><mi>I</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>ln</mi><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mi>N</mi></mrow></math>。判断收敛性时只需说明各元素是否收敛，无需求出这两个常数。",
           "但 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x02265;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math>，而调和级数发散。有限维空间中范数等价，所以该级数仅条件收敛。"
         ],
         "pts": 2,
@@ -223,9 +227,11 @@ const matrixPapers = [
         "a": "<math><mrow><mn>1</mn></mrow></math>",
         "steps": [
           "对 A 作行变换。用第一行减去第二行得到 (0,1,0,−1)，以它消去第二列的其他元素，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>2</span><span>0</span><span>1</span><span>0</span><span>-1</span></span>。",
+          "把上一步拆开。先用原第一行减第二行，交换两行得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span></span>。再做第一行减第二行，最后一列变成 1−(−1)=2，因此两式是 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 和 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>x</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
           "第 1、2 列有主元，故 rank A=2。共有 4 个未知量，dim V₁=4−2=2。令 x₃=s，x₄=t，得到 x₂=t，x₁=−s−2t。",
           "所以 x=s(−1,0,1,0)ᵀ+t(−2,1,0,1)ᵀ。这两个向量是基础解系。即使另找到第三个解，它也一定能由这两个向量线性表示。",
-          "把 x 代入 Bx=0，两行依次给出 −2s−4t=0 和 2s+4t=0。两式互为相反数，只多了一个独立约束 s=−2t。",
+          "把 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mi>s</mi><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math> 代回另一组方程。第一行给出 <math><mrow><mn>2</mn><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mi>s</mi><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mi>t</mi><mo>&#x0002B;</mo><mi>t</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><mi>s</mi><mo>&#x02212;</mo><mn>4</mn><mi>t</mi></mrow></math>，第二行给出 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mi>s</mi><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mi>t</mi><mo>&#x0002B;</mo><mn>3</mn><mi>s</mi><mo>&#x0002B;</mo><mn>7</mn><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn><mi>s</mi><mo>&#x0002B;</mo><mn>4</mn><mi>t</mi></mrow></math>。",
+          "令这两个分量都等于零。因为它们互为相反数，只多了一个独立约束 <math><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><mi>t</mi></mrow></math>。",
           "代回得 x=t(0,1,−2,1)ᵀ，只剩一个自由变量，所以交空间维数为 1。也可以把 A、B 上下拼接，得到秩为 3 的矩阵，直接计算 4−3=1。"
         ],
         "pts": 4,
@@ -249,7 +255,9 @@ const matrixPapers = [
         "steps": [
           "以原向量组作为其张成空间的基，把新向量对应的系数逐列写出。",
           "得到系数矩阵 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>k</mi></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。新向量组线性无关等价于 <math><mrow><mi>C</mi></mrow></math> 可逆。",
-          "沿第一行展开，<math><mrow><mo movablelimits=\"true\">det</mo><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi></mrow></math>，故 <math><mrow><mi>k</mi><mo>&#x02260;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>。检验边界，若 <math><mrow><mi>k</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，第一个新向量减第二个再加第三个恰好为零。"
+          "若将三个新向量依次乘以 <math><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math> 再相加，得到 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>k</mi><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub></mrow></math>。原向量组无关，所以这个和为零恰好要求三个系数都为零，即 <math><mrow><mi>C</mi><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "第一行非零元素位于第 1、3 列，余子式的符号均为正。故 <math><mrow><mo movablelimits=\"true\">det</mo><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0</mn><mo>&#x000B7;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x000B7;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi></mrow></math>。",
+          "要让齐次方程只有零解，必须且只需 <math><mrow><mi>k</mi><mo>&#x02260;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>。若 <math><mrow><mi>k</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，第一个新向量减第二个再加第三个恰好为零，可以验证这个排除值。"
         ],
         "pts": 4,
         "review": 7,
@@ -269,6 +277,7 @@ const matrixPapers = [
         "steps": [
           "向量 <math><mrow><mi>w</mi></mrow></math> 的每个分量都是 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mrow><mspace height=\"0.68em\" width=\"0.06em\"></mspace><mi>n</mi><mspace width=\"0.11em\"></mspace></mrow></msqrt></mrow></math>，所以 <math><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。",
           "计算 <math><mrow><mi>M</mi><mi>w</mi><mo>&#x0003D;</mo><mi>w</mi><mo>&#x02212;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。由于 <math><mrow><mi>w</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，矩阵 <math><mrow><mi>M</mi></mrow></math> 存在非零核向量，故行列式为零。",
+          "也可以直接读出特征值。任取 <math><mrow><mi>v</mi><mi>&#x027C2;</mi><mi>w</mi></mrow></math>，有 <math><mrow><mi>M</mi><mi>v</mi><mo>&#x0003D;</mo><mi>v</mi><mo>&#x02212;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>w</mi><mi>T</mi></msup><mi>v</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>v</mi></mrow></math>。沿 <math><mrow><mi>w</mi></mrow></math> 方向的特征值为 0，其余 <math><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 个特征值都为 1，故乘积为 0。",
           "几何上它把向量投影到 <math><mrow><mi>w</mi></mrow></math> 的正交补。注意反射矩阵写作 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mn>2</mn><mi>w</mi><msup><mi>w</mi><mi>T</mi></msup></mrow></math>，多了系数 2。"
         ],
         "pts": 4,
@@ -287,7 +296,7 @@ const matrixPapers = [
         "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mn>1</mn></msub><mo>&#x0003D;</mo></mrow></math> ____，<math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mo>&#x0221E;</mo></mrow></msub><mo>&#x0003D;</mo></mrow></math> ____，<math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo></mrow></math> ____。",
         "a": "<math><mrow><mn>4</mn></mrow></math>，<math><mrow><mn>3</mn></mrow></math>，<math><mrow><msqrt><mrow><mn>18</mn></mrow></msqrt></mrow></math>",
         "steps": [
-          "矩阵 1 范数取最大绝对列和。三列的绝对值之和都是 <math><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math>。",
+          "用定义 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mi>j</mi></msub><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow></math>，各列分别给出 <math><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn></mrow></math>。三者都等于 4，故矩阵 1 范数为 4。",
           "<math><mrow><mi>A</mi><mi>x</mi></mrow></math> 是第 1 列加第 3 列，结果是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。这里取向量无穷范数，即最大的分量绝对值 3。",
           "矩阵有三个 2 和六个 1，因此 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>3</mn><mo>&#x000B7;</mo><msup><mn>2</mn><mn>2</mn></msup><mo>&#x0002B;</mo><mn>6</mn><mo>&#x000B7;</mo><msup><mn>1</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><mn>18</mn></mrow></msqrt></mrow></math>。"
         ],
@@ -309,6 +318,7 @@ const matrixPapers = [
         "steps": [
           "三重根说明对应 2 的所有 Jordan 块总阶数为 3。矩阵是三阶，所以没有其他特征值。",
           "只有一个线性无关的特征向量说明几何重数是 1。几何重数等于这个特征值对应的 Jordan 块数。",
+          "把 3 拆成正整数之和，只有 <math><mrow><mn>3</mn></mrow></math>、<math><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn></mrow></math>、<math><mrow><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn></mrow></math> 三种方式。后两种分别有两个、三个块，因而至少有两个线性无关的特征向量，与题设矛盾。",
           "故只能有一个三阶块。主对角线全为 2，紧贴主对角线的上方两项为 1，其余为 0。"
         ],
         "pts": 4,
@@ -327,9 +337,13 @@ const matrixPapers = [
         "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>7</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>5</mn></mtd><mtd><mi mathvariant=\"normal\">i</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>6</mn><mi mathvariant=\"normal\">i</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则 <math><mrow><mi>A</mi></mrow></math> ____（填“是”或者“不是”）单纯矩阵。",
         "a": "是",
         "steps": [
-          "按行计算盖尔圆盘。三行的圆心依次是 <math><mrow><mn>7</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>6</mn><mi mathvariant=\"normal\">i</mi></mrow></math>，非对角元绝对值之和依次是 <math><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math>。",
-          "三对圆心距分别为 <math><mrow><mn>12</mn><mo>&#x0002C;</mo><msqrt><mrow><mn>85</mn></mrow></msqrt><mo>&#x0002C;</mo><msqrt><mrow><mn>61</mn></mrow></msqrt></mrow></math>，对应半径和为 <math><mrow><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn></mrow></math>。每个距离都大于对应半径和，三个闭圆盘两两分离。",
-          "由盖尔圆盘的隔离定理，每个孤立圆盘内恰有一个特征值，按代数重数计。因此有三个互异特征值，矩阵可对角化，即为单纯矩阵。"
+          "先确认目标。单纯矩阵是指可相似对角化的矩阵。三阶矩阵若有三个不同的特征值，就能取到三个线性无关的特征向量。下面证明这三个根确实互异。",
+          "逐行取圆心与半径。对角元保留正负号和虚数单位，非对角元先分别取模再相加。特别地，|i|=1。<div class=\"disc-table\"><table><thead><tr><th>行</th><th>圆心</th><th>半径的计算</th><th>闭圆盘</th></tr></thead><tbody><tr><td>1</td><td>7</td><td>|0| + |1| = 1</td><td>|z−7| ≤ 1</td></tr><tr><td>2</td><td>−5</td><td>|−1| + |i| = 2</td><td>|z+5| ≤ 2</td></tr><tr><td>3</td><td>6i</td><td>|0| + |1| = 1</td><td>|z−6i| ≤ 1</td></tr></tbody></table></div>",
+          "令 z=x+iy。把 7、−5 标在实轴上，6i 标在虚轴上，再按半径 1、2、1 作圆。以第三个盘为例，|z−6i|≤1 等价于 x²+(y−6)²≤1。<figure class=\"discs\"><figcaption>行盖尔圆盘 · 三个孤立区域</figcaption><svg viewBox=\"0 0 610 424\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　7，半径 1。D₂　−5，半径 2。D₃　6i，半径 1\"><rect width=\"610\" height=\"424\" fill=\"#fbfdfd\"/><path d=\"M77.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"77.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M145.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"145.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−4</text><path d=\"M213.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"213.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M281.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"281.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M349.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"349.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M417.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"417.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M485.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"485.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M553.0 17 V399\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"418\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M32 365.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"371.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 297.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"303.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 229.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"235.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 161.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"167.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M32 93.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"99.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">6</text><path d=\"M31 297.0 H589 l-9 -4 m9 4 l-9 4 M281.0 399 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"287.0\">Re</text><text x=\"290.0\" y=\"22\">Im</text></g><polygon points=\"519.0,297.0 111.0,297.0 281.0,93.0\" stroke=\"#70818c\" fill=\"none\" stroke-width=\"1.9\" stroke-dasharray=\"7,5\"/><circle cx=\"111.0\" cy=\"297.0\" r=\"68.0\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"111.0\" cy=\"297.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"111.0\" y=\"393.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><path d=\"M111.0 297.0 h68.0\" stroke=\"#365ec0\" stroke-width=\"2.5\"/><circle cx=\"519.0\" cy=\"297.0\" r=\"34.0\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"519.0\" cy=\"297.0\" r=\"4\" fill=\"#006d66\"/><text x=\"519.0\" y=\"359.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><path d=\"M519.0 297.0 h34.0\" stroke=\"#006d66\" stroke-width=\"2.5\"/><circle cx=\"281.0\" cy=\"93.0\" r=\"34.0\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"281.0\" cy=\"93.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"281.0\" y=\"47.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><path d=\"M281.0 93.0 h34.0\" stroke=\"#a44c10\" stroke-width=\"2.5\"/><g class=\"eigmarks\"><path d=\"M101.49 293.48l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M278.74 84.31l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M512.77 291.2l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　7，半径 1</span><span style=\"color:#365ec0\">D₂　−5，半径 2</span><span style=\"color:#a44c10\">D₃　6i，半径 1</span></div><p>实轴与虚轴等比例。实心点为圆心，短实线为半径，虚线连接圆心。</p><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 −5.103−0.073i，0.11+6.079i，6.993−0.006i。这些近似值仅用于核对图形。</p></details></figure>",
+          "严格检验两两分离。两闭圆盘不相交的条件是圆心距严格大于半径和。对虚轴上的圆心要同时计算横向和纵向距离。<div class=\"disc-table\"><table><thead><tr><th>圆盘</th><th>圆心距</th><th>半径和</th></tr></thead><tbody><tr><td>D₁、D₂</td><td>|7−(−5)| = 12</td><td>1+2 = 3</td></tr><tr><td>D₁、D₃</td><td>|7−6i| = √(7²+6²) = √85</td><td>1+1 = 2</td></tr><tr><td>D₂、D₃</td><td>|−5−6i| = √(5²+6²) = √61</td><td>2+1 = 3</td></tr></tbody></table></div>比较平方可得 144>9、85>4、61>9，所以三对都严格分离。",
+          "应用盖尔圆盘定理的计数结论。每个孤立盘各含一个特征值，按代数重数计算。三个盘没有公共点，且两两不相交，因此三个特征值互不相同，每个代数重数都是 1。",
+          "分别取非零特征向量 v₁、v₂、v₃。不同特征值对应的特征向量线性无关，故 P=(v₁,v₂,v₃) 可逆，且 P⁻¹AP=diag(λ₁,λ₂,λ₃)。所以 A 是单纯矩阵，应填“是”。",
+          "易错点。这里 A 含虚数，不能用实矩阵的共轭根性质。圆心也不等于已求出的特征值，圆盘只给出位置范围。"
         ],
         "pts": 4,
         "review": 7,
@@ -339,17 +353,26 @@ const matrixPapers = [
         "type": "填空",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "本题只需证明有三个互异的特征值。用盖尔圆盘定位，再用隔离定理计数，可以省去解复系数三次方程的过程。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15",
+          "3-16"
+        ]
       },
       {
         "topic": "选取极大无关列作满秩分解",
         "q": "<math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>A</mi></mrow></math> 的满秩分解为 ____。",
         "a": "一种结果是 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>F</mi><mi>G</mi></mrow></math>，其中 <math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
         "steps": [
-          "记各列为 <math><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>4</mn></msub></mrow></math>。前两列不成比例，而 <math><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>，所以秩为 2。",
-          "令 <math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。将原矩阵每列在这组基下的坐标作为 <math><mrow><mi>G</mi></mrow></math> 的列，依次为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
-          "<math><mrow><mi>F</mi></mrow></math> 列满秩，<math><mrow><mi>G</mi></mrow></math> 前两列构成单位阵，故行满秩。核对 <math><mrow><mi>F</mi><mi>G</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math> 即可。分解不唯一，满足上述条件的其他分解也正确。"
+          "初等行变换保持秩。先做 R₂←R₂+R₁，R₃←R₃+R₁，R₄←R₄−R₁，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−2</span><span>2</span><span>2</span><span>0</span><span>2</span><span>−2</span><span>−2</span></span>。",
+          "交换第 2、3 行，将新第 2 行除以 −2，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>2</span><span>−2</span><span>−2</span></span>。",
+          "再做 R₁←R₁+R₂，R₄←R₄−2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以秩为 2。注意四列都非零，但主元只在第 1、2 列。",
+          "回到原矩阵，取第 1、2 列组成 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span></span>。取行最简形的两条非零行组成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span></span>。",
+          "记原矩阵前两列为 <math><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>。分别用 F 乘 G 的四列。第 1 列为 <math><mrow><mn>1</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>1</mn></msub></mrow></math>，第 2 列为 <math><mrow><mn>0</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>1</mn><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>。第 3、4 列都是 <math><mrow><mn>0</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "因此 FG=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span></span> <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span></span> = <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>−1</span><span>−1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>−1</span><span>−1</span></span>=A。F 的列线性无关，G 左端是单位阵，故 F 列满秩、G 行满秩。",
+          "一般证明也一样。设可逆矩阵 P 记录全部行变换。按主元列号抽取原矩阵的列后，<math><mrow><mi>P</mi><mi>F</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>I</mi><mi>r</mi></msub></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，所以 <math><mrow><mi>P</mi><mi>F</mi><mi>G</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>G</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mi>A</mi></mrow></math>。左乘 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 即得 A=FG。若在消元时也做列变换，则要另行还原列变换。",
+          "满秩分解并不唯一。对任意二阶可逆矩阵 S，有 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>F</mi><mi>S</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>S</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>G</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi><mi>G</mi></mrow></math>，两个因子的秩也不变。"
         ],
         "pts": 4,
         "review": 7,
@@ -367,7 +390,9 @@ const matrixPapers = [
         "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>a</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>a</mi><mo>&#x02208;</mo><mi mathvariant=\"double-struck\">R</mi></mrow></math>，若极限 <math><mrow><msub><mo>lim</mo><mrow><mi>k</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow></msub><msup><mi>A</mi><mi>k</mi></msup></mrow></math> 存在，则 <math><mrow><mi>a</mi></mrow></math> 的取值范围是 ____。",
         "a": "<math><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003C;</mo><mi>a</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math>",
         "steps": [
+          "先算 <math><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1+a</span><span>0</span><span>a²</span></span>。若 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>sₖ</span><span>0</span><span>aᵏ</span></span>，右乘 <math><mrow><mi>A</mi></mrow></math> 得 <math><mrow><msup><mi>A</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1+a sₖ</span><span>0</span><span>aᵏ⁺¹</span></span>。所以 <math><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，<math><mrow><msub><mi>s</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>a</mi><msub><mi>s</mi><mi>k</mi></msub></mrow></math>。",
           "逐次相乘得 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn><mo>&#x0002B;</mo><mi>a</mi><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msup><mi>a</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><msup><mi>a</mi><mi>k</mi></msup></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。极限存在要求右上角和右下角都收敛。",
+          "对 <math><mrow><mi>a</mi><mo>&#x02260;</mo><mn>1</mn></mrow></math>，将 <math><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math> 减去 <math><mrow><mi>a</mi><msub><mi>s</mi><mi>k</mi></msub></mrow></math> 得 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>a</mi><mi>k</mi></msup></mrow></math>，于是 <math><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>a</mi><mi>k</mi></msup><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。当 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 时不能用这个分式，需回到原和式。",
           "若 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>a</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>，则 <math><mrow><msup><mi>a</mi><mi>k</mi></msup><mo>&#x02192;</mo><mn>0</mn></mrow></math>，右上角趋于 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，故极限存在，且左上角始终为 1。",
           "若 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>a</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003E;</mo><mn>1</mn></mrow></math>，右下角无界。若 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，右下角振荡。若 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，右上角等于 <math><mrow><mi>k</mi></mrow></math>，同样发散。故只取开区间。"
         ],
@@ -388,8 +413,11 @@ const matrixPapers = [
         "a": "是，维数为 <math><mrow><mn>3</mn></mrow></math>。按收敛级数的和理解。",
         "steps": [
           "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math>。直接相乘，<math><mrow><msup><mi>N</mi><mn>2</mn></msup></mrow></math> 仅第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 项为 1，<math><mrow><msup><mi>N</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。由主对角、第一条上副对角和右上角依次比较可知 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x0002C;</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></math> 线性无关。",
+          "具体写出 <math><mrow><mi>N</mi><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span></span> 和 <math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。若 <math><mrow><mi>u</mi><mi>I</mi><mo>&#x0002B;</mo><mi>v</mi><mi>N</mi><mo>&#x0002B;</mo><mi>w</mi><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，则第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 项依次给出 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>、<math><mrow><mi>v</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>、<math><mrow><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故 <math><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
           "对非负整数 <math><mrow><mi>i</mi></mrow></math>，<math><mrow><msup><mi>A</mi><mi>i</mi></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>i</mi><mi>N</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>i</mi><mo stretchy=\"false\">&#x00028;</mo><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>N</mi><mn>2</mn></msup></mrow></math>。另外 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mi>N</mi><mo>&#x0002B;</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></math>，所以所有部分和均在 <math><mrow><mi>W</mi><mo>&#x0003D;</mo><mo>span</mo><mo stretchy=\"false\">&#x0007B;</mo><mi>I</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x0002C;</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 内。",
+          "这里的幂公式来自 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>N</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>i</mi></msup></mrow></math> 的二项式展开，三次及以上的项全部为零。下标从 <math><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math> 开始，另验 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>N</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>N</mi><mo>&#x0002B;</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><msup><mi>N</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，所以负一次幂也在同一空间中。",
           "有限维子空间 <math><mrow><mi>W</mi></mrow></math> 是闭的，收敛级数的和仍在 <math><mrow><mi>W</mi></mrow></math> 内。反过来，<math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math>，<math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn><mi>A</mi><mo>&#x0002B;</mo><mi>I</mi></mrow></math>，所以 <math><mrow><mi>W</mi></mrow></math> 中任意元素用有限项便能表示。由此 <math><mrow><msub><mi>S</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mi>W</mi></mrow></math>。",
+          "具体到任意 <math><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math>，有 <math><mrow><mi>u</mi><mi>I</mi><mo>&#x0002B;</mo><mi>v</mi><mi>N</mi><mo>&#x0002B;</mo><mi>w</mi><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo>&#x02212;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><mi>I</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>v</mi><mo>&#x02212;</mo><mn>2</mn><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>w</mi><msup><mi>A</mi><mn>2</mn></msup></mrow></math>。取这三个系数为 <math><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mn>2</mn></msub></mrow></math>，其余取零就得到有限和。因此集合对加法和数乘封闭，维数为 3。",
           "原题的任意实系数不保证收敛。例如令每项系数为 1，主对角的部分和就会发散。参考答案将集合解释为所有实际存在的和。"
         ],
         "pts": 4,
@@ -411,8 +439,11 @@ const matrixPapers = [
           "（1）设 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math>，<math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>l</mi><mi>j</mi></msub><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math>。基下坐标唯一，定义良好。对任意实数 <math><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></math>，向量 <math><mrow><mi>s</mi><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mi>y</mi></mrow></math> 的第 <math><mrow><mi>j</mi></mrow></math> 个坐标为 <math><mrow><mi>s</mi><msub><mi>k</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mi>t</mi><msub><mi>l</mi><mi>j</mi></msub></mrow></math>。",
           "依定义 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><msub><mi>k</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mi>t</mi><msub><mi>l</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>t</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，同时得到可加性与齐次性。",
           "（2）将基向量及其像分别按列排列。记 <math><mrow><mi>P</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>Y</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。矩阵 <math><mrow><mi>Y</mi></mrow></math> 的列是像的标准坐标，还须换到题设基。",
-          "所求矩阵 <math><mrow><mi>C</mi></mrow></math> 满足 <math><mrow><mi>P</mi><mi>C</mi><mo>&#x0003D;</mo><mi>Y</mi></mrow></math>。对增广矩阵 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>P</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 行化简，或求得 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math> 后计算 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>Y</mi></mrow></math>。",
-          "例如第一列是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，代回 <math><mrow><mo>&#x02212;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。其余两列依次是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
+          "若第 <math><mrow><mi>j</mi></mrow></math> 列是 <math><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow></math>，按坐标定义有 <math><mrow><mi>P</mi><msub><mi>c</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。三列合起来就是 <math><mrow><mi>P</mi><mi>C</mi><mo>&#x0003D;</mo><mi>Y</mi></mrow></math>。下面用同一组初等行变换同时解这三个方程组。先写增广矩阵，竖线左边为 <math><mrow><mi>P</mi></mrow></math>，右边为 <math><mrow><mi>Y</mi></mrow></math>。<br><span class=\"pmat\" style=\"grid-template-columns:repeat(7,auto)\"><span>1</span><span>2</span><span>1</span><span>│</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>│</span><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>1</span><span>│</span><span>1</span><span>0</span><span>1</span></span>",
+          "用第三行加第一行，得到第三行 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x02223;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。再用第三行减去第二行的 3 倍，得到 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x02223;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>4</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。将这一行变号后得到<br><span class=\"pmat\" style=\"grid-template-columns:repeat(7,auto)\"><span>1</span><span>2</span><span>1</span><span>│</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>│</span><span>1</span><span>1</span><span>2</span><span>0</span><span>0</span><span>1</span><span>│</span><span>2</span><span>4</span><span>4</span></span>。",
+          "先用第二行减第三行，右侧变为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。第一行减第三行后右侧为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>5</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，再减去更新后第二行的 2 倍，得到 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "此时左侧成为 <math><mrow><mi>I</mi></mrow></math>，右侧就是所求矩阵 <math><mrow><mi>C</mi><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>1</span><span>−1</span><span>−3</span><span>−2</span><span>2</span><span>4</span><span>4</span></span>。读矩阵时按列看，例如第一列说明 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "核对其余两列。第二列给出 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>3</mn><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>4</mn><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，第三列给出 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>2</mn><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>4</mn><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。三列均和题设一致。"
         ],
         "pts": 13,
         "review": 3,
@@ -431,10 +462,14 @@ const matrixPapers = [
         "a": "<math><mrow><mi>A</mi><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>5</mn><msub><mi>E</mi><mn>5</mn></msub><mo>&#x02212;</mo><mn>5</mn><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>，<math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。下标表示对应特征值。",
         "steps": [
           "（1）沿第一列展开，<math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mn>16</mn><mo stretchy=\"false\">]</mo></mrow></math>。得到三个互异特征值 <math><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>5</mn></mrow></math>，所以可对角化。",
-          "对每个特征值，用在该点取 1、其余两点取 0 的插值多项式构造谱阵。代入 <math><mrow><mi>A</mi></mrow></math> 得 <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>24</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
-          "同理 <math><mrow><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>40</mn><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
-          "最后 <math><mrow><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>60</mn><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。三者之和为 <math><mrow><mi>I</mi></mrow></math>，按特征值加权相加即得 <math><mrow><mi>A</mi></mrow></math>。",
-          "（2）各谱阵幂等，且不同谱阵的乘积为零。故 <math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>5</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>。因指数是偶数，后两项可以合并。"
+          "对每个特征值 <math><mrow><mi>&#x003BB;</mi></mrow></math>，构造 <math><mrow><msub><mi>p</mi><mi>&#x003BB;</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，其中 <math><mrow><mi>&#x003BC;</mi></mrow></math> 遍历另外两个特征值。令 <math><mrow><msub><mi>E</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mi>&#x003BB;</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。若 <math><mrow><mi>A</mi><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003BD;</mi><mi>v</mi></mrow></math>，则 <math><mrow><msub><mi>E</mi><mi>&#x003BB;</mi></msub><mi>v</mi><mo>&#x0003D;</mo><msub><mi>p</mi><mi>&#x003BB;</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BD;</mi><mo stretchy=\"false\">&#x00029;</mo><mi>v</mi></mrow></math>，所以它保留属于 <math><mrow><mi>&#x003BB;</mi></mrow></math> 的特征向量，消去其余两类。",
+          "先算一次 <math><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>24</span><span>0</span><span>25</span><span>0</span><span>0</span><span>0</span><span>25</span></span>，三个谱阵都能用它表示。例如第一行第 2 项是 <math><mrow><mn>4</mn><mo>&#x02212;</mo><mn>12</mn><mo>&#x0002B;</mo><mn>8</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，第 3 项是 <math><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>16</mn><mo>&#x0002B;</mo><mn>6</mn><mo>&#x0003D;</mo><mn>24</mn></mrow></math>。右下二阶块平方后，对角元都是 <math><mrow><mn>9</mn><mo>&#x0002B;</mo><mn>16</mn><mo>&#x0003D;</mo><mn>25</mn></mrow></math>，非对角元都是 <math><mrow><mo>&#x02212;</mo><mn>12</mn><mo>&#x0002B;</mo><mn>12</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "对特征值 1，分母为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>24</mn></mrow></math>。<br><math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>25</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>24</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。",
+          "对特征值 5，分母为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>5</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>5</mn><mo>&#x0002B;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>40</mn></mrow></math>。分子 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>4</mn><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>16</span><span>32</span><span>0</span><span>8</span><span>16</span><span>0</span><span>16</span><span>32</span></span>。<br>因此 <math><mrow><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>2</span><span>4</span><span>0</span><span>1</span><span>2</span><span>0</span><span>2</span><span>4</span></span>。",
+          "对特征值 <math><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></math>，分母为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>5</mn><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>5</mn><mo>&#x02212;</mo><mn>5</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>60</mn></mrow></math>。分子 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>6</mn><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>−24</span><span>12</span><span>0</span><span>48</span><span>−24</span><span>0</span><span>−24</span><span>12</span></span>。<br>因此 <math><mrow><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>−2</span><span>1</span><span>0</span><span>4</span><span>−2</span><span>0</span><span>−2</span><span>1</span></span>。",
+          "三类特征向量合起来构成一组基。在这组基上，<math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0002B;</mo><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，且 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>5</mn><msub><mi>E</mi><mn>5</mn></msub><mo>&#x02212;</mo><mn>5</mn><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>，这就是所求谱分解。直接相加可核验第一式，特别是三个矩阵右上角相加得到 <math><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "（2）每个谱阵作用两次和作用一次相同，不同谱阵相乘则为零。所以对谱分解取幂时交叉项全部消失，得到 <math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>5</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>。",
+          "利用指数为偶数及 <math><mrow><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0002B;</mo><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><msub><mi>E</mi><mn>1</mn></msub></mrow></math>，得 <math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。题目允许用谱阵表示，到此即可。若展开，令 <math><mrow><mi>c</mi><mo>&#x0003D;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup></mrow></math>，结果为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>c−1</span><span>0</span><span>c</span><span>0</span><span>0</span><span>0</span><span>c</span></span>。"
         ],
         "pts": 13,
         "review": 5,
@@ -454,9 +489,15 @@ const matrixPapers = [
         "steps": [
           "（1）沿第二列展开，<math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mn>4</mn><mo stretchy=\"false\">]</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math>。",
           "<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，第三行是第一行的两倍，前两行独立。故秩为 2，特征值 1 的几何重数为 1，只能有一个二阶块，另有一个特征值 2 的一阶块。",
-          "（2）最小多项式为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。对 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>z</mi></mrow></msup></mrow></math>，令二次多项式 <math><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math> 在 1 处匹配函数值和一阶导数，在 2 处匹配函数值。",
-          "于是 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>t</mi><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>。由此 <math><mrow><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>。每个 Jordan 块所需的函数值及导数均相同，故 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
-          "算得 <math><mrow><msup><mi>B</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。记 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>b</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>，展开结果为 <math><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd><mtd><mn>0</mn></mtd><mtd><mi>t</mi><mi>a</mi></mtd></mtr><mtr><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>b</mi><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>4</mn><mi>t</mi><mi>a</mi></mtd><mtd><mn>0</mn></mtd><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。代入 <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得 <math><mrow><mi>I</mi></mrow></math>，在零点求导得 <math><mrow><mi>A</mi></mrow></math>。"
+          "取 <math><mrow><mi>J</mi><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span>。这里特征值 1 的代数重数为 2，几何重数只有 1，因此必须保留第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 处的 1，不能直接写成对角阵。",
+          "（2）先求 Jordan 链。由 <math><mrow><mi>B</mi><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得 <math><mrow><mo>&#x02212;</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mi>z</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，取 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 得 <math><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。再解 <math><mrow><mi>B</mi><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mn>1</mn></msub></mrow></math>，前两式变成 <math><mrow><mo>&#x02212;</mo><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mi>z</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，第三式是第一式的两倍。取 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得 <math><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "解 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>2</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>v</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，第二行给 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，第一行给 <math><mrow><mi>z</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，取 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 即得 <math><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。于是 <math><mrow><mi>P</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>−1</span><span>−1</span><span>1</span><span>2</span><span>1</span><span>0</span></span>。三列满足 <math><mrow><mi>A</mi><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>A</mi><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>A</mi><msub><mi>v</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>v</mi><mn>3</mn></msub></mrow></math>，故 <math><mrow><mi>A</mi><mi>P</mi><mo>&#x0003D;</mo><mi>P</mi><mi>J</mi></mrow></math>。",
+          "为求逆，设 <math><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。逐行得到 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>v</mi><mo>&#x0003D;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mi>x</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>w</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0002B;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002B;</mo><mi>z</mi></mrow></math>，故 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>−2</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span></span>。",
+          "二阶块可写成 <math><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mi>K</mi></mrow></math>，其中只有 <math><mrow><msub><mi>K</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 非零，故 <math><mrow><msup><mi>K</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。指数级数只留下 <math><mrow><msup><mi>e</mi><mrow><mi>t</mi><mi>K</mi></mrow></msup><mo>&#x0003D;</mo><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mi>t</mi><mi>K</mi></mrow></math>。记 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>b</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>，则 <math><mrow><msup><mi>e</mi><mrow><mi>J</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>a</span><span>ta</span><span>0</span><span>0</span><span>a</span><span>0</span><span>0</span><span>0</span><span>b</span></span>。",
+          "先求 <math><mrow><mi>P</mi><msup><mi>e</mi><mrow><mi>J</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>a</span><span>ta</span><span>0</span><span>−a</span><span>−(1+t)a</span><span>b</span><span>2a</span><span>(1+2t)a</span><span>0</span></span>。右乘 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 时，第 1 列等于这个中间矩阵的第 1 列减去第 2 列的两倍再减第 3 列，第 2 列取原第 3 列，第 3 列等于原第 2 列加第 3 列。",
+          "所以 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mi>P</mi><msup><mi>e</mi><mrow><mi>J</mi><mi>t</mi></mrow></msup><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>，展开得到<br><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>(1−2t)a</span><span>0</span><span>ta</span><span>(1+2t)a−b</span><span>b</span><span>b−(1+t)a</span><span>−4ta</span><span>0</span><span>(1+2t)a</span></span>。令 <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，有 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，矩阵退化为 <math><mrow><mi>I</mi></mrow></math>。在零点逐项求导可复原 <math><mrow><mi>A</mi></mrow></math>。",
+          "另一种写法用最小多项式 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。对二阶块，函数 <math><mrow><mi>f</mi></mrow></math> 的值只取决于 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 和 <math><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，因为 <math><mrow><msup><mi>K</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。对一阶块只需 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。所以可用二次多项式 <math><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math> 替代 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>z</mi></mrow></msup></mrow></math>，使上述三个量相等。",
+          "代入三个条件，得到 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>t</mi><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>。因此 <math><mrow><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>。再代入 <math><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math> 及 <math><mrow><msup><mi>B</mi><mn>2</mn></msup><mo>&#x0003D;</mo></mrow></math><span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span></span>，得到 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mi>t</mi><msup><mi>e</mi><mi>t</mi></msup><mi>B</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">[</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><msup><mi>e</mi><mi>t</mi></msup><mo stretchy=\"false\">]</mo><msup><mi>B</mi><mn>2</mn></msup></mrow></math>，展开与前式相同。"
         ],
         "pts": 13,
         "review": 4,
@@ -477,10 +518,12 @@ const matrixPapers = [
         "q": "设 <math><mrow><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>n</mi></mrow></msup></mrow></math>，<math><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></math> 是某一矩阵范数，若 <math><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>，证明 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 可逆且 <math><mrow><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mfrac><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></mfrac></mrow></math>。",
         "a": "<math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 可逆，且 <math><mrow><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mfrac><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></mfrac></mrow></math>。",
         "steps": [
-          "先证可逆。由矩阵范数的次乘性及谱半径估计，<math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>。于是 1 不可能是 <math><mrow><mi>A</mi></mrow></math> 的特征值。",
-          "若 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 不可逆，则存在非零 <math><mrow><mi>x</mi></mrow></math> 使 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，即 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>，矛盾。因此可令 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>。",
-          "由 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math> 得 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>A</mi><mi>X</mi></mrow></math>。利用三角不等式和次乘性，<math><mrow><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo><mo>&#x0002B;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo></mrow></math>。",
-          "移项后 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math>。因括号内严格为正，两边同除即得。一般矩阵范数的 <math><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math> 必须保留，例如 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mspace height=\"0.68em\" width=\"0.06em\"></mspace><mi>n</mi><mspace width=\"0.11em\"></mspace></mrow></msqrt></mrow></math>。"
+          "先反证可逆性。若 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 不可逆，就有非零向量 <math><mrow><mi>x</mi></mrow></math> 满足 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，等价于 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>。",
+          "题目只给了矩阵范数，可把向量方程变为矩阵方程。令 <math><mrow><mi>Y</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，即以 <math><mrow><mi>x</mi></mrow></math> 为第一列、其余各列为零的方阵。于是 <math><mrow><mi>Y</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math> 且 <math><mrow><mi>A</mi><mi>Y</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>x</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>Y</mi></mrow></math>。",
+          "用矩阵范数的次乘性得到 <math><mrow><mo stretchy=\"false\">‖</mo><mi>Y</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>Y</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">‖</mo><mi>Y</mi><mo stretchy=\"false\">‖</mo></mrow></math>。因 <math><mrow><mo stretchy=\"false\">‖</mo><mi>Y</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math>，两边同除得到 <math><mrow><mn>1</mn><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></math>，与条件矛盾。因此 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 可逆。",
+          "记 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>，则 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，展开并移项得 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>A</mi><mi>X</mi></mrow></math>。先用三角不等式，再用次乘性，得到<br><math><mrow><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo><mo>&#x0002B;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo><mo>&#x0002B;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo></mrow></math>。",
+          "移项并提取公因子，有 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math>。由于 <math><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math>，同除时不等号方向不变。代回 <math><mrow><mi>X</mi></mrow></math> 得 <math><mrow><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mfrac><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></mfrac></mrow></math>。",
+          "这里保留分子 <math><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math>。例如 Frobenius 范数下，单位矩阵有 <math><mrow><mi>n</mi></mrow></math> 个 1，其余为零，故 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mspace height=\"0.68em\" width=\"0.06em\"></mspace><mi>n</mi><mspace width=\"0.11em\"></mspace></mrow></msqrt></mrow></math>，并不恒为 1。"
         ],
         "pts": 5,
         "review": 5,
@@ -739,6 +782,7 @@ const matrixPapers = [
         "a": "发散",
         "steps": [
           "写 A=−I+N。",
+          "N 仅有 (1,2)、(2,3) 两处为 1，N² 仅有 (1,3) 元为 1，N³=0。二项展开得 Aᵏ=(−1)ᵏI+k(−1)ᵏ⁻¹N+[k(k−1)/2](−1)ᵏ⁻²N²。",
           "Aᵏ 的第 (1,2) 元为 k(−1)ᵏ⁻¹。",
           "除以 k 后通项仍不趋于零，所以发散。"
         ],
@@ -759,7 +803,9 @@ const matrixPapers = [
         "steps": [
           "原变换将第二块映到第一块。",
           "逆向在第一块作用 A⁻¹，其余取零。",
-          "两种顺序的积是 diag(I,0) 与 diag(0,I)，可核验四个 Penrose 方程。"
+          "两种顺序的积是 diag(I,0) 与 diag(0,I)，可核验四个 Penrose 方程。",
+          "显式核验。记 M=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>T</span><span>0</span><span>0</span></span>，X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>T⁻¹</span><span>0</span></span>，其中 T 取题中的 A。则 MX=diag(I,0)，XM=diag(0,I)，二者均为 Hermite 阵。",
+          "再乘一次得 MXM=M，XMX=X。四式成立，故 M⁺=X。这也说明非零块需要转移到左下角。"
         ],
         "sec": "二 填空题",
         "label": "4",
@@ -776,9 +822,9 @@ const matrixPapers = [
         "q": "写出 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>7i</span><span>0</span><span>1</span><span>1</span><span>7</span><span>0</span><span>i</span><span>1</span><span>15</span></span> 的三个盖尔圆盘。",
         "a": "D(7i,1)，D(7,1)，D(15,2)",
         "steps": [
-          "圆心为各行对角元。",
-          "其余元素取模求和得到 1、1、2。",
-          "D(c,r) 表示 ｜z−c｜≤r。"
+          "记 D(c,r) 为满足 |z−c|≤r 的闭圆盘。按行读对角元得到 7i、7、15。第一行的圆心为 (0,7)，另外两行的圆心在实轴上。",
+          "第一行的半径为 |0|+|1|=1。第二行的半径为 |1|+|0|=1。第三行的半径为 |i|+|1|=2。",
+          "分别代入定义，得 |z−7i|≤1，|z−7|≤1，|z−15|≤2。所有特征值都在这三个闭圆盘的并集中。<figure class=\"discs\"><figcaption>行盖尔圆盘 · 注意虚轴上的圆心</figcaption><svg viewBox=\"0 0 610 401\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　7i，半径 1。D₂　7，半径 1。D₃　15，半径 2\"><rect width=\"610\" height=\"401\" fill=\"#fbfdfd\"/><path d=\"M71.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"71.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M128.0 17 V376\" stroke=\"#dae6eb\"/><text x=\"128.0\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M184.67 17 V376\" stroke=\"#dae6eb\"/><text x=\"184.67\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M241.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"241.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M298.0 17 V376\" stroke=\"#dae6eb\"/><text x=\"298.0\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M354.67 17 V376\" stroke=\"#dae6eb\"/><text x=\"354.67\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M411.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"411.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M468.0 17 V376\" stroke=\"#dae6eb\"/><text x=\"468.0\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M524.67 17 V376\" stroke=\"#dae6eb\"/><text x=\"524.67\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M32 342.17 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"348.17\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 285.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"291.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 228.83 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"234.83\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 172.17 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"178.17\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M32 115.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"121.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">6</text><path d=\"M32 58.83 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"64.83\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">8</text><path d=\"M31 285.5 H589 l-9 -4 m9 4 l-9 4 M71.33 376 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"275.5\">Re</text><text x=\"80.33\" y=\"22\">Im</text></g><circle cx=\"496.33\" cy=\"285.5\" r=\"56.67\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"496.33\" cy=\"285.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"496.33\" y=\"216.82999999999998\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"71.33\" cy=\"87.17\" r=\"28.33\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"71.33\" cy=\"87.17\" r=\"4\" fill=\"#006d66\"/><text x=\"71.33\" y=\"46.84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"269.67\" cy=\"285.5\" r=\"28.33\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"269.67\" cy=\"285.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"269.67\" y=\"245.17000000000002\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><g class=\"eigmarks\"><path d=\"M66.12 82.56l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M263.41 279.75l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M489.81 277.85l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　7i，半径 1</span><span style=\"color:#365ec0\">D₂　7，半径 1</span><span style=\"color:#a44c10\">D₃　15，半径 2</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.028+6.951i，6.991−0.009i，14.981+0.058i。这些近似值仅用于核对图形。</p></details></figure>"
         ],
         "sec": "二 填空题",
         "label": "5",
@@ -787,8 +833,11 @@ const matrixPapers = [
         "type": "填空",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "复数对角元按实部、虚部确定圆心。半径是非对角项的模之和。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "张量积",
@@ -797,7 +846,9 @@ const matrixPapers = [
         "steps": [
           "张量积是分块上三角阵，对角块为 aB 与 bB。",
           "det B=4，所以两块行列式分别为 4a²、4b²。",
-          "相乘即得。"
+          "相乘即得。",
+          "按 A 的分块写出 A⊗B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>aB</span><span>B</span><span>0</span><span>bB</span></span>。这是分块上三角阵，故行列式等于 det(aB)det(bB)。",
+          "B 是二阶阵且 det B=4，所以 det(aB)=4a²、det(bB)=4b²，乘积为 16a²b²。该推导在 a 或 b 为零时仍成立。"
         ],
         "review": 2,
         "sec": "二 填空题",
@@ -834,9 +885,12 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>0</span><span>-1</span><span>2</span><span>0</span><span>-1</span><span>1</span><span>0</span></span> 的 Jordan 标准形。",
         "a": "diag(0,J₂(1))",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ)(λ²−2λ+1)=(λ)(λ−1)²。所以 1 为二重根，0 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−1</span><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>−1</span><span>1</span><span>−1</span></span>。依次做 R₁ ← R₁/(−1)，R₂ ← R₂ + R₁，R₃ ← R₃ + R₁，R₃ ↔ R₂，R₂ ← R₂/(−1)，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以 dim N(A−I)=3−2=1。",
           "沿第三列展开得 λ(λ−1)²。",
           "A−I 的秩为 2，故根 1 的几何重数为 1。",
-          "二重根只对应一个二阶块。"
+          "二重根只对应一个二阶块。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 0 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。直接核对 tr J=tr A=2。"
         ],
         "sec": "二 填空题",
         "label": "8",
@@ -892,7 +946,11 @@ const matrixPapers = [
         "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>-3</span><span>-4</span><span>-6</span><span>2</span><span>3</span><span>8</span></span>，核为 {0}，值域为 ℝ³。",
         "steps": [
           "将 β 的 α 坐标按列排成 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span></span>。",
+          "设 v 的新坐标是 y，则旧坐标为 Py。对 T(v) 按旧坐标算得 APy，按新坐标算得 PCy，所以 PC=AP。",
+          "先算 AP=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>3</span><span>6</span><span>−1</span><span>−1</span><span>2</span><span>2</span><span>3</span><span>8</span></span>，三列依次是 A 的第 1 列、前两列之和与全部列之和。再由新旧坐标关系倒推得 P⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>1</span></span>。",
           "先算 AP，再左乘 P⁻¹，即第一行减第二行、第二行减第三行。",
+          "代入得到 C=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>−3</span><span>−4</span><span>−6</span><span>2</span><span>3</span><span>8</span></span>。验算 PC=AP，且 tr C=tr A=6。",
+          "沿 A 的第一行展开，det A=1×(−3)−2×(−5−6)+3×(−1)=16。故 rank A=3，由秩与零度定理 dim N(T)=3−3=0。",
           "det A=16≠0，变换既单射又满射。"
         ],
         "sec": "解答题",
@@ -910,9 +968,14 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span> 的简化奇异值分解。",
         "a": "A=(1,0,0)ᵀ√5 (2,1)/√5",
         "steps": [
-          "A 只有一行非零，秩为 1。",
-          "将该行单位化得到右奇异向量 (2,1)ᵀ/√5。",
-          "A 乘它得到 √5 e₁，故左奇异向量为 e₁。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2</span><span>2</span><span>1</span></span>。它的迹为 5，行列式为 0。",
+          "因此 det(λI−AᴴA)=λ²−5λ+0。解二次方程得 λ₁=5、λ₂=0。取非负平方根，σ₁=√5、σ₂=0，正奇异值共 1 个。",
+          "当 λ=5 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>2</span><span>2</span><span>−4</span></span> z=0，可取 z=(2,1)ᵀ。模长为 √5，故 v₁=(2,1)ᵀ/√5。",
+          "当 λ=0 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2</span><span>2</span><span>1</span></span> z=0，可取 z=(1,−2)ᵀ。模长为 √5，故 v₂=(1,−2)ᵀ/√5。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√5,0,0)ᵀ，再除以 √5 得 (1,0,0)ᵀ。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (0,1,0)ᵀ、(0,0,1)ᵀ。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√5</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 1 列，得简化分解 A=σ₁u₁v₁ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -929,10 +992,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>2</span><span>4</span><span>6</span><span>-1</span><span>-2</span><span>-3</span></span>，β=(1,1,1)ᵀ。判断 Ax=β 是否相容并求最佳极小二乘解或极小范数解。",
         "a": "不相容，最优解 (1,2,3)ᵀ/42。",
         "steps": [
-          "写 A=uvᵀ，u=(1,2,−1)ᵀ，v=(1,2,3)ᵀ。",
-          "β 不与 u 共线，故无精确解。",
-          "将 β 投影到 u 得 vᵀx=uᵀβ/6=1/3。",
-          "最短的 x 与 v 同向，所以 x=v/(3×14)。"
+          "以下将右端向量 β 记为 b。先对系数矩阵作初等行变换。R₂ ← R₂ − 2R₁，R₃ ← R₃ + R₁。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1 列，所以 rank A=1。",
+          "选原矩阵主元列得到 F=(1,2,−1)ᵀ。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "写成 A=uvᵀ，u=(1,2,−1)ᵀ，v=(1,2,3)ᵀ。uᵀu=6，vᵀv=14，uᵀb=2。所以 A⁺=vuᵀ/(6×14)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>−1</span><span>2</span><span>4</span><span>−2</span><span>3</span><span>6</span><span>−3</span></span>/84。",
+          "先将 b 投影到列空间。y=F⁺b=1/3，Fy=(1/3,2/3,−1/3)ᵀ。它与 b=(1,1,1)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>6</span><span>12</span><span>18</span><span>12</span><span>24</span><span>36</span><span>18</span><span>36</span><span>54</span></span> x=(2,4,6)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=1/42。于是 x₀=Gᵀw=A⁺b=(1/42,1/21,1/14)ᵀ。",
+          "验算 Ax₀=(1/3,2/3,−1/3)ᵀ。残差 b−Ax₀=(2/3,1/3,4/3)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -949,9 +1015,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>3</span></span>，求实数 t 对应的 <math><mrow><msup><mi>e</mi><mrow><mi>t</mi><mi>A</mi></mrow></msup></mrow></math>。",
         "a": "<math><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">[</mo><mi>I</mi><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>2</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">]</mo></mrow></math>",
         "steps": [
+          "把唯一可能的特征值 2 从对角线上减去。N=A−2I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span></span>。可写成列向量 u=(0,1,1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>1</span></span> 的乘积。",
+          "vᵀu=(1)×(0)+(−1)×(1)+(1)×(1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "令 N=A−2I，后两行均为 (1,−1,1)，首行为零。",
           "相乘得 N²=0。",
-          "因 2I 与 N 可交换，两指数相乘，后者只保留 I+tN。"
+          "因 2I 与 N 可交换，两指数相乘，后者只保留 I+tN。",
+          "具体展开 exp(tN)=I+tN+t²N²/2!+⋯=I+tN。故 exp(tA)=e²ᵗ<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>t</span><span>1 − t</span><span>t</span><span>t</span><span>−t</span><span>t + 1</span></span>。",
+          "代入 t=0 得单位阵，求导得 Φ′(t)=e²ᵗ[2(I+tN)+N]，利用 N²=0 可知右边就是 AΦ(t)。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -968,10 +1038,10 @@ const matrixPapers = [
         "q": "A 可逆，若某矩阵范数满足 ‖B‖&lt;1/‖A⁻¹‖，证明 A+B 可逆。",
         "a": "A+B 可逆。",
         "steps": [
-          "写 A+B=A(I+A⁻¹B)。",
-          "由次乘性，‖A⁻¹B‖≤‖A⁻¹‖‖B‖&lt;1。",
-          "故 −A⁻¹B 的谱半径小于 1，Neumann 级数给出第二因子的逆。",
-          "两个因子可逆，乘积也可逆。"
+          "把 A 提到左边，令 X=−A⁻¹B，则 A+B=A(I−X)。只需找出 I−X 的双侧逆。",
+          "次乘性给出 ‖X‖≤‖A⁻¹‖‖B‖&lt;1。对 k≥1，‖Xᵏ‖≤‖X‖ᵏ，故由标量几何级数比较，部分和 Sₘ=I+X+⋯+Xᵐ 收敛到某个 S。",
+          "左右两边分别乘 I−X，中间各项抵消，(I−X)Sₘ=Sₘ(I−X)=I−Xᵐ⁺¹。由于 ‖Xᵐ⁺¹‖≤‖X‖ᵐ⁺¹→0，取极限得 (I−X)S=S(I−X)=I。",
+          "于是 A+B 可逆，且 (A+B)⁻¹=S A⁻¹。注意求积的逆时要反序。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -1002,7 +1072,9 @@ const matrixPapers = [
         "steps": [
           "前两维为二阶 Jordan 块。",
           "右下角是正 2，对应因子为 λ−2，原解误写成 λ+2。",
-          "两因子互素，其乘积是最小多项式。"
+          "两因子互素，其乘积是最小多项式。",
+          "根 1 有一个二阶块，所以特征因子为 (λ−1)²。根 2 是单根，给 λ−2。两因子没有公因子，排列时均放在最后一列，前两列补 1。",
+          "检验可令 λ=2。因为 2 是特征值，最小多项式在 2 处必须为零，因此含 λ+2 的旧答案不能成立。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -1021,7 +1093,8 @@ const matrixPapers = [
         "steps": [
           "N=A−3I 非零且 N²=0。",
           "最大块为二阶。",
-          "唯一的三阶分拆为 2+1。"
+          "唯一的三阶分拆为 2+1。",
+          "因此两个块对应同一特征值 3，拼成 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>3</span></span>。核对 J−3I≠0 而 (J−3I)²=0。"
         ],
         "sec": "一 填空题",
         "label": "2",
@@ -1040,7 +1113,8 @@ const matrixPapers = [
         "steps": [
           "秩至多为 1，零根代数重数至少 n−1。",
           "所有特征值之和等于迹 BA。",
-          "最后一根就是 BA，允许也为 0。"
+          "最后一根就是 BA，允许也为 0。",
+          "也可在 λ≠0 时用分块行列式，det(λI−AB)=λⁿdet(I−AB/λ)=λⁿ(1−BA/λ)。标量 BA=∑bⱼaⱼ，化简后是多项式恒等式，故在 λ=0 处也成立。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -1078,7 +1152,9 @@ const matrixPapers = [
         "steps": [
           "AᵀA 的最大根为 3+2√2，开方即得。",
           "A(x−y)=(−1,−3)ᵀ。",
-          "A 的对角元全为 1，五次幂仍全为 1。"
+          "A 的对角元全为 1，五次幂仍全为 1。",
+          "计算 AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span>。特征方程为 (λ−5)(λ−1)−4=λ²−6λ+1=0，解得 3±2√2。",
+          "较大的根 3+2√2=(1+√2)²，所以 <span class=\"pnorm\">‖A‖<sub>2</sub></span>=1+√2。变换前距离为 √(1²+1²)=√2。变换后 Tx=(1,3)ᵀ、Ty=(2,6)ᵀ，距离为 √(1²+3²)=√10。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -1154,7 +1230,9 @@ const matrixPapers = [
         "steps": [
           "AA⁺ 投影到列空间。",
           "相容即 b 在此空间中。",
-          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。"
+          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。",
+          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
+          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
         ],
         "sec": "一 填空题",
         "label": "9",
@@ -1171,9 +1249,12 @@ const matrixPapers = [
         "q": "W₁ 由 α₁=(1,2,1,0)ᵀ、α₂=(−1,1,1,1)ᵀ 张成，W₂ 由 β₁=(2,−1,0,1)ᵀ、β₂=(1,−1,3,7)ᵀ 张成。求和与交。",
         "a": "和为 span{α₁,α₂,β₁}，交为 span{(−5,2,3,4)ᵀ}。",
         "steps": [
+          "合并四个列向量，得 C=(α₁,α₂,β₁,β₂)=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>3</span><span>0</span><span>1</span><span>1</span><span>7</span></span>。",
+          "依次作 R₂ ← R₂ − 2R₁，R₃ ← R₃ − R₁，R₂ ← R₂/(3)，R₁ ← R₁ + R₂，R₃ ← R₃ − 2R₂，R₄ ← R₄ − R₂，R₃ ← R₃/(4/3)，R₁ ← R₁ − 1/3R₃，R₂ ← R₂ + 5/3R₃，R₄ ← R₄ − 8/3R₃。得到行最简形 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>4</span><span>0</span><span>0</span><span>1</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。非零行数为 3，对应主元列编号为 1、2、3。",
           "并列消元得 β₂=−α₁+4α₂+3β₁，前三列独立。",
           "两空间各为二维，故交为一维。",
-          "取 −α₁+4α₂=β₂−3β₁ 即得公共基向量。"
+          "取 −α₁+4α₂=β₂−3β₁ 即得公共基向量。",
+          "把公共向量分两种方式写出，得 −α₁+4α₂=(−5,2,3,4)ᵀ=β₂−3β₁。它非零且交空间是一维，所以一个向量就足够构成基。"
         ],
         "sec": "二 计算题",
         "label": "1",
@@ -1190,6 +1271,8 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>1</span><span>-1</span><span>1</span><span>-3</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>1</span></span> ᵀ，求 R(A)⊥。",
         "a": "span{(0,1,1,0,0)ᵀ,(−1,1,0,1,0)ᵀ,(4,−5,0,0,1)ᵀ}",
         "steps": [
+          "x 与 A 的每一列正交的条件是 Aᵀx=0。系数矩阵 Aᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>1</span><span>−1</span><span>1</span><span>−3</span><span>1</span><span>1</span><span>−1</span><span>0</span><span>1</span></span>。",
+          "依次作 R₁ ← R₁/(2)，R₂ ← R₂ − R₁，R₂ ← R₂/(1/2)，R₁ ← R₁ − 1/2R₂。得到行最简形 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>−4</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>5</span></span>。非零行数为 2，对应主元列编号为 1、2。",
           "求解 Aᵀx=0。",
           "消去前两元得到 x₁=−x₄+4x₅，x₂=x₃+x₄−5x₅。",
           "让三个自由变量依次取标准单位向量即可。"
@@ -1211,7 +1294,10 @@ const matrixPapers = [
         "steps": [
           "分解得到 λ−i、λ+i、λ−√2、λ+√2、λ²、λ、λ+1。",
           "仅根 0 有两个块，将 λ 留给倒数第二项。",
-          "Smith 形的对角线即不变因子，为六个 1、λ、m。"
+          "Smith 形的对角线即不变因子，为六个 1、λ、m。",
+          "同根因子按次数递增并右对齐。根 0 有两项 λ、λ²，放在第 7、8 列。根 i、−i、√2、−√2、−1 各只有一项，均放在第 8 列。",
+          "逐列相乘得 d₁=⋯=d₆=1，d₇=λ，d₈=λ²(λ²+1)(λ²−2)(λ+1)。Smith 形是 diag(1,1,1,1,1,1,λ,d₈)，且 d₈ 是最小多项式。",
+          "每个一次因子给一个一阶块，λ² 给 J₂(0)。总阶数为 6+2=8，且 d₇d₈ 的次数也为 8，可相互核对。"
         ],
         "sec": "二 计算题",
         "label": "3",
@@ -1228,9 +1314,12 @@ const matrixPapers = [
         "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
         "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
         "steps": [
-          "原矩阵后几个圆盘相交。",
-          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
-          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+          "按行得圆心 1、9、15、4，半径分别为 1、1+1.3+2=4.3、1+1.4=2.4、1。第二盘与第三盘的圆心距为 6，而 4.3+2.4=6.7，两盘重叠。第二盘与第四盘也重叠。<figure class=\"discs\"><figcaption>变换前 · 有圆盘接触或重叠</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1。D₂　9，半径 4.3。D₃　15，半径 2.4。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"115.42\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"49.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"64.42\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"100.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"26.84\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1</span><span style=\"color:#365ec0\">D₂　9，半径 4.3</span><span style=\"color:#a44c10\">D₃　15，半径 2.4</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "令 D=diag(t,1,1,1)，t>0。对 B=DAD⁻¹，元素 bᵢⱼ=dᵢaᵢⱼ/dⱼ，故第一行非对角元乘 t，第一列其余元素除以 t。圆心不变，新半径依次为 t、3.3+1/t、1.4+1/t、1。",
+          "按圆心 1、4、9、15 排序。相邻圆盘要分离，须 t+1<3、1+3.3+1/t<5、3.3+1.4+2/t<6。解得 20/13<t<2。取 t=9/5，故 1/t=5/9。",
+          "于是 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>9/5</span><span>0</span><span>0</span><span>5/9</span><span>9</span><span>1.3</span><span>-2</span><span>5/9</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span>。按原行序分别作 D(1,1.8)、D(9,3.3+5/9)、D(15,1.4+5/9)、D(4,1)。<figure class=\"discs\"><figcaption>隔离后 · 每盘恰有一个根</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1.8。D₂　9，半径 3.3+5/9。D₃　15，半径 1.4+5/9。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"103.49\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"61.510000000000005\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"52.49\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"112.50999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"48.32\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"116.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1.8</span><span style=\"color:#365ec0\">D₂　9，半径 3.3+5/9</span><span style=\"color:#a44c10\">D₃　15，半径 1.4+5/9</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "从左到右相邻三对的半径和约为 2.800、4.856、5.811，分别小于圆心距 3、5、6。它们在实轴上的投影区间已经互不相交，圆盘也就两两分离。",
+          "每个孤立盘按代数重数恰含一根。矩阵为实矩阵，若其中有非实根，其共轭根必落在同一盘内，矛盾。四个盘各含原矩阵的一个互异实特征值。"
         ],
         "sec": "二 计算题",
         "label": "4",
@@ -1239,17 +1328,21 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先找出相交或相切的圆盘，再用对角相似变换调整半径。相似变换保持特征值，分离后的区域同样适用于原矩阵。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "满秩分解",
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>-3</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span><span>5</span><span>4</span><span>3</span><span>3</span><span>-1</span></span> 的满秩分解。",
         "a": "F 取前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>-1</span><span>-1</span><span>-5</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span></span>。",
         "steps": [
-          "前两列不成比例。",
+          "对 A 做行消元。R₂ ← R₂ − 3R₁，R₄ ← R₄ − 5R₁，R₂ ← R₂/(−1)，R₁ ← R₁ − R₂，R₃ ← R₃ − R₂，R₄ ← R₄ + R₂。得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>−1</span><span>−1</span><span>−5</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，有两个主元，第 1、2 列是主元列。",
+          "回到原矩阵取 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>3</span><span>2</span><span>0</span><span>1</span><span>5</span><span>4</span></span>，取非零行组成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>−1</span><span>−1</span><span>−5</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span></span>。由于 G 的前两列构成 I₂，rank G=2。直接按列相乘得到 FG=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>−3</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span><span>5</span><span>4</span><span>3</span><span>3</span><span>−1</span></span>，与原矩阵相同。",
           "第三、四列为负首列加两倍第二列，末列为负五倍首列加六倍第二列。",
-          "故 FG=A，两因子秩均为 2。"
+          "一般证明也一样。设可逆矩阵 P 记录全部行变换。按主元列号抽取原矩阵的列后，<math><mrow><mi>P</mi><mi>F</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>I</mi><mi>r</mi></msub></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，所以 <math><mrow><mi>P</mi><mi>F</mi><mi>G</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>G</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mi>A</mi></mrow></math>。左乘 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 即得 A=FG。若在消元时也做列变换，则要另行还原列变换。"
         ],
         "sec": "二 计算题",
         "label": "5",
@@ -1266,9 +1359,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ，求最小范数最小二乘解。",
         "a": "(3,9,3,−6)ᵀ/25",
         "steps": [
-          "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>-1</span></span>。",
-          "求 F⁺b=(0,3/5)ᵀ。",
-          "再左乘 Gᵀ(GGᵀ)⁻¹ 得到与核垂直的最优解。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − 2R₁，R₃ ← R₃ − 2R₁，R₄ ← R₄ − 4R₁，R₄ ← R₄ − 2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span><span>2</span><span>0</span><span>4</span><span>2</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>25</span><span>10</span><span>10</span><span>5</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>−1</span><span>−1</span><span>2</span></span>。它们的行列式分别为 25、5。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−2</span><span>−2</span><span>5</span></span>/5，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span></span>/5。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>2</span><span>0</span><span>−2</span><span>1</span><span>−4</span><span>2</span></span>/5，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>−2</span></span>/5。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>0</span><span>1</span><span>0</span><span>2</span><span>−5</span><span>3</span><span>−10</span><span>6</span><span>0</span><span>1</span><span>0</span><span>2</span><span>5</span><span>−2</span><span>10</span><span>−4</span></span>/25。",
+          "先将 b 投影到列空间。y=F⁺b=(0,3/5)ᵀ，Fy=(0,3/5,0,6/5)ᵀ。它与 b=(0,1,0,1)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>25</span><span>10</span><span>25</span><span>15</span><span>10</span><span>5</span><span>10</span><span>5</span><span>25</span><span>10</span><span>25</span><span>15</span><span>15</span><span>5</span><span>15</span><span>10</span></span> x=(6,3,6,3)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(3/25,9/25)ᵀ。于是 x₀=Gᵀw=A⁺b=(3/25,9/25,3/25,−6/25)ᵀ。",
+          "验算 Ax₀=(0,3/5,0,6/5)ᵀ。残差 b−Ax₀=(0,2/5,0,−1/5)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -1285,9 +1383,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b=e²ᵗ(−1,0,1)ᵀ。求 x′=Ax 的基础解系，并解 x′=Ax+b，x(0)=(0,1,0)ᵀ。",
         "a": "取 I+(e²ᵗ−1)A/2 的三列，非齐次解为 e²ᵗ(−t,1,t)ᵀ。",
         "steps": [
-          "由 A²=2A 得指数矩阵 Φ=I+(e²ᵗ−1)A/2，Φ(0)=I。",
-          "初值和外力方向均在根 2 的特征空间。",
-          "常数变易积分给 te²ᵗ(−1,0,1)ᵀ，再加齐次解。"
+          "先计算 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>−2</span><span>2</span><span>4</span><span>2</span><span>−2</span><span>0</span><span>2</span></span>=2A。再乘 A 可知每次幂都会多一个因子 2。归纳得 k≥1 时 Aᵏ=2ᵏ⁻¹A。",
+          "把常数项和其余项分开，Φ(t)=exp(tA)=I+[t+2t²/2!+2²t³/3!+⋯]A=I+(e²ᵗ−1)A/2。",
+          "具体写出基础解矩阵。令 h=(e²ᵗ−1)/2，则 Φ(t)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1+h</span><span>0</span><span>−h</span><span>h</span><span>1+2h</span><span>h</span><span>−h</span><span>0</span><span>1+h</span></span>。Φ′=AΦ 且 Φ(0)=I，故这三列组成基础解系。",
+          "令初值 c=(0,1,0)ᵀ，外力方向 u=(−1,0,1)ᵀ。直接相乘有 Ac=(0,2,0)ᵀ=2c，Au=(−2,0,2)ᵀ=2u。故 Φ(t)c=e²ᵗc，Φ(t)u=e²ᵗu。",
+          "常数变易公式给出 <math><mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>c</mi><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi></mrow></math>。其中 <math><mrow><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi></mrow></math>，被积函数与 s 无关，积分等于 te²ᵗu。",
+          "故 x(t)=e²ᵗ(c+tu)=e²ᵗ(−t,1,t)ᵀ。代 t=0 得 c，求导得 x′=2x+e²ᵗu，又 Ax=2x，两边一致。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -1305,8 +1406,11 @@ const matrixPapers = [
         "a": "取前三个多项式为基，矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>1</span><span>0</span><span>-1</span><span>0</span><span>1</span></span>。",
         "steps": [
           "按顺序记为 f₁ 至 f₄，f₄=f₁+f₂−f₃。",
+          "验证独立性。设 af₁+bf₂+cf₃=0，依次比较 t³、t 和常数项得 a=0、b=0、a+c=0，故 c=0。",
+          "把系数列 (1,0,0,1)、(0,1,1,0)、(1,0,1,0) 分别代入 T 的定义，得到 −t²+t³、t+t²、t²−t³。",
           "比较系数得前三个独立。",
-          "逐个代入得 Tf₁=f₁−f₃，Tf₂=f₂，Tf₃=−f₁+f₃，按列写坐标。"
+          "逐个代入得 Tf₁=f₁−f₃，Tf₂=f₂，Tf₃=−f₁+f₃，按列写坐标。",
+          "三列坐标依次为 (1,0,−1)ᵀ、(0,1,0)ᵀ、(−1,0,1)ᵀ，因此表示矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>−1</span><span>0</span><span>1</span></span>。三像均属于 W，所以限制在 W 上确实是 W 到自身的变换。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -1334,7 +1438,8 @@ const matrixPapers = [
         "steps": [
           "酉相似化为上三角矩阵。",
           "F 范数不变，其平方包含全部对角元的模平方和。",
-          "其余项非负，得到不等式。"
+          "其余项非负，得到不等式。",
+          "设 T=UᴴAU，则 tr(TᴴT)=tr(UᴴAᴴAU)=tr(AᴴA)。左边为 ∑ᵢ∣λᵢ∣²+∑ᵢ&lt;ⱼ∣tᵢⱼ∣²，右边是全部 aᵢⱼ 的模平方和。舍去左边第二项即得结论。"
         ],
         "sec": "一 判断与选择",
         "label": "1",
@@ -1468,7 +1573,8 @@ const matrixPapers = [
         "steps": [
           "两个 Gram 阵均可逆。",
           "前式给左逆，后式给右逆。",
-          "另一方向相乘均为正交投影，符合四个条件。"
+          "另一方向相乘均为正交投影，符合四个条件。",
+          "以 B 为例，x≠0 时 xᴴBᴴBx=<span class=\"pnorm\">‖Bx‖<sub>2</sub></span>²&gt;0。令 L=(BᴴB)⁻¹Bᴴ，则 LB=I、BL=B(BᴴB)⁻¹Bᴴ 自伴，BLB=B、LBL=L。故 L=B⁺。对 Cᴴ 使用同一结论再取共轭转置，得 C⁺=Cᴴ(CCᴴ)⁻¹。"
         ],
         "sec": "一 判断与选择",
         "label": "8",
@@ -1562,9 +1668,11 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1/5</span><span>1/6</span><span>1/10</span><span>1/8</span><span>0</span><span>1/4</span><span>1/10</span><span>1/6</span><span>1/5</span></span>。求 Aᵏ 的极限，并判别 ∑ₖ₌₁^∞ Aᵏ。",
         "a": "极限为 0，级数收敛。",
         "steps": [
+          "三行的绝对值和依次为 1/5+1/6+1/10=7/15，1/8+1/4=3/8，1/10+1/6+1/5=7/15。",
           "最大行和为 7/15。",
           "故 ρ(A)≤7/15&lt;1。",
-          "由矩阵幂判据和几何级数公式，极限为零，级数和为 (I−A)⁻¹−I。"
+          "由矩阵幂判据和几何级数公式，极限为零，级数和为 (I−A)⁻¹−I。",
+          "也可直接估计 <span class=\"pnorm\">‖Aᵏ‖<sub>∞</sub></span>≤(7/15)ᵏ→0。由 (I−A)(A+⋯+Aᵐ)=A−Aᵐ⁺¹ 可得级数和为 (I−A)⁻¹A。由于从 1 开始求和，须扣除常数项 I。"
         ],
         "sec": "二 填空题",
         "label": "3",
@@ -1640,7 +1748,9 @@ const matrixPapers = [
         "steps": [
           "该矩阵把第二个分量映入第一个。",
           "对第一个分量作用 A⁻¹，输出到第二个。",
-          "正反乘积均为自伴幂等阵，满足伪逆条件。"
+          "正反乘积均为自伴幂等阵，满足伪逆条件。",
+          "显式核验。记 M=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>T</span><span>0</span><span>0</span></span>，X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>T⁻¹</span><span>0</span></span>，其中 T 取题中的 A。则 MX=diag(I,0)，XM=diag(0,I)，二者均为 Hermite 阵。",
+          "再乘一次得 MXM=M，XMX=X。四式成立，故 M⁺=X。这也说明非零块需要转移到左下角。"
         ],
         "sec": "二 填空题",
         "label": "7",
@@ -1695,9 +1805,9 @@ const matrixPapers = [
         "q": "写出 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>6i</span><span>0</span><span>-1</span><span>1</span><span>6</span><span>0</span><span>i</span><span>1</span><span>10</span></span> 的行盖尔圆盘。",
         "a": "D(6i,1)，D(6,1)，D(10,2)",
         "steps": [
-          "取对角元为圆心。",
-          "同一行的其他元素按模相加。",
-          "三行半径为 1、1、2，取闭圆盘。"
+          "记 D(c,r) 为满足 |z−c|≤r 的闭圆盘。按行读对角元得到 6i、6、10。第一行的圆心为 (0,6)，另外两行的圆心在实轴上。",
+          "第一行的半径为 |0|+|-1|=1。第二行的半径为 |1|+|0|=1。第三行的半径为 |i|+|1|=2。",
+          "分别代入定义，得 |z−6i|≤1，|z−6|≤1，|z−10|≤2。所有特征值都在这三个闭圆盘的并集中。<figure class=\"discs\"><figcaption>行盖尔圆盘 · 注意虚轴上的圆心</figcaption><svg viewBox=\"0 0 610 471\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　6i，半径 1。D₂　6，半径 1。D₃　10，半径 2\"><rect width=\"610\" height=\"471\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V446\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−1</text><path d=\"M82.23 17 V446\" stroke=\"#dae6eb\"/><text x=\"82.23\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M121.46 17 V446\" stroke=\"#dae6eb\"/><text x=\"121.46\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M160.69 17 V446\" stroke=\"#dae6eb\"/><text x=\"160.69\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M199.92 17 V446\" stroke=\"#dae6eb\"/><text x=\"199.92\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M239.15 17 V446\" stroke=\"#dae6eb\"/><text x=\"239.15\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M278.38 17 V446\" stroke=\"#dae6eb\"/><text x=\"278.38\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">5</text><path d=\"M317.62 17 V446\" stroke=\"#dae6eb\"/><text x=\"317.62\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M356.85 17 V446\" stroke=\"#dae6eb\"/><text x=\"356.85\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">7</text><path d=\"M396.08 17 V446\" stroke=\"#dae6eb\"/><text x=\"396.08\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M435.31 17 V446\" stroke=\"#dae6eb\"/><text x=\"435.31\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M474.54 17 V446\" stroke=\"#dae6eb\"/><text x=\"474.54\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M513.77 17 V446\" stroke=\"#dae6eb\"/><text x=\"513.77\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">11</text><path d=\"M553.0 17 V446\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"465\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M32 412.04 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"418.04\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 372.81 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"378.81\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 333.58 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"339.58\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 294.35 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"300.35\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M32 255.12 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"261.12\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 215.88 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"221.88\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">3</text><path d=\"M32 176.65 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"182.65\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M32 137.42 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"143.42\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">5</text><path d=\"M32 98.19 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"104.19\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">6</text><path d=\"M32 58.96 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"64.96000000000001\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">7</text><path d=\"M31 333.58 H589 l-9 -4 m9 4 l-9 4 M82.23 446 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"323.58\">Re</text><text x=\"91.23\" y=\"22\">Im</text></g><circle cx=\"474.54\" cy=\"333.58\" r=\"78.46\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"474.54\" cy=\"333.58\" r=\"4\" fill=\"#a44c10\"/><text x=\"474.54\" y=\"243.12\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"82.23\" cy=\"98.19\" r=\"39.23\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"82.23\" cy=\"98.19\" r=\"4\" fill=\"#006d66\"/><text x=\"82.23\" y=\"46.96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"317.62\" cy=\"333.58\" r=\"39.23\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"317.62\" cy=\"333.58\" r=\"4\" fill=\"#365ec0\"/><text x=\"317.62\" y=\"282.34999999999997\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><g class=\"eigmarks\"><path d=\"M74.41 89.71l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M312.4 326.75l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M469.57 330.88l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　6i，半径 1</span><span style=\"color:#365ec0\">D₂　6，半径 1</span><span style=\"color:#a44c10\">D₃　10，半径 2</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 −0.046+6.063i，6.02+0.021i，10.026−0.084i。这些近似值仅用于核对图形。</p></details></figure>"
         ],
         "sec": "二 填空题",
         "label": "10",
@@ -1706,17 +1816,26 @@ const matrixPapers = [
         "type": "填空",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "复数对角元按实部、虚部确定圆心。半径是非对角项的模之和。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "简化 SVD",
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>-1</span></span> 的奇异值分解或简化奇异值分解。",
         "a": "U=A/√2，Σ=√2 I₂，V=I₂。",
         "steps": [
-          "两列互相正交，长度均为 √2。",
-          "AᵀA=2I，右奇异向量可直接选标准基。",
-          "左奇异向量是原列单位化，乘回 UΣVᵀ=A。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>0</span><span>2</span></span>。它的迹为 4，行列式为 4。",
+          "因此 det(λI−AᴴA)=λ²−4λ+4。解二次方程得 λ₁=2、λ₂=2。取非负平方根，σ₁=√2、σ₂=√2，正奇异值共 2 个。",
+          "当 λ=2 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>0</span><span>0</span></span> z=0，可取 z=(1,0)ᵀ。模长为 1，故 v₁=(1,0)ᵀ/1。",
+          "当 λ=2 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>0</span><span>0</span></span> z=0，可取 z=(0,1)ᵀ。模长为 1，故 v₂=(0,1)ᵀ/1。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(1,0,1)ᵀ，再除以 √2 得 (1,0,1)ᵀ/√2。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(1,0,−1)ᵀ，再除以 √2 得 (1,0,−1)ᵀ/√2。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (0,1,0)ᵀ。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√2</span><span>0</span><span>0</span><span>√2</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -1735,7 +1854,11 @@ const matrixPapers = [
         "steps": [
           "B 的行成比例且迹为 9，写为秩一外积得 B²=9B。",
           "故 P²=P，特征值 1 的重数为 1。",
-          "A=3I+B 在像和核上分别等于 12I 和 3I，因而可对角化。"
+          "A=3I+B 在像和核上分别等于 12I 和 3I，因而可对角化。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=3 时，P(3)=(A−(12)I)/(−9)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>−4</span><span>1</span><span>−4</span><span>5</span><span>1</span><span>4</span><span>4</span><span>8</span></span>/9。",
+          "λ=12 时，P(12)=(A−(3)I)/(9)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>4</span><span>−1</span><span>4</span><span>4</span><span>−1</span><span>−4</span><span>−4</span><span>1</span></span>/9。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(3)P(3) + (12)P(12)。不同投影相乘为零，同一个投影的正整数次幂保持不变。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -1752,10 +1875,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>2</span><span>1</span><span>-1</span><span>2</span><span>1</span><span>0</span><span>3</span><span>2</span></span>，b=(−1,1,1)ᵀ。用满秩分解求 A⁺，判断相容性并求最优解。",
         "a": "A⁺= <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-13</span><span>-13</span><span>16</span><span>2</span><span>2</span><span>4</span><span>-3</span><span>-3</span><span>8</span></span> /28，不相容，最优解 (4,1,2)ᵀ/7。",
         "steps": [
-          "取 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span>，G 为 A 的第一、三行，A=FG。",
-          "用 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 得伪逆。",
-          "前两行相同但 b 的前两项相反，无精确解。",
-          "计算 A⁺b 得最小范数最小二乘解。"
+          "先对系数矩阵作初等行变换。R₁ ← R₁/(−1)，R₂ ← R₂ + R₁，R₃ ↔ R₂，R₂ ← R₂/(3)，R₁ ← R₁ + 2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>0</span><span>1</span><span>0</span><span>3</span><span>2</span><span>0</span><span>0</span><span>0</span></span>/3，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>2</span><span>−1</span><span>2</span><span>0</span><span>3</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>0</span><span>1</span><span>0</span><span>3</span><span>2</span></span>/3。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−4</span><span>−4</span><span>17</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>10</span><span>2</span><span>2</span><span>13</span></span>/9。它们的行列式分别为 18、14/9。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>17</span><span>4</span><span>4</span><span>2</span></span>/18，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>13</span><span>−2</span><span>−2</span><span>10</span></span>/14。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−3</span><span>−3</span><span>4</span><span>0</span><span>0</span><span>2</span></span>/6，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>13</span><span>−2</span><span>−2</span><span>10</span><span>3</span><span>6</span></span>/14。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−13</span><span>−13</span><span>16</span><span>2</span><span>2</span><span>4</span><span>−3</span><span>−3</span><span>8</span></span>/28。",
+          "先将 b 投影到列空间。y=F⁺b=(2/3,1/3)ᵀ，Fy=(0,0,1)ᵀ。它与 b=(−1,1,1)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>−4</span><span>−2</span><span>−4</span><span>17</span><span>10</span><span>−2</span><span>10</span><span>6</span></span> x=(0,3,2)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(4/7,1/7)ᵀ。于是 x₀=Gᵀw=A⁺b=(4/7,1/7,2/7)ᵀ。",
+          "验算 Ax₀=(0,0,1)ᵀ。残差 b−Ax₀=(−1,1,0)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -1772,10 +1899,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>-1</span><span>1</span><span>2</span><span>-1</span><span>2</span><span>1</span><span>0</span></span>。求不变因子、初等因子、Jordan 形、sin A。",
         "a": "1,1,(λ−1)(λ−2)²。初等因子 λ−1、(λ−2)²。J=diag(1,J₂(2))。",
         "steps": [
+          "沿第一行展开，特征式为 (λ−3)[λ(λ−2)+1]+(2−λ)+1+2(λ−2)。化简得 λ³−5λ²+8λ−4。",
           "展开特征式得 (λ−1)(λ−2)²，A−2I 秩为 2，故根 2 只有一个块。",
+          "A−2I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>−1</span><span>1</span><span>0</span><span>−1</span><span>2</span><span>1</span><span>−2</span></span>，其第 1、2 行和第 1、2 列交出的子式为 −1，行列式为零，故秩正好为 2。各块阶数合计为 3，其中 2 对应一个二阶块，1 对应一个一阶块。",
           "最大不变因子为三次最小多项式，其余为 1。",
           "令 B=A−2I，在 2 处匹配函数值和导数，在 1 处匹配值。",
-          "于是 sin A=sin 2 I+cos 2 B+(sin 1−sin 2+cos 2)B²。"
+          "于是 sin A=sin 2 I+cos 2 B+(sin 1−sin 2+cos 2)B²。",
+          "列出系数方程。令 p(z)=u+v(z−2)+w(z−2)²，则 u=sin 2，v=cos 2，u−v+w=sin 1。所以 w=sin 1−sin 2+cos 2。",
+          "计算 B²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>1</span></span>。代入 sin A=uI+vB+wB² 即得所求，无需再求 Jordan 基。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -1795,7 +1926,8 @@ const matrixPapers = [
           "对 Hermite 阵取特征向量，λ=xᴴAx/(xᴴx)，分子等于自身共轭，故为实数。",
           "设 X 满足 AXA=A 和 (AX)ᴴ=AX，从列满秩得 XA=I。",
           "于是 AᴴAX=AᴴXᴴAᴴ=(XA)ᴴAᴴ=Aᴴ。",
-          "解得 X=(AᴴA)⁻¹Aᴴ=A⁺。"
+          "解得 X=(AᴴA)⁻¹Aᴴ=A⁺。",
+          "唯一性还要检查存在性。令 X₀=(AᴴA)⁻¹Aᴴ，则 X₀A=I，从而 AX₀A=A。且 AᴴA 的逆是 Hermite 阵，所以 AX₀=A(AᴴA)⁻¹Aᴴ 自伴。故 X₀ 确实是满足要求的 {1,3} 逆。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -1823,7 +1955,9 @@ const matrixPapers = [
         "steps": [
           "前两维为二阶 Jordan 块。",
           "右下角是正 2，对应因子为 λ−2，原解误写成 λ+2。",
-          "两因子互素，其乘积是最小多项式。"
+          "两因子互素，其乘积是最小多项式。",
+          "根 1 有一个二阶块，所以特征因子为 (λ−1)²。根 2 是单根，给 λ−2。两因子没有公因子，排列时均放在最后一列，前两列补 1。",
+          "检验可令 λ=2。因为 2 是特征值，最小多项式在 2 处必须为零，因此含 λ+2 的旧答案不能成立。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -1899,7 +2033,9 @@ const matrixPapers = [
         "steps": [
           "AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span>。",
           "最大根为 3+2√2，开方即谱范数。",
-          "Tx=(1,3)ᵀ，Ty=(2,6)ᵀ，距离为 √10。"
+          "Tx=(1,3)ᵀ，Ty=(2,6)ᵀ，距离为 √10。",
+          "计算 AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span>。特征方程为 (λ−5)(λ−1)−4=λ²−6λ+1=0，解得 3±2√2。",
+          "较大的根 3+2√2=(1+√2)²，所以 <span class=\"pnorm\">‖A‖<sub>2</sub></span>=1+√2。变换前距离为 √(1²+1²)=√2。变换后 Tx=(1,3)ᵀ、Ty=(2,6)ᵀ，距离为 √(1²+3²)=√10。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -1956,7 +2092,9 @@ const matrixPapers = [
         "steps": [
           "令 M 为原分块矩阵，M⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>B⁻¹</span><span>0</span></span>，可由两投影验证。",
           "伪逆再取伪逆还原 M。",
-          "原答案实际按 A=M 作答，此时 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>B</span><span>0</span></span> (0　I)，A⁺=M⁺。"
+          "原答案实际按 A=M 作答，此时 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>B</span><span>0</span></span> (0　I)，A⁺=M⁺。",
+          "显式核验。记 M=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>T</span><span>0</span><span>0</span></span>，X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>T⁻¹</span><span>0</span></span>，其中 T 取题中的 B。则 MX=diag(I,0)，XM=diag(0,I)，二者均为 Hermite 阵。",
+          "再乘一次得 MXM=M，XMX=X。四式成立，故 M⁺=X。这也说明非零块需要转移到左下角。"
         ],
         "sec": "一 填空题",
         "label": "8",
@@ -1975,7 +2113,9 @@ const matrixPapers = [
         "steps": [
           "AA⁺ 投影到列空间。",
           "相容即 b 在此空间中。",
-          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。"
+          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。",
+          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
+          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
         ],
         "sec": "一 填空题",
         "label": "9",
@@ -1992,9 +2132,11 @@ const matrixPapers = [
         "q": "次数小于 3 的实多项式空间，内积为 <math><mrow><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>x</mi></mrow></math>，求一组标准正交基。",
         "a": "1/√2，√(3/2)x，√(5/8)(3x²−1)。",
         "steps": [
-          "从 1,x,x² 出发，奇函数积分为零。",
-          "x² 减常数方向投影得 x²−1/3。",
-          "三个正交向量范数平方为 2、2/3、8/45，依次单位化，常数项也要归一。"
+          "以 1,x,x² 为初始基。区间 [−1,1] 关于 0 对称，所有奇次幂积分为零。偶次幂的积分为 <math><mrow><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mn>1</mn></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "取 u₁=1，模平方为 2，所以 q₁=1/√2。第二个向量 x 与常数正交，取 u₂=x，模平方为 2/3，所以 q₂=√(3/2)x。",
+          "第三个向量 x² 在 u₁ 上的投影系数为 (2/3)/2=1/3，在 u₂ 上的投影系数为 0。减去投影得 u₃=x²−1/3。",
+          "计算 <math><mrow><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mo stretchy=\"false\">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn><mo>&#x02212;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>9</mn><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>9</mn><mo>&#x0003D;</mo><mn>8</mn><mo>&#x0002F;</mo><mn>45</mn></mrow></math>，故 q₃=√(45/8)(x²−1/3)=√(5/8)(3x²−1)。",
+          "三者已经单位化且相互正交，数量等于空间维数 3，所以 (q₁,q₂,q₃) 为所求标准正交基。"
         ],
         "sec": "二 计算题",
         "label": "1",
@@ -2013,7 +2155,10 @@ const matrixPapers = [
         "steps": [
           "特征根 1 占一维，根 2 占三维。",
           "按同根因子靠右排列。",
-          "不变因子 1,1,λ−2,(λ−1)(λ−2)²，最后一个即最小多项式。"
+          "不变因子 1,1,λ−2,(λ−1)(λ−2)²，最后一个即最小多项式。",
+          "根 2 对应两个初等因子 λ−2 与 (λ−2)²，由小到大分别放在倒数第二列和最后一列。其余根各只有一个一次因子，全部放在最后一列。空列补 1。",
+          "逐列乘积按整除关系给出 Smith 形对角元。由 (λ−2)² 读出二阶块 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>0</span><span>2</span></span>，另一个 λ−2 单独给出一阶块，不能把两者合成三阶块。",
+          "行列式因子由不变因子累乘得到 D₁=D₂=1、D₃=λ−2、D₄=(λ−1)(λ−2)³。特征多项式是 D₄，最小多项式是 D₄/D₃。"
         ],
         "sec": "二 计算题",
         "label": "2",
@@ -2031,8 +2176,10 @@ const matrixPapers = [
         "a": "span{(−2,1,0,0)ᵀ,(0,0,−4,3)ᵀ}",
         "steps": [
           "分别令两内积为零。",
+          "按权重 1、2、3、4 展开，得 x₁+2x₂+3x₃+4x₄=0 和 −x₁−2x₂+3x₃+4x₄=0。",
           "相加给出 3x₃+4x₄=0，相减给出 x₁+2x₂=0。",
-          "两组自由量各给一个基向量。"
+          "两组自由量各给一个基向量。",
+          "取 x₂=s，x₄=3t，则 x₁=−2s、x₃=−4t。因此 x=s(−2,1,0,0)ᵀ+t(0,0,−4,3)ᵀ。两向量独立，构成正交补的基。"
         ],
         "sec": "二 计算题",
         "label": "3",
@@ -2049,9 +2196,12 @@ const matrixPapers = [
         "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
         "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
         "steps": [
-          "原矩阵后几个圆盘相交。",
-          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
-          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+          "按行得圆心 1、9、15、4，半径分别为 1、1+1.3+2=4.3、1+1.4=2.4、1。第二盘与第三盘的圆心距为 6，而 4.3+2.4=6.7，两盘重叠。第二盘与第四盘也重叠。<figure class=\"discs\"><figcaption>变换前 · 有圆盘接触或重叠</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1。D₂　9，半径 4.3。D₃　15，半径 2.4。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"115.42\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"49.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"64.42\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"100.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"26.84\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1</span><span style=\"color:#365ec0\">D₂　9，半径 4.3</span><span style=\"color:#a44c10\">D₃　15，半径 2.4</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "令 D=diag(t,1,1,1)，t>0。对 B=DAD⁻¹，元素 bᵢⱼ=dᵢaᵢⱼ/dⱼ，故第一行非对角元乘 t，第一列其余元素除以 t。圆心不变，新半径依次为 t、3.3+1/t、1.4+1/t、1。",
+          "按圆心 1、4、9、15 排序。相邻圆盘要分离，须 t+1<3、1+3.3+1/t<5、3.3+1.4+2/t<6。解得 20/13<t<2。取 t=9/5，故 1/t=5/9。",
+          "于是 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>9/5</span><span>0</span><span>0</span><span>5/9</span><span>9</span><span>1.3</span><span>-2</span><span>5/9</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span>。按原行序分别作 D(1,1.8)、D(9,3.3+5/9)、D(15,1.4+5/9)、D(4,1)。<figure class=\"discs\"><figcaption>隔离后 · 每盘恰有一个根</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1.8。D₂　9，半径 3.3+5/9。D₃　15，半径 1.4+5/9。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"103.49\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"61.510000000000005\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"52.49\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"112.50999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"48.32\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"116.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1.8</span><span style=\"color:#365ec0\">D₂　9，半径 3.3+5/9</span><span style=\"color:#a44c10\">D₃　15，半径 1.4+5/9</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "从左到右相邻三对的半径和约为 2.800、4.856、5.811，分别小于圆心距 3、5、6。它们在实轴上的投影区间已经互不相交，圆盘也就两两分离。",
+          "每个孤立盘按代数重数恰含一根。矩阵为实矩阵，若其中有非实根，其共轭根必落在同一盘内，矛盾。四个盘各含原矩阵的一个互异实特征值。"
         ],
         "sec": "二 计算题",
         "label": "4",
@@ -2060,8 +2210,11 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先找出相交或相切的圆盘，再用对角相似变换调整半径。相似变换保持特征值，分离后的区域同样适用于原矩阵。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "线性变换的像和核",
@@ -2070,7 +2223,8 @@ const matrixPapers = [
         "steps": [
           "任意向量的像为 (c₁+c₂+c₃)x₁+c₄x₂。",
           "两项系数可独立变化。",
-          "令其均为零，取 c₂,c₃ 自由即得核的基。"
+          "令其均为零，取 c₂,c₃ 自由即得核的基。",
+          "解得 c₄=0，c₁=−c₂−c₃。故原向量为 c₂(x₂−x₁)+c₃(x₃−x₁)。令 (c₂,c₃) 分别为 (1,0)、(0,1)，得到两条独立的核向量。像与核的维数之和为 2+2=4。"
         ],
         "sec": "二 计算题",
         "label": "5",
@@ -2089,7 +2243,12 @@ const matrixPapers = [
         "steps": [
           "特征方程 (λ−2)(λ−5)=0。",
           "插值得 E₂=(5I−A)/3，E₅=(A−2I)/3。",
-          "对两个根取指数，保留谱阵，较大模为 e⁵。"
+          "对两个根取指数，保留谱阵，较大模为 e⁵。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=2 时，P(2)=(A−(5)I)/(−3)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−2</span><span>−1</span><span>1</span></span>/3。",
+          "λ=5 时，P(5)=(A−(2)I)/(3)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>1</span><span>2</span></span>/3。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(2)P(2) + (5)P(5)。不同投影相乘为零，同一个投影的正整数次幂保持不变。",
+          "矩阵指数按谱分解给出 eᴬ=e²P(2)+e⁵P(5)，特征值为 e² 和 e⁵，两者均为正数，谱半径是 e⁵。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -2106,10 +2265,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>2</span><span>-4</span><span>0</span><span>2</span><span>0</span><span>0</span><span>6</span><span>0</span><span>-3</span><span>6</span><span>0</span></span>，b=(1,2,2,−3)ᵀ。求满秩分解、伪逆，判断 Ax=b 是否相容并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>13</span><span>0</span><span>26</span><span>0</span><span>0</span><span>20</span><span>0</span><span>-30</span><span>0</span><span>-40</span><span>0</span><span>60</span><span>39</span><span>0</span><span>78</span><span>0</span></span> /650。相容，最短解 (1,2,−4,3)ᵀ/10。",
         "steps": [
-          "取前两列为 F，第三列为第二列的 −2 倍，末列为首列的 3 倍。",
-          "得 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>1</span><span>-2</span><span>0</span></span>。",
-          "FᵀF=diag(5,13)，GGᵀ=diag(10,5)，用 G⁺F⁺ 求逆。",
-          "代入 A⁺b 得解并验算 AA⁺b=b。"
+          "先对系数矩阵作初等行变换。R₃ ← R₃ − 2R₁，R₂ ← R₂/(2)，R₄ ← R₄ + 3R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>1</span><span>−2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>2</span><span>2</span><span>0</span><span>0</span><span>−3</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>1</span><span>−2</span><span>0</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>0</span><span>0</span><span>13</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>10</span><span>0</span><span>0</span><span>5</span></span>。它们的行列式分别为 65、50。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>13</span><span>0</span><span>0</span><span>5</span></span>/65，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>2</span></span>/10。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>13</span><span>0</span><span>26</span><span>0</span><span>0</span><span>10</span><span>0</span><span>−15</span></span>/65，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>2</span><span>0</span><span>−4</span><span>3</span><span>0</span></span>/10。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>13</span><span>0</span><span>26</span><span>0</span><span>0</span><span>20</span><span>0</span><span>−30</span><span>0</span><span>−40</span><span>0</span><span>60</span><span>39</span><span>0</span><span>78</span><span>0</span></span>/650。",
+          "先将 b 投影到列空间。y=F⁺b=(1,1)ᵀ，Fy=(1,2,2,−3)ᵀ。这恰好是 b，故方程相容。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(1/10,1/5)ᵀ。于是 x₀=Gᵀw=A⁺b=(1/10,1/5,−2/5,3/10)ᵀ。",
+          "验算 Ax₀=(1,2,2,−3)ᵀ。代回满足原方程。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -2126,9 +2288,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b(t)=e²ᵗ(−1,0,1)ᵀ，初值 (0,1,0)ᵀ。求 exp(At) 及 x′=Ax+b(t) 的解。",
         "a": "exp(At)=I+(e²ᵗ−1)A/2，x=e²ᵗ(−t,1,t)ᵀ。",
         "steps": [
-          "验算 A²=2A，指数级数归并。",
-          "初值和外力方向都是特征值 2 的向量。",
-          "用常数变易法，积分项为 te²ᵗ(−1,0,1)ᵀ，加齐次项即可。"
+          "先计算 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>−2</span><span>2</span><span>4</span><span>2</span><span>−2</span><span>0</span><span>2</span></span>=2A。再乘 A 可知每次幂都会多一个因子 2。归纳得 k≥1 时 Aᵏ=2ᵏ⁻¹A。",
+          "把常数项和其余项分开，Φ(t)=exp(tA)=I+[t+2t²/2!+2²t³/3!+⋯]A=I+(e²ᵗ−1)A/2。",
+          "具体写出基础解矩阵。令 h=(e²ᵗ−1)/2，则 Φ(t)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1+h</span><span>0</span><span>−h</span><span>h</span><span>1+2h</span><span>h</span><span>−h</span><span>0</span><span>1+h</span></span>。Φ′=AΦ 且 Φ(0)=I，故这三列组成基础解系。",
+          "令初值 c=(0,1,0)ᵀ，外力方向 u=(−1,0,1)ᵀ。直接相乘有 Ac=(0,2,0)ᵀ=2c，Au=(−2,0,2)ᵀ=2u。故 Φ(t)c=e²ᵗc，Φ(t)u=e²ᵗu。",
+          "常数变易公式给出 <math><mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>c</mi><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi></mrow></math>。其中 <math><mrow><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi></mrow></math>，被积函数与 s 无关，积分等于 te²ᵗu。",
+          "故 x(t)=e²ᵗ(c+tu)=e²ᵗ(−t,1,t)ᵀ。代 t=0 得 c，求导得 x′=2x+e²ᵗu，又 Ax=2x，两边一致。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -2155,6 +2320,8 @@ const matrixPapers = [
         "a": "3，1",
         "steps": [
           "两组各自线性无关。",
+          "合并四列为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>3</span><span>0</span><span>1</span><span>1</span><span>7</span></span>。用第一列对应的主元消去下方元素，接着用第 4 行消第二列，可化为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>4</span><span>0</span><span>0</span><span>1</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。",
+          "这说明第四列等于负第一列加四倍第二列再加三倍第三列，前三列独立。",
           "将四个向量并列，行化简得到三个主元，故和为 3 维。",
           "交的维数为 2+2−3=1。"
         ],
@@ -2175,7 +2342,8 @@ const matrixPapers = [
         "steps": [
           "一阶最大公因式为 1。",
           "两两乘积的最大公因式为 λ(λ+1)。",
-          "行列式为 λ²(λ+1)³，相邻行列式因子相除即得。"
+          "行列式为 λ²(λ+1)³，相邻行列式因子相除即得。",
+          "三个非零二阶子式分别为 λ²(λ+1)、λ(λ+1)³ 和 λ(λ+1)²。公共项只剩一份 λ 和一份 λ+1。故 d₂=D₂/D₁=λ(λ+1)，d₃=D₃/D₂=λ(λ+1)²，满足 d₂ 整除 d₃。"
         ],
         "sec": "一 填空题",
         "label": "2",
@@ -2192,9 +2360,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>0</span><span>-1</span></span>，判断 ∑ₖ₌₁^∞ Aᵏ/k² 收敛还是发散。",
         "a": "收敛但不绝对收敛",
         "steps": [
+          "单独看二阶块 J=−I+N，其中 N=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>0</span><span>0</span></span>，N²=0。二项展开只有前两项，Jᵏ=(−1)ᵏI+k(−1)ᵏ⁻¹N。",
+          "将 Jᵏ 除以 k²，主对角线上的级数由收敛的 ∑1/k² 控制，右上角则多出系数 k。",
           "对角项的模为 1/k²。",
           "(2,3) 项为 (−1)ᵏ⁻¹/k，交错收敛。",
-          "逐元素判定收敛，调和级数发散排除绝对收敛。"
+          "逐元素判定收敛，调和级数发散排除绝对收敛。",
+          "具体地，矩阵项的最大元素模至少为 1/k，而 ∑1/k 发散。因此矩阵级数只有条件收敛性。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -2211,9 +2382,12 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>2</span><span>0</span><span>0</span><span>3</span></span> 的 Jordan 形。",
         "a": "diag(J₂(1),3)",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ−3)(λ²−2λ+1)=(λ−3)(λ−1)²。所以 1 为二重根，3 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>2</span></span>。依次做 R₂ ↔ R₁，R₁ ← R₁ − 2R₂，R₃ ← R₃ − 2R₂，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以 dim N(A−I)=3−2=1。",
           "分块三角阵的根为 1,1,3。",
           "A−I 有两个独立列。",
-          "根 1 只有一个独立特征向量，所以对应二阶块。"
+          "根 1 只有一个独立特征向量，所以对应二阶块。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 3 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>3</span></span>。直接核对 tr J=tr A=5。"
         ],
         "sec": "一 填空题",
         "label": "4",
@@ -2232,7 +2406,9 @@ const matrixPapers = [
         "steps": [
           "相容说明 AA⁺b=b。",
           "I−A⁺A 是到核的正交投影，生成全部齐次解。",
-          "核为零等价于列满秩。"
+          "核为零等价于列满秩。",
+          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
+          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -2270,7 +2446,9 @@ const matrixPapers = [
         "steps": [
           "全 1 二阶矩阵为 2P，P 是到 (1,1)ᵀ 的正交投影。",
           "因此其伪逆为 P/2。",
-          "与 A⁻¹ 作张量积，得到系数 1/4。"
+          "与 A⁻¹ 作张量积，得到系数 1/4。",
+          "直接验证系数。设 X 的四个块都为 cA⁻¹，则原矩阵与 X 两个方向的乘积均为各块都是 2cI 的矩阵。再乘原矩阵得原矩阵的 4c 倍，所以 c=1/4。",
+          "取该值后两乘积均为正交投影，且 X 在该投影下保持不变，四个 Penrose 条件全部满足。"
         ],
         "sec": "一 填空题",
         "label": "7",
@@ -2289,7 +2467,9 @@ const matrixPapers = [
         "steps": [
           "不同根的特征向量正交得 2−b−1=0，故 b=1。",
           "两向量 u,v 的模平方为 3 和 6。",
-          "第三根为零，故 A=uuᵀ/3+2vvᵀ/6。"
+          "第三根为零，故 A=uuᵀ/3+2vvᵀ/6。",
+          "把特征向量单位化，每个投影为向量与自身转置的外积除以模平方。因此 A=(<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span></span> + <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>2</span><span>−2</span><span>2</span><span>1</span><span>−1</span><span>−2</span><span>−1</span><span>1</span></span>)/3。合并后得到参考矩阵。",
+          "检验 Au=u、Av=2v，迹为 3，且与 u、v 都正交的向量被映为零，符合秩 2。"
         ],
         "sec": "一 填空题",
         "label": "8",
@@ -2308,7 +2488,9 @@ const matrixPapers = [
         "steps": [
           "列绝对和为 10,15,10,12。",
           "各行平方和为 5,8,107,117。",
-          "Ax=(3,4,3,13)ᵀ，取最大模。"
+          "Ax=(3,4,3,13)ᵀ，取最大模。",
+          "第一列例如有 1+2+3+4=10。第三行模平方和为 9+25+9+64=107，第四行为 16+36+49+16=117。故 F 范数为 √(5+8+107+117)=√237。",
+          "相乘时按 x 的符号对列交替加减，末分量为 4+6+7−4=13，确实是输出中绝对值最大的分量。"
         ],
         "sec": "一 填空题",
         "label": "9",
@@ -2344,9 +2526,14 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>0</span><span>0</span><span>0</span></span> 的奇异值分解。",
         "a": "U=I₃，Σ 仅 (1,1) 元为 √5，V=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>-i</span><span>-i</span><span>2</span></span> /√5。",
         "steps": [
-          "AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2i</span><span>-2i</span><span>1</span></span> 的根为 5 和 0。",
-          "第一列取原行共轭转置后单位化，第二列取核中单位向量。",
-          "两列正交，代回 UΣVᴴ 得 A。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2i</span><span>−2i</span><span>1</span></span>。它的迹为 5，行列式为 0。",
+          "因此 det(λI−AᴴA)=λ²−5λ+0。解二次方程得 λ₁=5、λ₂=0。取非负平方根，σ₁=√5、σ₂=0，正奇异值共 1 个。",
+          "当 λ=5 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>2i</span><span>−2i</span><span>−4</span></span> z=0，可取 z=(2,−i)ᵀ。模长为 √5，故 v₁=(2,−i)ᵀ/√5。",
+          "当 λ=0 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2i</span><span>−2i</span><span>1</span></span> z=0，可取 z=(−i,2)ᵀ。模长为 √5，故 v₂=(−i,2)ᵀ/√5。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√5,0,0)ᵀ，再除以 √5 得 (1,0,0)ᵀ。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (0,1,0)ᵀ、(0,0,1)ᵀ。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√5</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 1 列，得简化分解 A=σ₁u₁v₁ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -2363,9 +2550,11 @@ const matrixPapers = [
         "q": "实矩阵 A 的 aᵢᵢ=i，上三角 i&lt;j 时 aᵢⱼ=1/3ʲ⁻¹，下三角 i&gt;j 时 aᵢⱼ=−1/3ʲ。证明它可对角化且特征值全实。",
         "a": "有 n 个互异实特征值。",
         "steps": [
-          "每行半径都等于 1/3+…+1/3ⁿ⁻¹，严格小于 1/2。",
-          "圆心为相邻整数，圆盘两两分离，每盘一根。",
-          "若有非实根，它与共轭根同盘，矛盾。"
+          "第 i 行以 i 为圆心。左边各项的模为 1/3 至 1/3ⁱ⁻¹，右边各项的模为 1/3ⁱ 至 1/3ⁿ⁻¹。两段正好接起来，首末行缺的一段视为空和。",
+          "因此每一行的半径相同。<math><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><msup><mn>3</mn><mrow><mo>&#x02212;</mo><mi>j</mi></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mn>3</mn><mrow><mn>1</mn><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003C;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>。",
+          "任意两个不同圆心 i、j 的距离 |i−j|≥1，而 rᵢ+rⱼ=1−3¹⁻ⁿ<1。故 n 个圆盘两两分离，按代数重数各含一个根。<figure class=\"discs\"><figcaption>取 n=4 示意 · 每个半径均为 13/27</figcaption><svg viewBox=\"0 0 610 228\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 13/27。D₂　2，半径 13/27。D₃　3，半径 13/27。D₄　4，半径 13/27\"><rect width=\"610\" height=\"228\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V203\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M99.9 17 V203\" stroke=\"#dae6eb\"/><text x=\"99.9\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0.5</text><path d=\"M156.8 17 V203\" stroke=\"#dae6eb\"/><text x=\"156.8\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M213.7 17 V203\" stroke=\"#dae6eb\"/><text x=\"213.7\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1.5</text><path d=\"M270.6 17 V203\" stroke=\"#dae6eb\"/><text x=\"270.6\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M327.5 17 V203\" stroke=\"#dae6eb\"/><text x=\"327.5\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2.5</text><path d=\"M384.4 17 V203\" stroke=\"#dae6eb\"/><text x=\"384.4\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M441.31 17 V203\" stroke=\"#dae6eb\"/><text x=\"441.31\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3.5</text><path d=\"M498.21 17 V203\" stroke=\"#dae6eb\"/><text x=\"498.21\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M555.11 17 V203\" stroke=\"#dae6eb\"/><text x=\"555.11\" y=\"222\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4.5</text><path d=\"M32 170.9 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"176.9\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−0.5</text><path d=\"M32 114.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"120.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 57.1 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"63.1\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0.5</text><path d=\"M31 114.0 H589 l-9 -4 m9 4 l-9 4 M43.0 203 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"104.0\">Re</text><text x=\"52.0\" y=\"22\">Im</text></g><circle cx=\"156.8\" cy=\"114.0\" r=\"54.79\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"156.8\" cy=\"114.0\" r=\"4\" fill=\"#006d66\"/><text x=\"156.8\" y=\"47.21\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"270.6\" cy=\"114.0\" r=\"54.79\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"270.6\" cy=\"114.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"270.6\" y=\"47.21\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"384.4\" cy=\"114.0\" r=\"54.79\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"384.4\" cy=\"114.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"384.4\" y=\"47.21\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"498.21\" cy=\"114.0\" r=\"54.79\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"498.21\" cy=\"114.0\" r=\"4\" fill=\"#814298\"/><text x=\"498.21\" y=\"47.21\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M167.49 108.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M252.51 108.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M374.75 108.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M491.27 108.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 13/27</span><span style=\"color:#365ec0\">D₂　2，半径 13/27</span><span style=\"color:#a44c10\">D₃　3，半径 13/27</span><span style=\"color:#814298\">D₄　4，半径 13/27</span></div><p>图取四阶帮助观察，证明适用于任意正整数 n。</p><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1.147，1.894，2.968，3.992。这些近似值仅用于核对图形。</p></details></figure>",
+          "若某根非实，实系数特征多项式还须有它的共轭根。两根到圆心 i 的距离相同，因此同在一个孤立盘中，不可能。故全部根为实数。",
+          "n 个不同的实特征值给出 n 个线性无关的实特征向量。以它们为列作可逆矩阵 P，就有 P⁻¹AP 为实对角阵。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -2374,18 +2563,24 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "相邻圆心的间距恒为 1。只要把半径严格控制在 1/2 以下，就能逐盘隔离。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "满秩分解与伪逆",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，b=(1,0,2,−1)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>3</span><span>1</span><span>5</span><span>-2</span><span>1</span><span>2</span><span>0</span><span>1</span><span>-2</span><span>1</span><span>-5</span><span>3</span><span>1</span><span>2</span><span>0</span><span>1</span></span> /15，相容，最短解 (1,0,−1,0)ᵀ。",
         "steps": [
-          "取前两列作 F，其余两列分别为第二列减第一列、第二列。",
-          "故 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，A=FG。",
-          "计算 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 得伪逆。",
-          "代入 x=A⁺b 验算 Ax=b。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − R₁，R₃ ← R₃ − R₁，R₁ ← R₁ − R₂，R₃ ← R₃ + R₂，R₄ ← R₄ − R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>2</span><span>1</span><span>0</span><span>0</span><span>1</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>3</span><span>3</span><span>6</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−1</span><span>−1</span><span>3</span></span>。它们的行列式分别为 9、5。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−1</span><span>−1</span><span>1</span></span>/3，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>1</span><span>1</span><span>2</span></span>/5。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>2</span><span>−1</span><span>0</span><span>1</span><span>−1</span><span>1</span></span>/3，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>1</span><span>1</span><span>2</span><span>−2</span><span>1</span><span>1</span><span>2</span></span>/5。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>3</span><span>1</span><span>5</span><span>−2</span><span>1</span><span>2</span><span>0</span><span>1</span><span>−2</span><span>1</span><span>−5</span><span>3</span><span>1</span><span>2</span><span>0</span><span>1</span></span>/15。",
+          "先将 b 投影到列空间。y=F⁺b=(2,−1)ᵀ，Fy=(1,0,2,−1)ᵀ。这恰好是 b，故方程相容。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(1,0)ᵀ。于是 x₀=Gᵀw=A⁺b=(1,0,−1,0)ᵀ。",
+          "验算 Ax₀=(1,0,2,−1)ᵀ。代回满足原方程。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -2402,9 +2597,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>3</span></span>，用谱上一致多项式求 sin A。",
         "a": "sin 2 I+cos 2 (A−2I)",
         "steps": [
+          "把唯一可能的特征值 2 从对角线上减去。N=A−2I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span></span>。可写成列向量 u=(0,1,1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>1</span></span> 的乘积。",
+          "vᵀu=(1)×(0)+(−1)×(1)+(1)×(1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "N=A−2I 非零且 N²=0。",
           "因此最小多项式为 (λ−2)²。",
-          "一次插值只需在 2 处取值 sin 2、斜率 cos 2，代回即可。"
+          "一次插值只需在 2 处取值 sin 2、斜率 cos 2，代回即可。",
+          "令 p(z)=a+b(z−2)。由 p(2)=sin 2、p′(2)=cos 2，解得 a=sin 2，b=cos 2。",
+          "因 N²=0，sin(2I+N) 的泰勒展开从二次起全部消失，故 sin A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>sin 2</span><span>0</span><span>0</span><span>cos 2</span><span>sin 2−cos 2</span><span>cos 2</span><span>cos 2</span><span>−cos 2</span><span>sin 2+cos 2</span></span>。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -2525,6 +2724,7 @@ const matrixPapers = [
         "q": "A=(a₁,…,aₙ)，B=(b₁,…,bₙ)，ABᵀ=10。求 BᵀA 的特征多项式和行列式。",
         "a": "λⁿ⁻¹(λ−10)，n&gt;1 时行列式为 0，n=1 时为 10。",
         "steps": [
+          "BᵀA 是列向量与行向量的外积，秩为 1。它作用在 Bᵀ 上，得到 (BᵀA)Bᵀ=Bᵀ(ABᵀ)=10Bᵀ。另一方面，任何 Ax=0 的向量都被映成零，给出 n−1 个独立的零特征向量。",
           "外积秩为 1。",
           "Bᵀ 是对应 10 的特征向量，核为 n−1 维。",
           "全部特征值相乘得行列式。"
@@ -2603,7 +2803,10 @@ const matrixPapers = [
         "steps": [
           "分解得到 λ−i、λ+i、λ−√2、λ+√2、λ²、λ、λ+1。",
           "仅根 0 有两个块，将 λ 留给倒数第二项。",
-          "Smith 形的对角线即不变因子，为六个 1、λ、m。"
+          "Smith 形的对角线即不变因子，为六个 1、λ、m。",
+          "同根因子按次数递增并右对齐。根 0 有两项 λ、λ²，放在第 7、8 列。根 i、−i、√2、−√2、−1 各只有一项，均放在第 8 列。",
+          "逐列相乘得 d₁=⋯=d₆=1，d₇=λ，d₈=λ²(λ²+1)(λ²−2)(λ+1)。Smith 形是 diag(1,1,1,1,1,1,λ,d₈)，且 d₈ 是最小多项式。",
+          "每个一次因子给一个一阶块，λ² 给 J₂(0)。总阶数为 6+2=8，且 d₇d₈ 的次数也为 8，可相互核对。"
         ],
         "sec": "二 计算题",
         "label": "1",
@@ -2622,7 +2825,8 @@ const matrixPapers = [
         "steps": [
           "任意向量的像为 (c₁+c₂+c₃)x₁+c₄x₂。",
           "两项系数可独立变化。",
-          "令其均为零，取 c₂,c₃ 自由即得核的基。"
+          "令其均为零，取 c₂,c₃ 自由即得核的基。",
+          "解得 c₄=0，c₁=−c₂−c₃。故原向量为 c₂(x₂−x₁)+c₃(x₃−x₁)。令 (c₂,c₃) 分别为 (1,0)、(0,1)，得到两条独立的核向量。像与核的维数之和为 2+2=4。"
         ],
         "sec": "二 计算题",
         "label": "2",
@@ -2639,9 +2843,12 @@ const matrixPapers = [
         "q": "画盖尔圆隔离 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>9</span><span>1</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>4</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span> 的根，并利用实矩阵性质改进。",
         "a": "可分别限定在 [5.4,12.6]、[13,17]、[4−10/9,4+10/9]、[1−10/9,1+10/9]。",
         "steps": [
-          "原行圆盘中圆心 9 和 4 的两盘相切。",
-          "取 D=diag(0.9,1,1,1)，对 DBD⁻¹ 画圆，半径依次为 3.6,2,10/9,10/9。",
-          "四盘各含一根，非实根必成共轭对且同盘，故四根全实。<svg viewBox=\"0 0 600 242\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 121 H583 M33.31 6 V237\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"116\">Re</text><text x=\"38.31\" y=\"18\">Im</text></g><circle cx=\"63.12\" cy=\"121\" r=\"33.117\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"63.12\" cy=\"121\" r=\"3\" fill=\"#037566\"/><text x=\"63.12\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"152.53\" cy=\"121\" r=\"33.117\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"152.53\" cy=\"121\" r=\"3\" fill=\"#af6410\"/><text x=\"152.53\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"301.56\" cy=\"121\" r=\"107.299\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"301.56\" cy=\"121\" r=\"3\" fill=\"#3565aa\"/><text x=\"301.56\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"480.39\" cy=\"121\" r=\"59.610\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"480.39\" cy=\"121\" r=\"3\" fill=\"#8555a2\"/><text x=\"480.39\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+          "四行圆心为 9、15、4、1，半径为 1+2+1=4、1+1=2、1、1。圆心为 9 的盘与 15、4 对应的盘都外切。闭圆盘包含边界，相切也不算隔离。<figure class=\"discs\"><figcaption>变换前 · 有圆盘接触或重叠</figcaption><svg viewBox=\"0 0 610 333\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　9，半径 4。D₂　15，半径 2。D₃　4，半径 1。D₄　1，半径 1\"><rect width=\"610\" height=\"333\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V308\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V308\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V308\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V308\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V308\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V308\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V308\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V308\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V308\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V308\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V308\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 273.87 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"279.87\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 220.18 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"226.18\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 166.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"172.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 112.82 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"118.82\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 59.13 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.13\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 166.5 H589 l-9 -4 m9 4 l-9 4 M69.84 308 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"156.5\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"166.5\" r=\"107.37\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"166.5\" r=\"4\" fill=\"#006d66\"/><text x=\"311.42\" y=\"47.129999999999995\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"472.47\" cy=\"166.5\" r=\"53.68\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"166.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"472.47\" y=\"100.82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"177.21\" cy=\"166.5\" r=\"26.84\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"166.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"177.21\" y=\"127.66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"166.5\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"166.5\" r=\"4\" fill=\"#814298\"/><text x=\"96.68\" y=\"127.66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.34 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.4 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M318.67 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.38 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　9，半径 4</span><span style=\"color:#365ec0\">D₂　15，半径 2</span><span style=\"color:#a44c10\">D₃　4，半径 1</span><span style=\"color:#814298\">D₄　1，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.875，3.634，9.493，14.997。这些近似值仅用于核对图形。</p></details></figure>",
+          "令 D=diag(t,1,1,1)，t>0。变换 DBD⁻¹ 保持对角元不变，第一行非对角元乘 t，第一列非对角元除以 t。四个新半径为 4t、2、1/t、1/t。",
+          "按圆心 1、4、9、15 从左至右检验。需要 2/t<3、1/t+4t<5、4t+2<6，合起来为 2/3<t<1。可取 t=9/10。",
+          "新半径依原题顺序为 3.6、2、10/9、10/9。相邻半径和约 2.222、4.711、5.600，分别小于 3、5、6。由隔离定理每盘一根。<figure class=\"discs\"><figcaption>隔离后 · 每盘恰有一个根</figcaption><svg viewBox=\"0 0 610 333\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　9，半径 3.6。D₂　15，半径 2。D₃　4，半径 10/9。D₄　1，半径 10/9\"><rect width=\"610\" height=\"333\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V308\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V308\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V308\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V308\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V308\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V308\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V308\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V308\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V308\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V308\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V308\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"327\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 273.87 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"279.87\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 220.18 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"226.18\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 166.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"172.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 112.82 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"118.82\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 59.13 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.13\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 166.5 H589 l-9 -4 m9 4 l-9 4 M69.84 308 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"156.5\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"166.5\" r=\"96.63\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"166.5\" r=\"4\" fill=\"#006d66\"/><text x=\"311.42\" y=\"57.870000000000005\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"472.47\" cy=\"166.5\" r=\"53.68\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"166.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"472.47\" y=\"100.82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"177.21\" cy=\"166.5\" r=\"29.82\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"166.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"177.21\" y=\"124.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"166.5\" r=\"29.82\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"166.5\" r=\"4\" fill=\"#814298\"/><text x=\"96.68\" y=\"124.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.34 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.4 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M318.67 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.38 160.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　9，半径 3.6</span><span style=\"color:#365ec0\">D₂　15，半径 2</span><span style=\"color:#a44c10\">D₃　4，半径 10/9</span><span style=\"color:#814298\">D₄　1，半径 10/9</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.875，3.634，9.493，14.997。这些近似值仅用于核对图形。</p></details></figure>",
+          "B 是实矩阵，非实特征值成共轭对，必在同一个实轴圆心的盘里出现，这与每盘一根矛盾。故四个特征值全实。",
+          "将每个圆盘与实轴相交，得到四段定位区间 [5.4,12.6]、[13,17]、[4−10/9,4+10/9]、[1−10/9,1+10/9]，各含一根。"
         ],
         "sec": "二 计算题",
         "label": "3",
@@ -2650,17 +2857,20 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先找出相交或相切的圆盘，再用对角相似变换调整半径。相似变换保持特征值，分离后的区域同样适用于原矩阵。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "由伪逆反求矩阵",
         "q": "已知 A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>3</span><span>-2</span><span>-3/2</span><span>-3</span><span>5/2</span><span>1</span><span>1</span><span>-1</span></span>，求 A。",
         "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>2</span><span>2</span><span>1</span><span>3</span><span>4</span><span>3</span></span>",
         "steps": [
-          "先对 A⁺ 行消元，三列均有主元。",
-          "可逆时伪逆即普通逆。",
-          "将 (A⁺,I) 消为 (I,A)，相乘检查两侧均为 I。"
+          "记 M=A⁺。展开行列式得 det M=1/2≠0，所以 A=(M⁺)=M⁻¹。",
+          "在增广矩阵 [M　I] 上作以下行变换。R₂ ← R₂ + 3/2R₁，R₃ ← R₃ − R₁，R₂ ← R₂/(3/2)，R₁ ← R₁ − 3R₂，R₃ ← R₃ + 2R₂，R₃ ← R₃/(1/3)，R₁ ← R₁ + R₃，R₂ ← R₂ + 1/3R₃。得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(6,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>2</span><span>3</span><span>0</span><span>1</span><span>0</span><span>2</span><span>2</span><span>1</span><span>0</span><span>0</span><span>1</span><span>3</span><span>4</span><span>3</span></span>，右边三列即为所求 A。",
+          "把右端读出的矩阵记为 X。相乘得 MX=XM=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></span>。由伪逆的对合性，A=(A⁺)⁺=M⁻¹=X。"
         ],
         "sec": "二 计算题",
         "label": "4",
@@ -2677,9 +2887,13 @@ const matrixPapers = [
         "q": "求 x′=Ax 的通解，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>-3</span><span>-6</span><span>-2</span><span>9</span><span>-2</span><span>-1</span><span>4</span></span>。",
         "a": "x=eᵗ[c₁(−1,2,0)ᵀ+c₂(3,0,2)ᵀ]+c₃e³ᵗ(−1,3,1)ᵀ。",
         "steps": [
+          "沿第一行展开 det(λI−A)，得 (λ−3)[(λ+2)(λ−4)+9]+6(λ−4)+18+3[6−2(λ+2)]。后两部分正好抵消，得到 (λ−3)(λ−1)²。",
           "展开特征式得 (λ−1)²(λ−3)。",
+          "当 λ=1 时，A−I 三行成比例，方程化成 2x+y−3z=0。分别取 (y,z)=(2,0)、(0,2)，得 (−1,2,0)ᵀ、(3,0,2)ᵀ。",
+          "当 λ=3 时，首行给 y=3z，第三行给 −2x−y+z=0，所以 x=−z。令 z=1，得到 (−1,3,1)ᵀ。",
           "解 (A−I)x=0 得两个独立向量，解 (A−3I)x=0 得第三个。",
-          "各特征向量配以相应指数再线性组合。"
+          "各特征向量配以相应指数再线性组合。",
+          "对每一对特征值和特征向量，(exp(λt) v)′=λexp(λt) v=A(exp(λt) v)。三个向量线性无关，故其指数解构成基础解系，通解即参考答案中的线性组合，三个常数任意。"
         ],
         "sec": "二 计算题",
         "label": "5",
@@ -2696,9 +2910,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>2</span><span>1</span><span>1</span><span>1</span></span>，b=(1,0,0)ᵀ，判断相容性，若不相容列出正规方程并求最小范数最小二乘解。",
         "a": "不相容，x=(−4,7)ᵀ/11。",
         "steps": [
-          "前两行之和为第三行三倍，但右端不满足。",
-          "正规方程 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>5</span><span>6</span></span> x=(1,2)ᵀ。",
-          "行列式为 11，求逆得到唯一解。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − 2R₁，R₃ ← R₃ − R₁，R₂ ← R₂/(−3)，R₁ ← R₁ − 2R₂，R₃ ← R₃ + R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>2</span><span>1</span><span>1</span><span>1</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>5</span><span>6</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>。它们的行列式分别为 11、1。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>−5</span><span>−5</span><span>6</span></span>/11，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−4</span><span>7</span><span>1</span><span>7</span><span>−4</span><span>1</span></span>/11，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−4</span><span>7</span><span>1</span><span>7</span><span>−4</span><span>1</span></span>/11。",
+          "先将 b 投影到列空间。y=F⁺b=(−4/11,7/11)ᵀ，Fy=(10/11,−1/11,3/11)ᵀ。它与 b=(1,0,0)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>5</span><span>6</span></span> x=(1,2)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(−4/11,7/11)ᵀ。于是 x₀=Gᵀw=A⁺b=(−4/11,7/11)ᵀ。",
+          "验算 Ax₀=(10/11,−1/11,3/11)ᵀ。残差 b−Ax₀=(1/11,1/11,−3/11)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -2718,7 +2937,10 @@ const matrixPapers = [
           "向量范数非负且仅零向量取零，满足绝对齐次性 ‖cx‖=｜c｜‖x‖ 和三角不等式。",
           "矩阵范数还要求 ‖AB‖≤‖A‖‖B‖。",
           "两差为 (−1,−1)ᵀ、(−1,−3)ᵀ。",
-          "AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span> 的最大根为 3+2√2，开方即得。"
+          "AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span> 的最大根为 3+2√2，开方即得。",
+          "计算 AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span>。特征方程为 (λ−5)(λ−1)−4=λ²−6λ+1=0，解得 3±2√2。",
+          "较大的根 3+2√2=(1+√2)²，所以 <span class=\"pnorm\">‖A‖<sub>2</sub></span>=1+√2。变换前距离为 √(1²+1²)=√2。变换后 Tx=(1,3)ᵀ、Ty=(2,6)ᵀ，距离为 √(1²+3²)=√10。",
+          "完整地说，对向量要求 ‖x‖≥0 且等号当且仅当 x=0，‖αx‖=∣α∣‖x‖，‖x+y‖≤‖x‖+‖y‖。同一组公理用于矩阵空间，并增加乘积的次乘性，即得本题采用的矩阵范数定义。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -2735,10 +2957,12 @@ const matrixPapers = [
         "q": "W 为 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>1</span><span>-1</span><span>1</span><span>-3</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>1</span></span> x=0 的解空间。求 W、一组标准正交基与 W⊥。",
         "a": "W 的标准正交基为 (0,1,1,0,0)ᵀ/√2、(−2,1,−1,2,0)ᵀ/√10、(7,−6,6,13,5)ᵀ/√315。",
         "steps": [
-          "消元得 x₁=−x₄+4x₅，x₂=x₃+x₄−5x₅。",
-          "取三个自由变量逐个为 1，依次减去前面各向量上的投影再单位化。",
-          "W 为所得三向量的张成空间。",
-          "W⊥ 由原系数矩阵的两个行向量转置张成。"
+          "令 C 为给出的系数矩阵。用第二行作主元消去第一列，再消第二列，得行最简形 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>−4</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>5</span></span>。所以 x₁=−x₄+4x₅，x₂=x₃+x₄−5x₅。",
+          "令 (x₃,x₄,x₅) 分别为三个标准基向量，得到 b₁=(0,1,1,0,0)ᵀ，b₂=(−1,1,0,1,0)ᵀ，b₃=(4,−5,0,0,1)ᵀ。故 W=span{b₁,b₂,b₃}。",
+          "作 Gram–Schmidt 正交化。取 u₁=b₁。因 b₂ᵀu₁=1、u₁ᵀu₁=2，故 b₂−u₁/2 与 u₁ 正交。乘 2 去分母，取 u₂=(−2,1,−1,2,0)ᵀ。",
+          "计算 b₃ᵀu₁=−5、b₃ᵀu₂=−13、u₂ᵀu₂=10。于是 b₃+(5/2)u₁+(13/10)u₂=(7,−6,6,13,5)ᵀ/5。取 u₃=(7,−6,6,13,5)ᵀ。",
+          "三向量的模平方依次为 2、10、315，故标准正交基为 u₁/√2、u₂/√10、u₃/√315。各向量仍在 W 中，且内积两两为 0。",
+          "由 N(C)⊥=R(Cᵀ)，W⊥=span{(2,1,−1,1,−3)ᵀ,(1,1,−1,0,1)ᵀ}。两行不成比例，维数为 2，与 dim W=3 相加恰为 5。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -2766,7 +2990,8 @@ const matrixPapers = [
         "steps": [
           "按原基写出坐标列。",
           "所得矩阵 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>k</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span></span> 的行列式是 1+k。",
-          "令其非零即可。"
+          "令其非零即可。",
+          "也可直接设三个新向量的系数为 a,b,c。按原组比较，得 a+kc=0、a+b=0、b+c=0。故 c=a、b=−a，剩下 (1+k)a=0。仅当 k≠−1 时只能取零解。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -2804,7 +3029,9 @@ const matrixPapers = [
         "steps": [
           "取平面中由 e₁、e₂、e₁+e₂ 分别张成的三条直线。",
           "两两交为零且和是全平面。",
-          "但 e₁+e₂ 有不同分解，故非直和。"
+          "但 e₁+e₂ 有不同分解，故非直和。",
+          "具体取 ℝ² 中的三条直线 span{e₁}、span{e₂}、span{e₁+e₂}。任意两条仅交于原点，且前两条已经张成全空间。",
+          "但 0=e₁+e₂−(e₁+e₂) 是一个非平凡分解，违反直和分解唯一性。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -2821,9 +3048,10 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1/2</span><span>0</span><span>3</span><span>1</span><span>2</span><span>0</span><span>-7</span></span>，写全部行盖尔圆及实特征值个数。",
         "a": "D(1,1/2)、D(3,1)、D(−7,2)，3 个实根。",
         "steps": [
-          "半径为非对角元模之和。",
-          "三盘两两分离，每盘恰一根。",
-          "非实共轭根会在同一盘出现，故全实。"
+          "第 1 行圆心为 1，半径 0+1/2=1/2。第 2 行圆心为 3，半径 0+1=1。第 3 行圆心为 −7，半径 2+0=2。",
+          "三个闭盘为 |z−1|≤1/2、|z−3|≤1、|z+7|≤2。其在实轴上的投影分别为 [1/2,3/2]、[2,4]、[−9,−5]。<figure class=\"discs\"><figcaption>三个孤立盘 · 实根所在的三个区间</figcaption><svg viewBox=\"0 0 610 275\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 0.5。D₂　3，半径 1。D₃　−7，半径 2\"><rect width=\"610\" height=\"275\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V250\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−9</text><path d=\"M82.23 17 V250\" stroke=\"#dae6eb\"/><text x=\"82.23\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−8</text><path d=\"M121.46 17 V250\" stroke=\"#dae6eb\"/><text x=\"121.46\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−7</text><path d=\"M160.69 17 V250\" stroke=\"#dae6eb\"/><text x=\"160.69\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M199.92 17 V250\" stroke=\"#dae6eb\"/><text x=\"199.92\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−5</text><path d=\"M239.15 17 V250\" stroke=\"#dae6eb\"/><text x=\"239.15\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−4</text><path d=\"M278.38 17 V250\" stroke=\"#dae6eb\"/><text x=\"278.38\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−3</text><path d=\"M317.62 17 V250\" stroke=\"#dae6eb\"/><text x=\"317.62\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M356.85 17 V250\" stroke=\"#dae6eb\"/><text x=\"356.85\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−1</text><path d=\"M396.08 17 V250\" stroke=\"#dae6eb\"/><text x=\"396.08\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M435.31 17 V250\" stroke=\"#dae6eb\"/><text x=\"435.31\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M474.54 17 V250\" stroke=\"#dae6eb\"/><text x=\"474.54\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M513.77 17 V250\" stroke=\"#dae6eb\"/><text x=\"513.77\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M553.0 17 V250\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"269\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M32 215.96 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"221.96\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 176.73 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"182.73\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 137.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"143.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 98.27 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"104.27\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M32 59.04 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.03999999999999\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M31 137.5 H589 l-9 -4 m9 4 l-9 4 M396.08 250 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"127.5\">Re</text><text x=\"405.08\" y=\"22\">Im</text></g><circle cx=\"121.46\" cy=\"137.5\" r=\"78.46\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"121.46\" cy=\"137.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"121.46\" y=\"47.040000000000006\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"513.77\" cy=\"137.5\" r=\"39.23\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"513.77\" cy=\"137.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"513.77\" y=\"86.27000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"435.31\" cy=\"137.5\" r=\"19.62\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"435.31\" cy=\"137.5\" r=\"4\" fill=\"#006d66\"/><text x=\"435.31\" y=\"105.88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><g class=\"eigmarks\"><path d=\"M110.63 131.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M434.14 131.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M507.77 131.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 0.5</span><span style=\"color:#365ec0\">D₂　3，半径 1</span><span style=\"color:#a44c10\">D₃　−7，半径 2</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 −7.123，1.123，3。这些近似值仅用于核对图形。</p></details></figure>",
+          "三个区间没有交点，故三盘两两分离。每个孤立盘含一个根，按代数重数计。",
+          "若有非实根 λ，由于 A 为实矩阵，其共轭也是根。两者到同一实圆心等距，必同在一盘，与每盘仅一根矛盾。所以共有三个不同的实特征值。"
         ],
         "sec": "一 填空题",
         "label": "4",
@@ -2832,8 +3060,11 @@ const matrixPapers = [
         "type": "填空",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先分离圆盘，再用实矩阵的共轭根性质判实根。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "换基",
@@ -2842,7 +3073,9 @@ const matrixPapers = [
         "steps": [
           "新基向量的旧坐标依次作 P 的列。",
           "P 把输入新坐标转到旧坐标，A 作变换。",
-          "输出再左乘 P⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1/2</span><span>-1/2</span><span>0</span></span>。"
+          "输出再左乘 P⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1/2</span><span>-1/2</span><span>0</span></span>。",
+          "若旧坐标为 (x₁,x₂,x₃)ᵀ、新坐标为 (y₁,y₂,y₃)ᵀ，则 x₁=y₂+2y₃、x₂=y₂、x₃=y₁。反解得 y₁=x₃、y₂=x₂、y₃=(x₁−x₂)/2，这正是上式 P⁻¹ 的三行。",
+          "因此 AP 的列为原矩阵第 3 列、第 1 与第 2 列之和、第 1 列的两倍。再按刚才的坐标变换逐列处理，就得到 P⁻¹AP。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -2878,9 +3111,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>3</span><span>2</span></span>，求 Jordan 形。",
         "a": "diag(J₂(1),2)",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ−2)(λ²−2λ+1)=(λ−2)(λ−1)²。所以 1 为二重根，2 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>2</span><span>3</span><span>1</span></span>。依次做 R₂ ↔ R₁，R₃ ← R₃ − 2R₁，R₃ ↔ R₂，R₂ ← R₂/(3)，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>0</span><span>0</span><span>0</span><span>3</span><span>1</span><span>0</span><span>0</span><span>0</span></span>/3。有两个主元，所以 dim N(A−I)=3−2=1。",
           "三角阵给根 1,1,2。",
           "A−I 有两个独立行，核维数为 1。",
-          "根 1 只对应一个二阶块。"
+          "根 1 只对应一个二阶块。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 2 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span>。直接核对 tr J=tr A=4。"
         ],
         "sec": "一 填空题",
         "label": "7",
@@ -2899,7 +3135,9 @@ const matrixPapers = [
         "steps": [
           "各列相同，秩为 1。",
           "写 A=(i,1)ᵀ(1,1,1)。",
-          "两个模平方相乘为 6，故 A⁺=Aᴴ/6。"
+          "两个模平方相乘为 6，故 A⁺=Aᴴ/6。",
+          "把秩一分解写成 A=FG，其中 F=(i,1)ᵀ，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span></span>。FᴴF=2，GGᴴ=3。故 A⁺=Gᴴ(GGᴴ)⁻¹(FᴴF)⁻¹Fᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−i</span><span>1</span><span>−i</span><span>1</span><span>−i</span><span>1</span></span>/6。",
+          "相乘验算，AA⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>−i</span><span>1</span></span>/2、A⁺A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span></span>/3。两者自伴且分别固定 A 的列空间和 Aᴴ 的列空间。"
         ],
         "sec": "一 填空题",
         "label": "8",
@@ -2916,10 +3154,11 @@ const matrixPapers = [
         "q": "原式 sin(At)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>s+r</span><span>2s+r</span><span>3s+r</span><span>s+2r</span><span>2s+2r</span><span>3s+2r</span><span>s+3r</span><span>2s+3r</span><span>3s+3r</span></span>，其中 s=sin(2t)，r=sin t。求 A。",
         "a": "按零点求导得候选 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>5</span><span>7</span><span>4</span><span>6</span><span>8</span><span>5</span><span>7</span><span>9</span></span>。若要求对所有 t 成立，原式无解。",
         "steps": [
-          "左侧在 0 处的导数为 A。",
-          "右侧代 s′=2、r′=1 得候选。",
-          "再比三阶导数，右侧 (1,1) 元为 −9，而左侧为 −(A³)₁₁，绝对值至少 27。",
-          "原题系数存在矛盾。"
+          "由 sin(At)=tA−t³A³/6+⋯，右端在 t=0 的一阶导数必须等于 A，三阶导数必须等于 −A³。",
+          "一次求导时 s′(0)=2、r′(0)=1。逐项代入，唯一候选为 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>5</span><span>7</span><span>4</span><span>6</span><span>8</span><span>5</span><span>7</span><span>9</span></span>。",
+          "检查 (1,1) 元。右端 sin(2t)+sin t 的三阶导数在零点为 −8−1=−9。",
+          "候选矩阵的平方首行为 (64,94,124)，故 (A³)₁₁=64×3+94×4+124×5=1188。左端三阶导数为 −1188，与 −9 矛盾。",
+          "按所给系数，无矩阵可使原恒等式成立。只比较一阶导数会漏掉这个矛盾。"
         ],
         "sec": "一 填空题",
         "label": "9",
@@ -2941,7 +3180,9 @@ const matrixPapers = [
         "steps": [
           "按列取模求和得最大值 8，所有元素模平方和为 37。",
           "展开特征式得到 λ(λ−1)(λ−6)。",
-          "自伴阵的谱范数取根的最大模。"
+          "自伴阵的谱范数取根的最大模。",
+          "具体计算时，三列的绝对值和为 2、3、8。各行模平方和为 2、5、30，故 F 范数为 √(2+5+30)=√37。",
+          "展开 det(λI−A)=(λ−1)[(λ−1)(λ−5)−4]−(λ−1)=(λ−1)λ(λ−6)。因为 Aᴴ=A，奇异值为特征值的模，所以最大奇异值为 6。"
         ],
         "sec": "一 填空题",
         "label": "10",
@@ -2960,7 +3201,11 @@ const matrixPapers = [
         "steps": [
           "令 u=(1,0,−2)ᵀ，则 A=uuᵀ 是实对称阵，故正规。",
           "uᵀu=5，u 为根 5 的向量。",
-          "正交补被映为零，因此 P=uuᵀ/5。"
+          "正交补被映为零，因此 P=uuᵀ/5。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=0 时，P(0)=(A−(5)I)/(−5)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>0</span><span>2</span><span>0</span><span>5</span><span>0</span><span>2</span><span>0</span><span>1</span></span>/5。",
+          "λ=5 时，P(5)=A/(5)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−2</span><span>0</span><span>0</span><span>0</span><span>−2</span><span>0</span><span>4</span></span>/5。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(0)P(0) + (5)P(5)。不同投影相乘为零，同一个投影的正整数次幂保持不变。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -2979,7 +3224,8 @@ const matrixPapers = [
         "steps": [
           "由正交性 bᵀa=0。",
           "故 A²=a(bᵀa)bᵀ=0，根的平方必为 0。",
-          "Ax=a(bᵀx)=0 等价于 bᵀx=0。"
+          "Ax=a(bᵀx)=0 等价于 bᵀx=0。",
+          "反过来，任何 bᵀx=0 且 x≠0 的向量都满足 Ax=0。例如 a 本身就满足。由于 b≠0，方程 bᵀx=0 只有一条独立约束，特征子空间维数为 n−1。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -2996,9 +3242,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>2</span><span>2</span><span>2</span><span>-1</span><span>4</span><span>5</span><span>3</span></span>，b=(4,2,−2)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>2</span><span>-1</span><span>1</span><span>1</span><span>1</span><span>-4</span><span>-1</span><span>2</span><span>6</span><span>3</span><span>0</span></span> /18。不相容，最优解 (13,2,−11,15)ᵀ/9。",
         "steps": [
-          "F 取前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。",
-          "代入 G⁺F⁺，左乘 b 得解。",
-          "验证 AA⁺b=(13,4,−5)ᵀ/3≠b，故为最小二乘而非精确解。"
+          "先对系数矩阵作初等行变换。R₃ ← R₃ + R₁，R₂ ← R₂/(2)，R₃ ← R₃ − 4R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>2</span><span>−1</span><span>4</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−4</span><span>−4</span><span>20</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>0</span><span>0</span><span>3</span></span>。它们的行列式分别为 24、9。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>10</span><span>2</span><span>2</span><span>1</span></span>/12，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>/3。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>2</span><span>−1</span><span>1</span><span>1</span><span>1</span></span>/6，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span><span>1</span></span>/3。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>2</span><span>−1</span><span>1</span><span>1</span><span>1</span><span>−4</span><span>−1</span><span>2</span><span>6</span><span>3</span><span>0</span></span>/18。",
+          "先将 b 投影到列空间。y=F⁺b=(13/3,2/3)ᵀ，Fy=(13/3,4/3,−5/3)ᵀ。它与 b=(4,2,−2)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>2</span><span>−4</span><span>−6</span><span>−2</span><span>−4</span><span>20</span><span>24</span><span>16</span><span>−6</span><span>24</span><span>30</span><span>18</span><span>−2</span><span>16</span><span>18</span><span>14</span></span> x=(6,−4,−10,2)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(13/9,2/9)ᵀ。于是 x₀=Gᵀw=A⁺b=(13/9,2/9,−11/9,5/3)ᵀ。",
+          "验算 Ax₀=(13/3,4/3,−5/3)ᵀ。残差 b−Ax₀=(−1/3,2/3,−1/3)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -3015,9 +3266,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>-2</span><span>6</span><span>-1</span><span>0</span><span>3</span><span>-1</span><span>-1</span><span>4</span></span>，求 exp(At)。",
         "a": "eᵗ[I+t(A−I)]",
         "steps": [
+          "把唯一可能的特征值 1 从对角线上减去。N=A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−2</span><span>−2</span><span>6</span><span>−1</span><span>−1</span><span>3</span><span>−1</span><span>−1</span><span>3</span></span>。可写成列向量 u=(−2,−1,−1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>−3</span></span> 的乘积。",
+          "vᵀu=(1)×(−2)+(1)×(−1)+(−3)×(−1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "令 N=A−I，各行都是 (−1,−1,3) 的倍数。",
           "验算 N²=0。",
-          "利用 I 与 N 对易，展开 exp(tN) 后仅余前两项。"
+          "利用 I 与 N 对易，展开 exp(tN) 后仅余前两项。",
+          "具体展开 exp(tN)=I+tN+t²N²/2!+⋯=I+tN。故 exp(tA)=eᵗ<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1 − 2t</span><span>−2t</span><span>6t</span><span>−t</span><span>1 − t</span><span>3t</span><span>−t</span><span>−t</span><span>3t + 1</span></span>。",
+          "代入 t=0 得单位阵，求导得 Φ′(t)=eᵗ[1(I+tN)+N]，利用 N²=0 可知右边就是 AΦ(t)。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -3064,7 +3319,9 @@ const matrixPapers = [
         "steps": [
           "初等因子为两个 λ−2、一个 (λ−2)²、两个 λ+1 和一个 λ−1。",
           "按同根幂次升序右对齐。",
-          "前四个不变因子为 1，后三个为 λ−2、(λ−2)(λ+1)、(λ−2)²(λ²−1)。"
+          "前四个不变因子为 1，后三个为 λ−2、(λ−2)(λ+1)、(λ−2)²(λ²−1)。",
+          "把 λ²−1 拆为 (λ−1)(λ+1)。λ−2 的三个幂次为 1、1、2，放在第 5、6、7 列。λ+1 的两个一次因子放第 6、7 列，λ−1 放第 7 列。",
+          "逐列相乘便得到上面的不变因子，且相邻两项满足整除关系。最大的那个是最小多项式。根 2 的块阶数之和为 4，根 −1 为 2，根 1 为 1，共 7 维。"
         ],
         "sec": "一 填空题",
         "label": "2",
@@ -3159,7 +3416,8 @@ const matrixPapers = [
         "steps": [
           "由幂级数，一次项的系数恰为 A。",
           "在零点对每一项求导。",
-          "首行得 (12,6,0)/6，其余非零导数均为 1。"
+          "首行得 (12,6,0)/6，其余非零导数均为 1。",
+          "具体地，(4sin 2t−2sin t)′ 在零点为 8−2=6，(2sin 2t−4sin t)′ 为 4−4=0。故 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>12</span><span>6</span><span>0</span><span>0</span><span>0</span><span>6</span><span>0</span><span>6</span><span>0</span></span>/6=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></span>。"
         ],
         "sec": "一 填空题",
         "label": "7",
@@ -3179,9 +3437,11 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.5</span><span>0.2</span><span>0.3</span><span>1</span></span>，判断 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mi>k</mi><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mn>2</mn><mi>k</mi></msup></mrow></math> 的敛散性。",
         "a": "收敛",
         "steps": [
+          "按行求绝对值和，分别为 0.5+0.2=0.7 和 0.3+1=1.3，取两者中较大值。",
           "<span class=\"pnorm\">‖A‖<sub>∞</sub></span>=1.3。",
           "各项范数不超过 k(0.65)ᵏ。",
-          "右侧标量级数收敛，故绝对收敛。"
+          "右侧标量级数收敛，故绝对收敛。",
+          "所用的比较级数可用比值判别法验证。相邻两项之比为 0.65(k+1)/k，极限是 0.65&lt;1。"
         ],
         "sec": "一 填空题",
         "label": "8",
@@ -3200,7 +3460,8 @@ const matrixPapers = [
         "steps": [
           "x−y=(−1,−1)ᵀ。",
           "T(x−y)=(−1,−3)ᵀ。",
-          "取两向量的模即得。"
+          "取两向量的模即得。",
+          "所以 d(x,y)=√(1+1)=√2，d(Tx,Ty)=√(1+9)=√10。"
         ],
         "sec": "二 计算题",
         "label": "1",
@@ -3218,8 +3479,10 @@ const matrixPapers = [
         "a": "span{(−2,1,0,0)ᵀ,(0,0,−4,3)ᵀ}",
         "steps": [
           "分别令两内积为零。",
+          "按权重 1、2、3、4 展开，得 x₁+2x₂+3x₃+4x₄=0 和 −x₁−2x₂+3x₃+4x₄=0。",
           "相加给出 3x₃+4x₄=0，相减给出 x₁+2x₂=0。",
-          "两组自由量各给一个基向量。"
+          "两组自由量各给一个基向量。",
+          "取 x₂=s，x₄=3t，则 x₁=−2s、x₃=−4t。因此 x=s(−2,1,0,0)ᵀ+t(0,0,−4,3)ᵀ。两向量独立，构成正交补的基。"
         ],
         "sec": "二 计算题",
         "label": "2",
@@ -3236,9 +3499,12 @@ const matrixPapers = [
         "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
         "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
         "steps": [
-          "原矩阵后几个圆盘相交。",
-          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
-          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+          "按行得圆心 1、9、15、4，半径分别为 1、1+1.3+2=4.3、1+1.4=2.4、1。第二盘与第三盘的圆心距为 6，而 4.3+2.4=6.7，两盘重叠。第二盘与第四盘也重叠。<figure class=\"discs\"><figcaption>变换前 · 有圆盘接触或重叠</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1。D₂　9，半径 4.3。D₃　15，半径 2.4。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"115.42\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"49.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"64.42\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"100.58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"26.84\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1</span><span style=\"color:#365ec0\">D₂　9，半径 4.3</span><span style=\"color:#a44c10\">D₃　15，半径 2.4</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "令 D=diag(t,1,1,1)，t>0。对 B=DAD⁻¹，元素 bᵢⱼ=dᵢaᵢⱼ/dⱼ，故第一行非对角元乘 t，第一列其余元素除以 t。圆心不变，新半径依次为 t、3.3+1/t、1.4+1/t、1。",
+          "按圆心 1、4、9、15 排序。相邻圆盘要分离，须 t+1<3、1+3.3+1/t<5、3.3+1.4+2/t<6。解得 20/13<t<2。取 t=9/5，故 1/t=5/9。",
+          "于是 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>9/5</span><span>0</span><span>0</span><span>5/9</span><span>9</span><span>1.3</span><span>-2</span><span>5/9</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span>。按原行序分别作 D(1,1.8)、D(9,3.3+5/9)、D(15,1.4+5/9)、D(4,1)。<figure class=\"discs\"><figcaption>隔离后 · 每盘恰有一个根</figcaption><svg viewBox=\"0 0 610 354\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 1.8。D₂　9，半径 3.3+5/9。D₃　15，半径 1.4+5/9。D₄　4，半径 1\"><rect width=\"610\" height=\"354\" fill=\"#fbfdfd\"/><path d=\"M16.16 17 V329\" stroke=\"#dae6eb\"/><text x=\"16.16\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M69.84 17 V329\" stroke=\"#dae6eb\"/><text x=\"69.84\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M123.53 17 V329\" stroke=\"#dae6eb\"/><text x=\"123.53\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M177.21 17 V329\" stroke=\"#dae6eb\"/><text x=\"177.21\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M230.89 17 V329\" stroke=\"#dae6eb\"/><text x=\"230.89\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M284.58 17 V329\" stroke=\"#dae6eb\"/><text x=\"284.58\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M338.26 17 V329\" stroke=\"#dae6eb\"/><text x=\"338.26\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M391.95 17 V329\" stroke=\"#dae6eb\"/><text x=\"391.95\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M445.63 17 V329\" stroke=\"#dae6eb\"/><text x=\"445.63\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">14</text><path d=\"M499.32 17 V329\" stroke=\"#dae6eb\"/><text x=\"499.32\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">16</text><path d=\"M553.0 17 V329\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"348\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M32 284.37 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"290.37\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 230.68 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"236.68\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 177.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"183.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 123.32 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"129.32\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 69.63 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"75.63\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 177.0 H589 l-9 -4 m9 4 l-9 4 M69.84 329 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"167.0\">Re</text><text x=\"78.84\" y=\"22\">Im</text></g><circle cx=\"311.42\" cy=\"177.0\" r=\"103.49\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"311.42\" cy=\"177.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"311.42\" y=\"61.510000000000005\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"472.47\" cy=\"177.0\" r=\"52.49\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"472.47\" cy=\"177.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"472.47\" y=\"112.50999999999999\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"96.68\" cy=\"177.0\" r=\"48.32\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"96.68\" cy=\"177.0\" r=\"4\" fill=\"#006d66\"/><text x=\"96.68\" y=\"116.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"177.21\" cy=\"177.0\" r=\"26.84\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"177.21\" cy=\"177.0\" r=\"4\" fill=\"#814298\"/><text x=\"177.21\" y=\"138.16\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M87.41 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M161.07 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M319.18 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M466.13 171.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 1.8</span><span style=\"color:#365ec0\">D₂　9，半径 3.3+5/9</span><span style=\"color:#a44c10\">D₃　15，半径 1.4+5/9</span><span style=\"color:#814298\">D₄　4，半径 1</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 0.878，3.622，9.513，14.987。这些近似值仅用于核对图形。</p></details></figure>",
+          "从左到右相邻三对的半径和约为 2.800、4.856、5.811，分别小于圆心距 3、5、6。它们在实轴上的投影区间已经互不相交，圆盘也就两两分离。",
+          "每个孤立盘按代数重数恰含一根。矩阵为实矩阵，若其中有非实根，其共轭根必落在同一盘内，矛盾。四个盘各含原矩阵的一个互异实特征值。"
         ],
         "sec": "二 计算题",
         "label": "3",
@@ -3247,8 +3513,11 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先找出相交或相切的圆盘，再用对角相似变换调整半径。相似变换保持特征值，分离后的区域同样适用于原矩阵。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "谱分解",
@@ -3257,7 +3526,11 @@ const matrixPapers = [
         "steps": [
           "特征多项式 λ²−5λ+6。",
           "两个不同特征值为 2、3。",
-          "解 E₂+E₃=I 与 2E₂+3E₃=A 得谱阵。"
+          "解 E₂+E₃=I 与 2E₂+3E₃=A 得谱阵。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=2 时，P(2)=(A−(3)I)/(−1)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−2</span><span>1</span><span>−1</span></span>。",
+          "λ=3 时，P(3)=(A−(2)I)/(1)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>2</span><span>−1</span><span>2</span></span>。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(2)P(2) + (3)P(3)。不同投影相乘为零，同一个投影的正整数次幂保持不变。"
         ],
         "sec": "二 计算题",
         "label": "4",
@@ -3274,9 +3547,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ。判断相容性，若相容求最短解，否则列最小二乘的线性方程组并求最短最小二乘解。",
         "a": "不相容，x=(3,9,3,−6)ᵀ/25。",
         "steps": [
-          "第四行左侧为第二行的两倍，右端不满足。",
-          "正规方程为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>25</span><span>10</span><span>25</span><span>15</span><span>10</span><span>5</span><span>10</span><span>5</span><span>25</span><span>10</span><span>25</span><span>15</span><span>15</span><span>5</span><span>15</span><span>10</span></span> x=(6,3,6,3)ᵀ。",
-          "再要求解与核正交，即 x₁=x₃，x₁=x₂+x₄，联立得唯一最短解。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − 2R₁，R₃ ← R₃ − 2R₁，R₄ ← R₄ − 4R₁，R₄ ← R₄ − 2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span><span>2</span><span>0</span><span>4</span><span>2</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>25</span><span>10</span><span>10</span><span>5</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>−1</span><span>−1</span><span>2</span></span>。它们的行列式分别为 25、5。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−2</span><span>−2</span><span>5</span></span>/5，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span></span>/5。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>2</span><span>0</span><span>−2</span><span>1</span><span>−4</span><span>2</span></span>/5，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>−2</span></span>/5。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>0</span><span>1</span><span>0</span><span>2</span><span>−5</span><span>3</span><span>−10</span><span>6</span><span>0</span><span>1</span><span>0</span><span>2</span><span>5</span><span>−2</span><span>10</span><span>−4</span></span>/25。",
+          "先将 b 投影到列空间。y=F⁺b=(0,3/5)ᵀ，Fy=(0,3/5,0,6/5)ᵀ。它与 b=(0,1,0,1)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>25</span><span>10</span><span>25</span><span>15</span><span>10</span><span>5</span><span>10</span><span>5</span><span>25</span><span>10</span><span>25</span><span>15</span><span>15</span><span>5</span><span>15</span><span>10</span></span> x=(6,3,6,3)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(3/25,9/25)ᵀ。于是 x₀=Gᵀw=A⁺b=(3/25,9/25,3/25,−6/25)ᵀ。",
+          "验算 Ax₀=(0,3/5,0,6/5)ᵀ。残差 b−Ax₀=(0,2/5,0,−1/5)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -3293,9 +3571,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b(t)=e²ᵗ(−1,0,1)ᵀ，初值 (0,1,0)ᵀ。求 exp(At) 及 x′=Ax+b(t) 的解。",
         "a": "exp(At)=I+(e²ᵗ−1)A/2，x=e²ᵗ(−t,1,t)ᵀ。",
         "steps": [
-          "验算 A²=2A，指数级数归并。",
-          "初值和外力方向都是特征值 2 的向量。",
-          "用常数变易法，积分项为 te²ᵗ(−1,0,1)ᵀ，加齐次项即可。"
+          "先计算 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>−2</span><span>2</span><span>4</span><span>2</span><span>−2</span><span>0</span><span>2</span></span>=2A。再乘 A 可知每次幂都会多一个因子 2。归纳得 k≥1 时 Aᵏ=2ᵏ⁻¹A。",
+          "把常数项和其余项分开，Φ(t)=exp(tA)=I+[t+2t²/2!+2²t³/3!+⋯]A=I+(e²ᵗ−1)A/2。",
+          "具体写出基础解矩阵。令 h=(e²ᵗ−1)/2，则 Φ(t)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1+h</span><span>0</span><span>−h</span><span>h</span><span>1+2h</span><span>h</span><span>−h</span><span>0</span><span>1+h</span></span>。Φ′=AΦ 且 Φ(0)=I，故这三列组成基础解系。",
+          "令初值 c=(0,1,0)ᵀ，外力方向 u=(−1,0,1)ᵀ。直接相乘有 Ac=(0,2,0)ᵀ=2c，Au=(−2,0,2)ᵀ=2u。故 Φ(t)c=e²ᵗc，Φ(t)u=e²ᵗu。",
+          "常数变易公式给出 <math><mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>c</mi><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi></mrow></math>。其中 <math><mrow><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi></mrow></math>，被积函数与 s 无关，积分等于 te²ᵗu。",
+          "故 x(t)=e²ᵗ(c+tu)=e²ᵗ(−t,1,t)ᵀ。代 t=0 得 c，求导得 x′=2x+e²ᵗu，又 Ax=2x，两边一致。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -3321,9 +3602,11 @@ const matrixPapers = [
         "q": "在基 (1,1,1,1)ᵀ、(1,1,−1,−1)ᵀ、(1,−1,1,−1)ᵀ、(1,−1,−1,1)ᵀ 下，求 (1,2,1,1)ᵀ 的坐标。",
         "a": "(5,1,−1,−1)ᵀ/4",
         "steps": [
+          "依次记四个基向量为 u₁ 到 u₄。它们两两正交，且 uⱼᵀuⱼ=4。由 x=∑cⱼuⱼ，左乘 uₖᵀ，只有第 k 项保留，故 cₖ=uₖᵀx/4。",
           "四向量两两垂直，模平方都为 4。",
           "分别与目标内积得 5,1,−1,−1。",
-          "除以各基向量模平方。"
+          "除以各基向量模平方。",
+          "四个分子分别为 1+2+1+1=5、1+2−1−1=1、1−2+1−1=−1、1−2−1+1=−1。将它们按原基顺序排列并同除以 4。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -3340,6 +3623,8 @@ const matrixPapers = [
         "q": "求 1+4x−2x²+x³，−1+9x−3x²+2x³，−5+6x+x³，5+7x−5x²+2x³ 张成空间的维数。",
         "a": "2",
         "steps": [
+          "用基 1,x,x²,x³ 写出四个多项式的坐标，按列组成 C=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>−5</span><span>5</span><span>4</span><span>9</span><span>6</span><span>7</span><span>−2</span><span>−3</span><span>0</span><span>−5</span><span>1</span><span>2</span><span>1</span><span>2</span></span>。",
+          "依次作 R₂ ← R₂ − 4R₁，R₃ ← R₃ + 2R₁，R₄ ← R₄ − R₁，R₂ ← R₂/(13)，R₁ ← R₁ + R₂，R₃ ← R₃ + 5R₂，R₄ ← R₄ − 3R₂。得到行最简形 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−3</span><span>4</span><span>0</span><span>1</span><span>2</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。非零行数为 2，对应主元列编号为 1、2。",
           "记为 f₁,…,f₄。",
           "比较系数得 f₃=−3f₁+2f₂，f₄=4f₁−f₂。",
           "前两个不成比例，故维数为 2。"
@@ -3361,7 +3646,9 @@ const matrixPapers = [
         "steps": [
           "两阵均有二重根 1 和单根 2。",
           "A−I 秩为 2，故 B−I 也须有秩 2。",
-          "其左下二阶子式为 5a−6，非零时两阵都有 J₂(1) 和单块 2。"
+          "其左下二阶子式为 5a−6，非零时两阵都有 J₂(1) 和单块 2。",
+          "展开 A−I 的第 1、2 行和第 2、3 列交出的子式，得 2×4−3×1=5，所以根 1 的几何重数是 1。",
+          "B−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>5</span><span>1</span><span>0</span><span>6</span><span>a</span><span>0</span></span>。若 5a−6=0，后两行成比例，它只有一个主元，根 1 就有两个一阶块。若 5a−6≠0，根 1 则只有一个二阶块，与 A 完全一致。故充要条件为 a≠6/5。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -3378,9 +3665,10 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>0</span><span>2</span><span>0</span><span>3</span><span>1</span><span>2</span><span>1</span><span>-7</span></span>，写出行盖尔圆并判断可逆性。",
         "a": "D(5,2)、D(3,1)、D(−7,3)，可逆。",
         "steps": [
-          "取行对角元为圆心。",
-          "半径为其余元素绝对值之和。",
-          "无一圆盘包含原点，故可逆。"
+          "圆心就是每行的对角元。半径为同一行除对角元以外的元素取模后相加。<div class=\"disc-table\"><table><thead><tr><th>行</th><th>圆心</th><th>半径</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>0+2 = 2</td></tr><tr><td>2</td><td>3</td><td>0+1 = 1</td></tr><tr><td>3</td><td>−7</td><td>2+1 = 3</td></tr></tbody></table></div>",
+          "代入 |z−c|≤r 得到 D(5,2)、D(3,1)、D(−7,3)。图中原点位于所有闭圆盘之外。<figure class=\"discs\"><figcaption>排除原点 · 无需各盘两两分离</figcaption><svg viewBox=\"0 0 610 298\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　5，半径 2。D₂　3，半径 1。D₃　−7，半径 3\"><rect width=\"610\" height=\"298\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−10</text><path d=\"M103.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"103.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−8</text><path d=\"M163.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"163.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M223.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"223.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−4</text><path d=\"M283.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"283.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M343.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"343.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M403.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"403.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M463.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"463.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M523.0 17 V273\" stroke=\"#dae6eb\"/><text x=\"523.0\" y=\"292\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M32 269.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"275.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 209.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"215.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 149.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"155.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 89.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"95.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 29.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"35.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 149.0 H589 l-9 -4 m9 4 l-9 4 M343.0 273 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"139.0\">Re</text><text x=\"352.0\" y=\"22\">Im</text></g><circle cx=\"133.0\" cy=\"149.0\" r=\"90.0\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"133.0\" cy=\"149.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"133.0\" y=\"47.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"493.0\" cy=\"149.0\" r=\"60.0\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"493.0\" cy=\"149.0\" r=\"4\" fill=\"#006d66\"/><text x=\"493.0\" y=\"77.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"433.0\" cy=\"149.0\" r=\"30.0\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"433.0\" cy=\"149.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"433.0\" y=\"107.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><g class=\"eigmarks\"><path d=\"M114.46 143.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M429.47 143.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M497.08 143.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　5，半径 2</span><span style=\"color:#365ec0\">D₂　3，半径 1</span><span style=\"color:#a44c10\">D₃　−7，半径 3</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 −7.418，3.082，5.336。这些近似值仅用于核对图形。</p></details></figure>",
+          "逐一比较原点到圆心的距离 |c| 与对应半径，有 5>2、3>1、7>3。均为严格大于，所以 0 不在任一盘内。",
+          "盖尔圆盘覆盖全部特征值，故 0 不是 A 的特征值。因此 det A≠0，A 可逆。"
         ],
         "sec": "一 填空题",
         "label": "4",
@@ -3389,8 +3677,11 @@ const matrixPapers = [
         "type": "填空",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "要证可逆，只需把 0 排除在全部盖尔圆盘之外。即使有两个盘相交，这一方法仍然有效。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "列满秩",
@@ -3416,9 +3707,10 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.2</span><span>0.5</span><span>0.7</span><span>0.4</span></span>，求从 k=0 开始的 ∑ Aᵏ。",
         "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>7</span><span>8</span></span> ×10/13",
         "steps": [
-          "最大列和 0.9&lt;1，所以级数收敛。",
-          "和为 (I−A)⁻¹。",
-          "I−A 行列式为 0.13，求逆即得。"
+          "两列元素的绝对值和分别是 0.2+0.7=0.9 和 0.5+0.4=0.9。故 <span class=\"pnorm\">‖A‖<sub>1</sub></span>=0.9&lt;1，Aᵏ→0。",
+          "令 Sₘ=I+A+⋯+Aᵐ。由 (I−A)Sₘ=I−Aᵐ⁺¹，取极限得所求和为 (I−A)⁻¹。",
+          "I−A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.8</span><span>−0.5</span><span>−0.7</span><span>0.6</span></span>，行列式为 0.8×0.6−0.5×0.7=0.13。",
+          "交换主对角元，非对角元取负，再除以行列式，得 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.6</span><span>0.5</span><span>0.7</span><span>0.8</span></span>/0.13=(10/13)<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>7</span><span>8</span></span>。"
         ],
         "sec": "一 填空题",
         "label": "6",
@@ -3435,9 +3727,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>0</span><span>-4</span><span>3</span><span>0</span><span>1</span><span>0</span><span>2</span></span>，求 Jordan 形。",
         "a": "diag(J₂(1),2)",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ−2)(λ²−2λ+1)=(λ−2)(λ−1)²。所以 1 为二重根，2 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−2</span><span>1</span><span>0</span><span>−4</span><span>2</span><span>0</span><span>1</span><span>0</span><span>1</span></span>。依次做 R₁ ← R₁/(−2)，R₂ ← R₂ + 4R₁，R₃ ← R₃ − R₁，R₃ ↔ R₂，R₂ ← R₂/(1/2)，R₁ ← R₁ + 1/2R₂，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>2</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以 dim N(A−I)=3−2=1。",
           "左上块特征多项式为 (λ−1)²。",
           "A−I 的秩为 2。",
-          "根 1 只有一个块，另一根为 2。"
+          "根 1 只有一个块，另一根为 2。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 2 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span>。直接核对 tr J=tr A=4。"
         ],
         "sec": "一 填空题",
         "label": "7",
@@ -3456,7 +3751,9 @@ const matrixPapers = [
         "steps": [
           "A 为 (1,0,2)ᵀ 与 (1,i) 的外积。",
           "两向量模平方为 5 和 2。",
-          "秩一伪逆取 Aᴴ/10。"
+          "秩一伪逆取 Aᴴ/10。",
+          "把秩一分解写成 A=FG，其中 F=(1,0,2)ᵀ，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span></span>。FᴴF=5，GGᴴ=2。故 A⁺=Gᴴ(GGᴴ)⁻¹(FᴴF)⁻¹Fᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>2</span><span>−i</span><span>0</span><span>−2i</span></span>/10。",
+          "相乘验算，AA⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>0</span><span>2</span><span>0</span><span>4</span></span>/5、A⁺A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>−i</span><span>1</span></span>/2。两者自伴且分别固定 A 的列空间和 Aᴴ 的列空间。"
         ],
         "sec": "一 填空题",
         "label": "8",
@@ -3494,7 +3791,8 @@ const matrixPapers = [
         "steps": [
           "四列模之和为 5、4、3、6。",
           "每行模平方和为 14。",
-          "共三行，平方和开根号。"
+          "共三行，平方和开根号。",
+          "最大列和为 6。每行的模平方和均为 0+1+4+9=14，故 <span class=\"pnorm\">‖A‖<sub>F</sub></span>=√(3×14)=√42。"
         ],
         "sec": "一 填空题",
         "label": "10",
@@ -3511,9 +3809,14 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>-1</span><span>3</span><span>-3</span><span>-3</span><span>3</span></span> 的奇异值分解。",
         "a": "唯一正奇异值 √38。U 的列为 (1,3,−3)ᵀ/√19、(0,1,1)ᵀ/√2、(−6,1,−1)ᵀ/√38。V 的列为 (1,−1)ᵀ/√2、(1,1)ᵀ/√2。",
         "steps": [
-          "A 是第一列与行向量 (1,−1) 的外积。",
-          "两向量模相乘得 √38。",
-          "分别单位化后补成正交基，在 3×2 的 Σ 中仅左上角填 √38。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>19</span><span>−19</span><span>−19</span><span>19</span></span>。它的迹为 38，行列式为 0。",
+          "因此 det(λI−AᴴA)=λ²−38λ+0。解二次方程得 λ₁=38、λ₂=0。取非负平方根，σ₁=√38、σ₂=0，正奇异值共 1 个。",
+          "当 λ=38 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−19</span><span>−19</span><span>−19</span><span>−19</span></span> z=0，可取 z=(1,−1)ᵀ。模长为 √2，故 v₁=(1,−1)ᵀ/√2。",
+          "当 λ=0 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>19</span><span>−19</span><span>−19</span><span>19</span></span> z=0，可取 z=(1,1)ᵀ。模长为 √2，故 v₂=(1,1)ᵀ/√2。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√2,3√2,−3√2)ᵀ，再除以 √38 得 (1,3,−3)ᵀ/√19。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (0,1,1)ᵀ/√2、(−6,1,−1)ᵀ/√38。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√38</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 1 列，得简化分解 A=σ₁u₁v₁ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -3530,9 +3833,11 @@ const matrixPapers = [
         "q": "证明实正交矩阵 A 的每个特征值 λ 都满足 ｜λ｜=1。",
         "a": "全部特征值在单位圆上。",
         "steps": [
+          "任取特征值 λ，在复数域取非零 x 使 Ax=λx。正交阵可能有非实特征值，计算长度时要使用共轭转置。",
           "即使特征向量为复向量也有 AᴴA=I。",
           "故 <span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²=xᴴAᴴAx=<span class=\"pnorm\">‖x‖<sub>2</sub></span>²。",
-          "代入 Ax=λx，约去非零模平方。"
+          "代入 Ax=λx，约去非零模平方。",
+          "具体地，∣λ∣²<span class=\"pnorm\">‖x‖<sub>2</sub></span>²=<span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x‖<sub>2</sub></span>²。因 x≠0，故 ∣λ∣²=1，取非负平方根得 ∣λ∣=1。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -3549,9 +3854,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>-1</span><span>1</span><span>2</span><span>-2</span><span>2</span><span>1</span><span>-1</span><span>-2</span><span>0</span><span>1</span><span>1</span><span>-2</span></span>，b=(0,0,154)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-18</span><span>33</span><span>-1</span><span>8</span><span>11</span><span>9</span><span>26</span><span>-22</span><span>10</span><span>-16</span><span>-22</span><span>-18</span></span> /154。不相容，最优解 (−1,9,10,−18)ᵀ。",
         "steps": [
-          "前两列取作 F，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>-2</span></span>。",
-          "用 G⁺F⁺ 算伪逆。",
-          "AA⁺b=(66,33,55)ᵀ≠b，取 A⁺b 为最短最小二乘解。"
+          "先对系数矩阵作初等行变换。R₁ ← R₁/(−1)，R₂ ← R₂ − 2R₁，R₂ ← R₂/(3)，R₁ ← R₁ + R₂，R₃ ← R₃ − R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>−2</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>1</span><span>2</span><span>1</span><span>0</span><span>1</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>−2</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>1</span><span>1</span><span>3</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−1</span><span>−1</span><span>6</span></span>。它们的行列式分别为 14、11。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>−1</span><span>−1</span><span>5</span></span>/14，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>1</span><span>1</span><span>2</span></span>/11。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−4</span><span>5</span><span>−1</span><span>6</span><span>3</span><span>5</span></span>/14，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>1</span><span>1</span><span>2</span><span>−5</span><span>1</span><span>−2</span><span>−4</span></span>/11。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−18</span><span>33</span><span>−1</span><span>8</span><span>11</span><span>9</span><span>26</span><span>−22</span><span>10</span><span>−16</span><span>−22</span><span>−18</span></span>/154。",
+          "先将 b 投影到列空间。y=F⁺b=(−11,55)ᵀ，Fy=(66,33,55)ᵀ。它与 b=(0,0,154)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>5</span><span>1</span><span>−4</span><span>−2</span><span>1</span><span>3</span><span>2</span><span>−6</span><span>−4</span><span>2</span><span>6</span><span>−4</span><span>−2</span><span>−6</span><span>−4</span><span>12</span></span> x=(0,154,154,−308)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(−1,9)ᵀ。于是 x₀=Gᵀw=A⁺b=(−1,9,10,−18)ᵀ。",
+          "验算 Ax₀=(66,33,55)ᵀ。残差 b−Ax₀=(−66,−33,99)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -3569,8 +3879,11 @@ const matrixPapers = [
         "a": "I+tA+(eᵗ−1−t)A²",
         "steps": [
           "特征多项式为 λ²(λ−1)。",
+          "左上二阶块的特征式为 (λ+2)(λ−2)+4=λ²。由于 A 的秩为 2，零特征值的几何重数为 1，故对应二阶块，需匹配一阶导数。",
           "二次插值在 0 处须匹配值 1 和导数 t，在 1 处取 eᵗ。",
-          "解得二次项系数 eᵗ−1−t，题给 b 不参与计算。"
+          "解得二次项系数 eᵗ−1−t，题给 b 不参与计算。",
+          "令 p(z)=a+bz+cz²，有 p(0)=a=1，p′(0)=b=t，p(1)=1+t+c=eᵗ，解得 c=eᵗ−1−t。",
+          "A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−1</span><span>1</span><span>1</span></span>。故 exp(tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1−2t</span><span>t</span><span>0</span><span>−4t</span><span>1+2t</span><span>0</span><span>2t+1−eᵗ</span><span>eᵗ−1−t</span><span>eᵗ</span></span>。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -3596,9 +3909,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>3</span><span>2</span></span>，求 Jordan 形。",
         "a": "diag(J₂(1),2)",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ−2)(λ²−2λ+1)=(λ−2)(λ−1)²。所以 1 为二重根，2 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>2</span><span>3</span><span>1</span></span>。依次做 R₂ ↔ R₁，R₃ ← R₃ − 2R₁，R₃ ↔ R₂，R₂ ← R₂/(3)，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>0</span><span>0</span><span>0</span><span>3</span><span>1</span><span>0</span><span>0</span><span>0</span></span>/3。有两个主元，所以 dim N(A−I)=3−2=1。",
           "三角阵给根 1,1,2。",
           "A−I 有两个独立行，核维数为 1。",
-          "根 1 只对应一个二阶块。"
+          "根 1 只对应一个二阶块。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 2 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span>。直接核对 tr J=tr A=4。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -3617,7 +3933,9 @@ const matrixPapers = [
         "steps": [
           "写成 (i,1)ᵀ(1,0,3)。",
           "两向量模平方为 2 与 10。",
-          "故 A⁺=Aᴴ/20。"
+          "故 A⁺=Aᴴ/20。",
+          "把秩一分解写成 A=FG，其中 F=(i,1)ᵀ，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>3</span></span>。FᴴF=2，GGᴴ=10。故 A⁺=Gᴴ(GGᴴ)⁻¹(FᴴF)⁻¹Fᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−i</span><span>1</span><span>0</span><span>0</span><span>−3i</span><span>3</span></span>/20。",
+          "相乘验算，AA⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>−i</span><span>1</span></span>/2、A⁺A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>3</span><span>0</span><span>9</span></span>/10。两者自伴且分别固定 A 的列空间和 Aᴴ 的列空间。"
         ],
         "sec": "一 填空题",
         "label": "2",
@@ -3636,7 +3954,9 @@ const matrixPapers = [
         "steps": [
           "A⁺b 为特解。",
           "I−A⁺A 将任意 y 投影到零空间。",
-          "反之每个齐次解在此投影下保持不变，故无遗漏。"
+          "反之每个齐次解在此投影下保持不变，故无遗漏。",
+          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
+          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -3655,7 +3975,8 @@ const matrixPapers = [
         "steps": [
           "按模求列和为 2、3、8。",
           "因为 A 自伴，行绝对和相同。",
-          "各行模平方和为 2、5、30。"
+          "各行模平方和为 2、5、30。",
+          "所以 <span class=\"pnorm\">‖A‖<sub>1</sub></span>=<span class=\"pnorm\">‖A‖<sub>∞</sub></span>=max{2,3,8}=8。由平方和开根号得 <span class=\"pnorm\">‖A‖<sub>F</sub></span>=√(2+5+30)=√37。"
         ],
         "sec": "一 填空题",
         "label": "4",
@@ -3672,9 +3993,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>1</span><span>0</span><span>-1</span></span>，判断 ∑ₖ₌₁^∞ Aᵏ/k² 收敛还是发散。",
         "a": "收敛",
         "steps": [
+          "单独看二阶块 J=−I+N，其中 N=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>0</span><span>0</span></span>，N²=0。二项展开只有前两项，Jᵏ=(−1)ᵏI+k(−1)ᵏ⁻¹N。",
+          "将 Jᵏ 除以 k²，主对角线上的级数由收敛的 ∑1/k² 控制，右上角则多出系数 k。",
           "对角元为 (−1)ᵏ/k²。",
           "上副对角元为 (−1)ᵏ⁻¹/k，交错收敛。",
-          "各项均收敛但后者不绝对收敛。"
+          "各项均收敛但后者不绝对收敛。",
+          "具体地，矩阵项的最大元素模至少为 1/k，而 ∑1/k 发散。因此矩阵级数只有条件收敛性。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -3693,7 +4017,8 @@ const matrixPapers = [
         "steps": [
           "前两列组成行列式为 1 的子阵。",
           "秩为 2。",
-          "核的维数为列数 3 减秩 2。"
+          "核的维数为列数 3 减秩 2。",
+          "也可直接解。令 x₃=t，则 x₂=−2t，x₁=x₃−x₂=3t，故 N(A)=span{(3,−2,1)ᵀ}，维数为 1。"
         ],
         "sec": "一 填空题",
         "label": "6",
@@ -3710,9 +4035,10 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>3</span><span>1</span><span>0</span><span>0</span><span>-2</span><span>-7</span><span>0</span><span>i</span><span>0</span><span>1</span><span>4</span><span>1</span><span>0</span><span>1</span><span>-i</span><span>10</span></span>。写出全部行盖尔圆并证明 A 可逆。",
         "a": "D(3,1)，D(−7,3)，D(4,2)，D(10,2)。",
         "steps": [
-          "各行非对角模之和为 1,3,2,2。",
-          "四个圆心到原点的距离都严格大于半径。",
-          "故 0 不在谱中，A 可逆。"
+          "圆心就是每行的对角元。半径为同一行除对角元以外的元素取模后相加。<div class=\"disc-table\"><table><thead><tr><th>行</th><th>圆心</th><th>半径</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>1+0+0 = 1</td></tr><tr><td>2</td><td>−7</td><td>2+0+1 = 3</td></tr><tr><td>3</td><td>4</td><td>0+1+1 = 2</td></tr><tr><td>4</td><td>10</td><td>0+1+1 = 2</td></tr></tbody></table></div>",
+          "代入 |z−c|≤r 得到 D(3,1)、D(−7,3)、D(4,2)、D(10,2)。图中原点位于所有闭圆盘之外。<figure class=\"discs\"><figcaption>排除原点 · 无需各盘两两分离</figcaption><svg viewBox=\"0 0 610 257\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　3，半径 1。D₂　−7，半径 3。D₃　4，半径 2。D₄　10，半径 2\"><rect width=\"610\" height=\"257\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V232\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−10</text><path d=\"M89.36 17 V232\" stroke=\"#dae6eb\"/><text x=\"89.36\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−8</text><path d=\"M135.73 17 V232\" stroke=\"#dae6eb\"/><text x=\"135.73\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M182.09 17 V232\" stroke=\"#dae6eb\"/><text x=\"182.09\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−4</text><path d=\"M228.45 17 V232\" stroke=\"#dae6eb\"/><text x=\"228.45\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−2</text><path d=\"M274.82 17 V232\" stroke=\"#dae6eb\"/><text x=\"274.82\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M321.18 17 V232\" stroke=\"#dae6eb\"/><text x=\"321.18\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M367.55 17 V232\" stroke=\"#dae6eb\"/><text x=\"367.55\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M413.91 17 V232\" stroke=\"#dae6eb\"/><text x=\"413.91\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M460.27 17 V232\" stroke=\"#dae6eb\"/><text x=\"460.27\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M506.64 17 V232\" stroke=\"#dae6eb\"/><text x=\"506.64\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M553.0 17 V232\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"251\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M32 221.23 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"227.23\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−4</text><path d=\"M32 174.86 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"180.86\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 128.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"134.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 82.14 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"88.14\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M32 35.77 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"41.77\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">4</text><path d=\"M31 128.5 H589 l-9 -4 m9 4 l-9 4 M274.82 232 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"118.5\">Re</text><text x=\"283.82\" y=\"22\">Im</text></g><circle cx=\"112.55\" cy=\"128.5\" r=\"69.55\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"112.55\" cy=\"128.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"112.55\" y=\"46.95\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"367.55\" cy=\"128.5\" r=\"46.36\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"367.55\" cy=\"128.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"367.55\" y=\"202.86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"506.64\" cy=\"128.5\" r=\"46.36\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"506.64\" cy=\"128.5\" r=\"4\" fill=\"#814298\"/><text x=\"506.64\" y=\"70.14\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><circle cx=\"344.36\" cy=\"128.5\" r=\"23.18\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"344.36\" cy=\"128.5\" r=\"4\" fill=\"#006d66\"/><text x=\"344.36\" y=\"179.68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><g class=\"eigmarks\"><path d=\"M111.4 123.91l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M333.58 122.41999999999999l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M361.19 118.65l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M500.92 125.00999999999999l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　3，半径 1</span><span style=\"color:#365ec0\">D₂　−7，半径 3</span><span style=\"color:#a44c10\">D₃　4，半径 2</span><span style=\"color:#814298\">D₄　10，半径 2</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 −6.791−0.061i，2.794+0.003i，3.985+0.166i，10.012−0.108i。这些近似值仅用于核对图形。</p></details></figure>",
+          "逐一比较原点到圆心的距离 |c| 与对应半径，有 3>1、7>3、4>2、10>2。均为严格大于，所以 0 不在任一盘内。",
+          "盖尔圆盘覆盖全部特征值，故 0 不是 A 的特征值。因此 det A≠0，A 可逆。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -3721,17 +4047,21 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "要证可逆，只需把 0 排除在全部盖尔圆盘之外。即使有两个盘相交，这一方法仍然有效。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "矩阵几何级数",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>c</span><span>c</span><span>c</span><span>0</span><span>c</span><span>c</span><span>c</span><span>0</span></span>。讨论 c 何时使 ∑ₖ₌₁^∞ Aᵏ 收敛。",
         "a": "｜c｜&lt;1/2",
         "steps": [
-          "全 1 向量方向特征值为 2c。",
-          "其正交补上特征值为 −c。",
-          "几何级数收敛当且仅当谱半径 2｜c｜&lt;1。"
+          "令 e=(1,1,1)ᵀ，则 A=c(eeᵀ−I)。由于 eᵀe=3，Ae=2ce。",
+          "对任意 x⊥e，均有 eᵀx=0，故 Ax=−cx。这一空间为二维，三个特征值按重数为 2c、−c、−c。",
+          "若级数收敛则 Aᵏ→0。作用到 e 得 (2c)ᵏe→0，故必须 ∣2c∣&lt;1。",
+          "反之若 ∣c∣&lt;1/2，则 <span class=\"pnorm\">‖A‖<sub>∞</sub></span>=2∣c∣&lt;1，利用 <span class=\"pnorm\">‖Aᵏ‖<sub>∞</sub></span>≤(2∣c∣)ᵏ 与几何级数比较可知绝对收敛。边界处通项不趋零。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -3748,9 +4078,15 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>1</span><span>1</span><span>2</span><span>0</span></span> 的奇异值分解。",
         "a": "U 列为 (1,1)ᵀ/√2、(1,−1)ᵀ/√2。Σ 为 2×3，正对角元 √7、√3。V 列为 (3,2,1)ᵀ/√14、(1,−2,1)ᵀ/√6、(2,−1,−4)ᵀ/√21。",
         "steps": [
-          "AAᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>5</span></span>。",
-          "根 7、3 的单位向量给出 U。",
-          "用 Aᵀu/σ 求 V，最后用 Ax=0 的单位解补列。"
+          "A 是 2×3 矩阵。选阶数较小的 AAᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>5</span></span>。它的迹为 10，行列式为 21。",
+          "因此 det(λI−AAᴴ)=λ²−10λ+21。解二次方程得 λ₁=7、λ₂=3。取非负平方根，σ₁=√7、σ₂=√3，正奇异值共 2 个。",
+          "当 λ=7 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−2</span><span>2</span><span>2</span><span>−2</span></span> z=0，可取 z=(1,1)ᵀ。模长为 √2，故 u₁=(1,1)ᵀ/√2。",
+          "当 λ=3 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>2</span><span>2</span><span>2</span></span> z=0，可取 z=(1,−1)ᵀ。模长为 √2，故 u₂=(1,−1)ᵀ/√2。",
+          "由 v₁=Aᴴu₁/σ₁，先算 Aᴴu₁=(3√2/2,√2,√2/2)ᵀ，再除以 √7 得 (3,2,1)ᵀ/√14。",
+          "由 v₂=Aᴴu₂/σ₂，先算 Aᴴu₂=(√2/2,−√2,√2/2)ᵀ，再除以 √3 得 (1,−2,1)ᵀ/√6。",
+          "为补齐 3 个正交单位向量，解 Az=0。将核的基正交单位化得 (−2,1,4)ᵀ/√21。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>√7</span><span>0</span><span>0</span><span>0</span><span>√3</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -3768,8 +4104,16 @@ const matrixPapers = [
         "a": "A=P₁+3P₃+4P₄，A¹⁰⁰=P₁+3¹⁰⁰P₃+4¹⁰⁰P₄。",
         "steps": [
           "A 实对称，故正规。",
+          "沿首行展开得 (λ−3)[(λ−2)(λ−3)−1]−(λ−3)=(λ−3)(λ−1)(λ−4)。",
+          "对根 1，方程给 y=2x、z=x。对根 3，得 y=0、x=−z。对根 4，得 y=−x、z=x。分别选取一组非零解。",
           "分别对 1、3、4 可取向量 (1,2,1)ᵀ、(−1,0,1)ᵀ、(1,−1,1)ᵀ。",
-          "令 Pⱼ=vⱼvⱼᵀ/(vⱼᵀvⱼ)，三者两两乘积为零，幂只作用于系数。"
+          "令 Pⱼ=vⱼvⱼᵀ/(vⱼᵀvⱼ)，三者两两乘积为零，幂只作用于系数。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=1 时，P(1)=(A−(3)I)·(A−(4)I)/(6)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>1</span><span>2</span><span>4</span><span>2</span><span>1</span><span>2</span><span>1</span></span>/6。",
+          "λ=3 时，P(3)=(A−(1)I)·(A−(4)I)/(−2)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>1</span></span>/2。",
+          "λ=4 时，P(4)=(A−(1)I)·(A−(3)I)/(3)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>1</span></span>/3。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(1)P(1) + (3)P(3) + (4)P(4)。不同投影相乘为零，同一个投影的正整数次幂保持不变。",
+          "所以 100 次幂展开后所有混合项消失，A¹⁰⁰=(1)¹⁰⁰P(1) + (3)¹⁰⁰P(3) + (4)¹⁰⁰P(4)。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -3786,9 +4130,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>-1</span><span>1</span><span>0</span><span>0</span><span>2</span><span>1</span><span>-1</span><span>1</span><span>0</span><span>0</span></span>，b=(1,−2,−3,−2)ᵀ。用满秩分解求 A⁺，判断 Ax=b 相容性并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>-2</span><span>2</span><span>2</span><span>2</span><span>3</span><span>-1</span><span>1</span><span>-1</span><span>-3</span><span>1</span><span>-1</span><span>1</span></span> /8，相容，最短解 (−2,1/2,−1/2)ᵀ。",
         "steps": [
-          "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>-1</span></span>。",
-          "计算 G⁺F⁺ 得伪逆。",
-          "乘以 b 后验算 Ax=b，并且 x 与核向量 (0,1,1)ᵀ 正交。"
+          "先对系数矩阵作初等行变换。R₂ ↔ R₁，R₃ ← R₃ − 2R₁，R₄ ← R₄ − R₁，R₃ ← R₃ − R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>1</span><span>1</span><span>0</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>2</span><span>2</span><span>2</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>2</span></span>。它们的行列式分别为 8、2。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>3</span></span>/4，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span></span>/2。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>−1</span><span>1</span><span>1</span><span>1</span><span>3</span><span>−1</span><span>1</span><span>−1</span></span>/4，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>0</span><span>−1</span></span>/2。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>−2</span><span>2</span><span>2</span><span>2</span><span>3</span><span>−1</span><span>1</span><span>−1</span><span>−3</span><span>1</span><span>−1</span><span>1</span></span>/8。",
+          "先将 b 投影到列空间。y=F⁺b=(−2,1)ᵀ，Fy=(1,−2,−3,−2)ᵀ。这恰好是 b，故方程相容。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(−2,1/2)ᵀ。于是 x₀=Gᵀw=A⁺b=(−2,1/2,−1/2)ᵀ。",
+          "验算 Ax₀=(1,−2,−3,−2)ᵀ。代回满足原方程。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -3805,9 +4153,10 @@ const matrixPapers = [
         "q": "U 酉且 U−I 可逆，A=(U−I)⁻¹(U+I)，证明 A 为反 Hermite 矩阵。",
         "a": "Aᴴ=−A",
         "steps": [
-          "取共轭转置得 (U⁻¹+I)(U⁻¹−I)⁻¹。",
-          "分子分母同时消去 U⁻¹，得 (I+U)(I−U)⁻¹。",
-          "因 U 与 U−I 的逆可交换，结果为 −A。"
+          "酉性给出 Uᴴ=U⁻¹。利用 (XY)ᴴ=YᴴXᴴ 及 (X⁻¹)ᴴ=(Xᴴ)⁻¹，得 Aᴴ=(U⁻¹+I)(U⁻¹−I)⁻¹。",
+          "分别写成 U⁻¹+I=(I+U)U⁻¹ 和 U⁻¹−I=(I−U)U⁻¹，故 (U⁻¹−I)⁻¹=U(I−U)⁻¹。",
+          "代回得到 Aᴴ=(I+U)U⁻¹U(I−U)⁻¹=−(I+U)(U−I)⁻¹。",
+          "I+U 与 U−I 都是 U 的多项式，故可交换。在交换等式两边分别左、右乘 (U−I)⁻¹，可知其逆也与 I+U 交换。于是 Aᴴ=−(U−I)⁻¹(U+I)=−A。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -3825,8 +4174,10 @@ const matrixPapers = [
         "a": "sin 1 A+(sin 2−2sin 1)(A²−I)/3",
         "steps": [
           "分块三角阵的根为 2、1、−1。",
+          "展开 det(λI−A)=(λ−2)(λ²−1)，无重根，因此二次插值多项式在这三个点分别与 sin z 相等即可。",
           "一次项 sin 1 z 已匹配 ±1 处的值。",
-          "添加 c(z²−1)，在 2 处代入得 c=(sin 2−2sin 1)/3。"
+          "添加 c(z²−1)，在 2 处代入得 c=(sin 2−2sin 1)/3。",
+          "代入 2 有 2sin 1+3c=sin 2。计算 A²−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，故结果等于 sin 1 乘原矩阵，再加上 c 乘这个矩阵。对 λ=±1，第二项消失，对 λ=2 则恰好得 sin 2。"
         ],
         "sec": "解答题",
         "label": "八",
@@ -3873,7 +4224,8 @@ const matrixPapers = [
         "steps": [
           "按 A 的每个元素乘 B 排块。",
           "B 上三角，整个矩阵也上三角。",
-          "两块 3B 的对角元即全部六个根。"
+          "两块 3B 的对角元即全部六个根。",
+          "展开得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(6,auto)\"><span>3a</span><span>3</span><span>6</span><span>a</span><span>1</span><span>2</span><span>0</span><span>3b</span><span>3</span><span>0</span><span>b</span><span>1</span><span>0</span><span>0</span><span>3c</span><span>0</span><span>0</span><span>c</span><span>0</span><span>0</span><span>0</span><span>3a</span><span>3</span><span>6</span><span>0</span><span>0</span><span>0</span><span>0</span><span>3b</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>3c</span></span>。这是上三角阵，按顺序读出对角元即可，若数值重合则合并重数。"
         ],
         "review": 2,
         "sec": "一 填空题",
@@ -3910,9 +4262,9 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span></span>，求 1、2、∞ 范数。",
         "a": "4，(5+√5)/2，4",
         "steps": [
-          "最大列和、最大行和均为 4。",
-          "特征方程 λ²−5λ+5=0。",
-          "实对称阵的谱范数为特征值模最大者。"
+          "1 范数看最大列绝对值和，∞ 范数看最大行绝对值和，2 范数则看最大奇异值。",
+          "两列模之和为 2+1=3、1+3=4。又 A=Aᵀ，行和相同。",
+          "谱范数需另算。特征方程 (λ−2)(λ−3)−1=λ²−5λ+5=0，给出 (5±√5)/2。实对称阵的最大特征值模为 (5+√5)/2。"
         ],
         "sec": "一 填空题",
         "label": "4",
@@ -3950,7 +4302,10 @@ const matrixPapers = [
         "steps": [
           "将 λ²−1 分解为互素一次式。",
           "每种因子的幂次升序靠右排列，逐列相乘。",
-          "不变因子为 1,1,1,λ−2,(λ²−1)(λ−2)²，末项即最小多项式。"
+          "不变因子为 1,1,1,λ−2,(λ²−1)(λ−2)²，末项即最小多项式。",
+          "根 2 对应两个初等因子 λ−2 与 (λ−2)²，由小到大分别放在倒数第二列和最后一列。其余根各只有一个一次因子，全部放在最后一列。空列补 1。",
+          "逐列乘积按整除关系给出 Smith 形对角元。由 (λ−2)² 读出二阶块 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>0</span><span>2</span></span>，另一个 λ−2 单独给出一阶块，不能把两者合成三阶块。",
+          "对应行列式因子为 D₁=D₂=D₃=1、D₄=λ−2、D₅=(λ²−1)(λ−2)³。最后一个不变因子 d₅=D₅/D₄，正是最小多项式。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -3967,9 +4322,12 @@ const matrixPapers = [
         "q": "用盖尔定理隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>-1</span><span>1</span><span>10</span><span>-1</span><span>8</span><span>2</span><span>20</span></span> 的特征值，画图表示。",
         "a": "画实轴圆心 2、10、20，半径 6、3/2、6 的圆盘，各一根。",
         "steps": [
-          "原半径为 3,2,10，后两盘相交。",
-          "取 D=diag(2,1,1)，对 DAD⁻¹ 逐行求半径。",
-          "相邻圆心距 8、10 都大于半径和 7.5，故每盘恰含一个实根。<svg viewBox=\"0 0 600 232\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 116 H583 M98.0 6 V227\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"111\">Re</text><text x=\"103.0\" y=\"18\">Im</text></g><circle cx=\"132.0\" cy=\"116\" r=\"102.000\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"132.0\" cy=\"116\" r=\"3\" fill=\"#037566\"/><text x=\"132.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">2</text><circle cx=\"268.0\" cy=\"116\" r=\"25.500\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"268.0\" cy=\"116\" r=\"3\" fill=\"#af6410\"/><text x=\"268.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">10</text><circle cx=\"438.0\" cy=\"116\" r=\"102.000\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"438.0\" cy=\"116\" r=\"3\" fill=\"#3565aa\"/><text x=\"438.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">20</text></svg>"
+          "按行取圆心 2、10、20，原半径为 2+1=3、1+1=2、8+2=10。第二、三盘的圆心距是 10，半径和是 12，不能直接隔离。<figure class=\"discs\"><figcaption>变换前 · 有圆盘接触或重叠</figcaption><svg viewBox=\"0 0 610 401\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 3。D₂　10，半径 2。D₃　20，半径 10\"><rect width=\"610\" height=\"401\" fill=\"#fbfdfd\"/><path d=\"M28.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"28.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M71.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"71.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−3</text><path d=\"M113.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"113.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M156.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"156.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M198.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"198.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M241.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"241.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M283.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"283.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M326.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"326.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">15</text><path d=\"M368.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"368.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M411.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"411.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">21</text><path d=\"M453.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"453.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">24</text><path d=\"M496.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"496.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">27</text><path d=\"M538.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"538.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">30</text><path d=\"M32 370.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"376.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−12</text><path d=\"M32 328.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"334.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−9</text><path d=\"M32 285.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"291.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−6</text><path d=\"M32 243.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"249.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−3</text><path d=\"M32 200.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"206.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 158.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"164.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">3</text><path d=\"M32 115.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"121.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">6</text><path d=\"M32 73.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"79.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">9</text><path d=\"M32 30.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"36.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">12</text><path d=\"M31 200.5 H589 l-9 -4 m9 4 l-9 4 M113.83 376 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"190.5\">Re</text><text x=\"122.83\" y=\"22\">Im</text></g><circle cx=\"397.17\" cy=\"200.5\" r=\"141.67\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"397.17\" cy=\"200.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"397.17\" y=\"46.83000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"142.17\" cy=\"200.5\" r=\"42.5\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"142.17\" cy=\"200.5\" r=\"4\" fill=\"#006d66\"/><text x=\"142.17\" y=\"146.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"255.5\" cy=\"200.5\" r=\"28.33\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"255.5\" cy=\"200.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"255.5\" y=\"160.17000000000002\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><g class=\"eigmarks\"><path d=\"M137.11 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M259.99 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M379.73 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 3</span><span style=\"color:#365ec0\">D₂　10，半径 2</span><span style=\"color:#a44c10\">D₃　20，半径 10</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 2.067，10.74，19.193。这些近似值仅用于核对图形。</p></details></figure>",
+          "第三行的 8 对半径贡献最大。令 D=diag(t,1,1)，t>0，使第一列其余元素除以 t。代价是第一行非对角元乘 t。新半径为 3t、1+1/t、2+8/t。",
+          "相邻圆盘分离只需 3t+1+1/t<8 和 3+9/t<10。取 t=2 时两边的半径和都是 7.5，两个不等式均成立。",
+          "计算 DAD⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>-2</span><span>1/2</span><span>10</span><span>-1</span><span>4</span><span>2</span><span>20</span></span>。按行作 D(2,6)、D(10,3/2)、D(20,6)。<figure class=\"discs\"><figcaption>隔离后 · 每盘恰有一个根</figcaption><svg viewBox=\"0 0 610 401\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 6。D₂　10，半径 3/2。D₃　20，半径 6\"><rect width=\"610\" height=\"401\" fill=\"#fbfdfd\"/><path d=\"M28.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"28.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−6</text><path d=\"M71.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"71.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−3</text><path d=\"M113.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"113.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M156.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"156.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M198.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"198.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M241.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"241.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M283.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"283.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">12</text><path d=\"M326.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"326.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">15</text><path d=\"M368.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"368.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">18</text><path d=\"M411.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"411.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">21</text><path d=\"M453.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"453.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">24</text><path d=\"M496.33 17 V376\" stroke=\"#dae6eb\"/><text x=\"496.33\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">27</text><path d=\"M538.83 17 V376\" stroke=\"#dae6eb\"/><text x=\"538.83\" y=\"395\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">30</text><path d=\"M32 370.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"376.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−12</text><path d=\"M32 328.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"334.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−9</text><path d=\"M32 285.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"291.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−6</text><path d=\"M32 243.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"249.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−3</text><path d=\"M32 200.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"206.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 158.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"164.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">3</text><path d=\"M32 115.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"121.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">6</text><path d=\"M32 73.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"79.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">9</text><path d=\"M32 30.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"36.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">12</text><path d=\"M31 200.5 H589 l-9 -4 m9 4 l-9 4 M113.83 376 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"190.5\">Re</text><text x=\"122.83\" y=\"22\">Im</text></g><circle cx=\"142.17\" cy=\"200.5\" r=\"85.0\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"142.17\" cy=\"200.5\" r=\"4\" fill=\"#006d66\"/><text x=\"142.17\" y=\"103.5\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"397.17\" cy=\"200.5\" r=\"85.0\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"397.17\" cy=\"200.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"397.17\" y=\"103.5\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"255.5\" cy=\"200.5\" r=\"21.25\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"255.5\" cy=\"200.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"255.5\" y=\"167.25\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><g class=\"eigmarks\"><path d=\"M137.11 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M259.99 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M379.73 194.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 6</span><span style=\"color:#365ec0\">D₂　10，半径 3/2</span><span style=\"color:#a44c10\">D₃　20，半径 6</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 2.067，10.74，19.193。这些近似值仅用于核对图形。</p></details></figure>",
+          "实轴上三个投影区间为 [−4,8]、[8.5,11.5]、[14,26]，两两无交，故每盘各有一根。",
+          "DAD⁻¹ 与 A 相似，所得定位对 A 有效。由于 A 为实矩阵，非实根必与共轭根同盘，所以这三个特征值都为实数。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -3978,17 +4336,23 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先找出相交或相切的圆盘，再用对角相似变换调整半径。相似变换保持特征值，分离后的区域同样适用于原矩阵。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "核与像",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>-1</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>-2</span><span>1</span><span>4</span><span>4</span><span>-6</span><span>2</span><span>-2</span><span>4</span><span>3</span><span>6</span><span>-9</span><span>7</span><span>9</span></span>，求值域维数及核。",
         "a": "值域 3 维，核由 (1,1,1,0,0)ᵀ、(−4,−3,0,3,1)ᵀ 张成。",
         "steps": [
+          "求像和核都可以从原矩阵的行消元开始。A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>−1</span><span>−1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>−2</span><span>1</span><span>4</span><span>4</span><span>−6</span><span>2</span><span>−2</span><span>4</span><span>3</span><span>6</span><span>−9</span><span>7</span><span>9</span></span>。",
+          "依次作 R₁ ← R₁/(2)，R₂ ← R₂ − R₁，R₃ ← R₃ − 4R₁，R₄ ← R₄ − 3R₁，R₂ ← R₂/(3/2)，R₁ ← R₁ + 1/2R₂，R₃ ← R₃ + 4R₂，R₄ ← R₄ − 15/2R₂，R₃ ← R₃/(−8/3)，R₁ ← R₁ − 2/3R₃，R₂ ← R₂ − 1/3R₃，R₄ ← R₄ − 3R₃。得到行最简形 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>−1</span><span>0</span><span>4</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。非零行数为 3，对应主元列编号为 1、2、4。",
           "行化简后主元在第 1、2、4 列。",
           "令 x₃=s，x₅=t，得到 x₁=s−4t，x₂=s−3t，x₄=3t。",
-          "分别取 (s,t)=(1,0),(0,1) 得基。"
+          "分别取 (s,t)=(1,0),(0,1) 得基。",
+          "核的这两个向量的第 3、5 个分量分别是 (1,0) 和 (0,1)，所以线性无关。由秩与零度定理还可复核 3+2=5。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -4005,9 +4369,11 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>1</span><span>0</span><span>2</span><span>2</span><span>2</span><span>1</span><span>2</span></span> 的 QR 分解。",
         "a": "Q 的列依次为 (1,0,1)ᵀ/√2、(1,4,−1)ᵀ/(3√2)、(−2,1,2)ᵀ/3。R=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2√2</span><span>3/√2</span><span>3/√2</span><span>0</span><span>3/√2</span><span>7/(3√2)</span><span>0</span><span>0</span><span>4/3</span></span>。",
         "steps": [
-          "第一列单位化得 q₁。",
-          "第二列减去在 q₁ 上的投影得 (1/2,2,−1/2)ᵀ。",
-          "第三列依次减前两投影后单位化，选择正对角，计算 R=QᵀA。"
+          "以 a₁,a₂,a₃ 表示原矩阵三列。r₁₁=<span class=\"pnorm\">‖a₁‖<sub>2</sub></span>=√8=2√2，所以 q₁=(1,0,1)ᵀ/√2。",
+          "r₁₂=q₁ᵀa₂=(2+1)/√2=3/√2。消去投影，v₂=a₂−r₁₂q₁=(1/2,2,−1/2)ᵀ。于是 r₂₂=√(1/4+4+1/4)=3/√2，q₂=(1,4,−1)ᵀ/(3√2)。",
+          "第三列的两个投影系数为 r₁₃=(1+2)/√2=3/√2，r₂₃=(1+8−2)/(3√2)=7/(3√2)。",
+          "v₃=a₃−(3/2)(1,0,1)ᵀ−(7/18)(1,4,−1)ᵀ=(−8,4,8)ᵀ/9。故 r₃₃=12/9=4/3，q₃=(−2,1,2)ᵀ/3。",
+          "取 Q=(q₁,q₂,q₃)，R=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2√2</span><span>3/√2</span><span>3/√2</span><span>0</span><span>3/√2</span><span>7/(3√2)</span><span>0</span><span>0</span><span>4/3</span></span>。三列单位正交给出 QᵀQ=I，且每列满足 aⱼ=∑ᵢ₌₁ʲrᵢⱼqᵢ，故 A=QR。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -4024,9 +4390,15 @@ const matrixPapers = [
         "q": "原稿标作业。A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ。验证不相容并用 A⁺ 表示解。",
         "a": "原方程无解，全部最小二乘解为 A⁺b+(I−A⁺A)y，其中 A⁺b=(3,9,3,−6)ᵀ/25。",
         "steps": [
-          "左侧第 4 行是第 2 行的两倍，但右侧末项不等于 2。",
-          "最小二乘改解 AᵀAx=Aᵀb。",
-          "投影后前两行输出应为 0 和 3/5，令 x 与核向量 (−1,0,1,0)、(−1,1,0,1) 垂直，得最短解。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − 2R₁，R₃ ← R₃ − 2R₁，R₄ ← R₄ − 4R₁，R₄ ← R₄ − 2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span><span>2</span><span>0</span><span>4</span><span>2</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>−1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>25</span><span>10</span><span>10</span><span>5</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>−1</span><span>−1</span><span>2</span></span>。它们的行列式分别为 25、5。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−2</span><span>−2</span><span>5</span></span>/5，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span></span>/5。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>2</span><span>0</span><span>−2</span><span>1</span><span>−4</span><span>2</span></span>/5，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>−2</span></span>/5。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>0</span><span>1</span><span>0</span><span>2</span><span>−5</span><span>3</span><span>−10</span><span>6</span><span>0</span><span>1</span><span>0</span><span>2</span><span>5</span><span>−2</span><span>10</span><span>−4</span></span>/25。",
+          "先将 b 投影到列空间。y=F⁺b=(0,3/5)ᵀ，Fy=(0,3/5,0,6/5)ᵀ。它与 b=(0,1,0,1)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>25</span><span>10</span><span>25</span><span>15</span><span>10</span><span>5</span><span>10</span><span>5</span><span>25</span><span>10</span><span>25</span><span>15</span><span>15</span><span>5</span><span>15</span><span>10</span></span> x=(6,3,6,3)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(3/25,9/25)ᵀ。于是 x₀=Gᵀw=A⁺b=(3/25,9/25,3/25,−6/25)ᵀ。",
+          "验算 Ax₀=(0,3/5,0,6/5)ᵀ。残差 b−Ax₀=(0,2/5,0,−1/5)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。",
+          "由 I−A⁺A 正交投影到 N(A)，全部最小二乘解为 x=A⁺b+(I−A⁺A)y，y 为任意四维向量。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -4043,9 +4415,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>4</span><span>2</span><span>4</span><span>5</span><span>-2</span><span>2</span><span>-2</span><span>8</span></span>，b(t)=e⁹ᵗ(1,1,0)ᵀ。计算 exp(At)，求 x′=Ax+b(t)，x(0)=(1,0,2)ᵀ。",
         "a": "exp(At)=I+(e⁹ᵗ−1)A/9，x=e⁹ᵗ(1+t,t,2)ᵀ。",
         "steps": [
-          "验算 A²=9A，合并指数级数。",
-          "初值和外力方向均为根 9 的特征向量。",
-          "令 x=e⁹ᵗy，得到 y′=(1,1,0)ᵀ，积分即得。"
+          "先计算 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>45</span><span>36</span><span>18</span><span>36</span><span>45</span><span>−18</span><span>18</span><span>−18</span><span>72</span></span>=9A。再乘 A 可知每次幂都会多一个因子 9。归纳得 k≥1 时 Aᵏ=9ᵏ⁻¹A。",
+          "把常数项和其余项分开，Φ(t)=exp(tA)=I+[t+9t²/2!+9²t³/3!+⋯]A=I+(e⁹ᵗ−1)A/9。",
+          "具体写出基础解矩阵。令 h=(e⁹ᵗ−1)/9，则 Φ(t)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1+5h</span><span>4h</span><span>2h</span><span>4h</span><span>1+5h</span><span>−2h</span><span>2h</span><span>−2h</span><span>1+8h</span></span>。Φ′=AΦ 且 Φ(0)=I，故这三列组成基础解系。",
+          "令初值 c=(1,0,2)ᵀ，外力方向 u=(1,1,0)ᵀ。直接相乘有 Ac=(9,0,18)ᵀ=9c，Au=(9,9,0)ᵀ=9u。故 Φ(t)c=e⁹ᵗc，Φ(t)u=e⁹ᵗu。",
+          "常数变易公式给出 <math><mrow><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>c</mi><mo>&#x0002B;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>s</mi></mrow></math>。其中 <math><mrow><mi>&#x003A6;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mi>b</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>9</mn><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></msup><msup><mi>e</mi><mrow><mn>9</mn><mi>s</mi></mrow></msup><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>9</mn><mi>t</mi></mrow></msup><mi>u</mi></mrow></math>，被积函数与 s 无关，积分等于 te⁹ᵗu。",
+          "故 x(t)=e⁹ᵗ(c+tu)=e⁹ᵗ(1+t,t,2)ᵀ。代 t=0 得 c，求导得 x′=9x+e⁹ᵗu，又 Ax=9x，两边一致。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -4062,10 +4437,12 @@ const matrixPapers = [
         "q": "原稿标作业。① A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>-1</span><span>0</span><span>2</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-3</span><span>4</span><span>1</span><span>0</span></span>，C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>3</span><span>-2</span><span>2</span></span>，解 AX+XB=C。<br>② 附题 12：A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>-2</span><span>1</span><span>0</span></span>，C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-2</span><span>4</span><span>-3</span><span>3</span></span>，解 AX−XB=C。",
         "a": "① <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>2</span><span>1</span><span>-1</span></span>。② <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3/2−t/2</span><span>t</span><span>1</span><span>1</span></span>，t 任意。",
         "steps": [
-          "设 X 的行是 (a,b),(c,d)。",
-          "① 第二行给 −c+d=−2，4c+2d=2，得 c=1,d=−1。",
-          "首行给 −2a+b=2，4a+b=2。",
-          "② 第二行给 −2c−d=−3，2c+d=3，结合首行消去 a,b 得 c=d=1，2a+b=3。"
+          "设 X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a</span><span>b</span><span>c</span><span>d</span></span>。第一问中 AX=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a−c</span><span>b−d</span><span>2c</span><span>2d</span></span>，XB=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−3a+b</span><span>4a</span><span>−3c+d</span><span>4c</span></span>。两个矩阵相加后按对应元素列方程。",
+          "从第二行先解 −c+d=−2、4c+2d=2。由 d=c−2 代入得 6c=6，所以 c=1、d=−1。",
+          "第一行化为 −2a+b=2、4a+b=2。相减得 6a=0，故 a=0、b=2。代回得 AX+XB=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>3</span><span>−2</span><span>2</span></span>，所以 X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>2</span><span>1</span><span>−1</span></span>。",
+          "第二问重新使用题给的 A、B。此时 AX=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a+c</span><span>b+d</span><span>c</span><span>d</span></span>，XB=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3a+b</span><span>−2a</span><span>3c+d</span><span>−2c</span></span>。相减后，第一行给 −2a−b+c=−2、2a+b+d=4。",
+          "两式相加得 c+d=2。第二行化为 2c+d=3，故 c=1、d=1。再代回得到 2a+b=3，余下一个自由量。",
+          "令 b=t，有 a=(3−t)/2。因此全部解为 X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>(3−t)/2</span><span>t</span><span>1</span><span>1</span></span>。代回两行分别为 (−2,4) 与 (−3,3)，对任意实数 t 都满足。"
         ],
         "sec": "解答题",
         "label": "八",
@@ -4091,9 +4468,14 @@ const matrixPapers = [
         "q": "求 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>-1</span><span>1</span><span>1</span><span>-1</span><span>1</span><span>-1</span><span>-1</span><span>-1</span><span>-1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>-1</span></span> 的满秩分解。",
         "a": "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>-1</span><span>-1</span></span>。",
         "steps": [
-          "前两列不成比例。",
-          "第三、四列都是第二列取负。",
-          "按列写出坐标组成 G，则 FG 为原矩阵。"
+          "初等行变换保持秩。先做 R₂←R₂+R₁，R₃←R₃+R₁，R₄←R₄−R₁，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−2</span><span>2</span><span>2</span><span>0</span><span>2</span><span>−2</span><span>−2</span></span>。",
+          "交换第 2、3 行，将新第 2 行除以 −2，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>2</span><span>−2</span><span>−2</span></span>。",
+          "再做 R₁←R₁+R₂，R₄←R₄−2R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以秩为 2。注意四列都非零，但主元只在第 1、2 列。",
+          "回到原矩阵，取第 1、2 列组成 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span></span>。取行最简形的两条非零行组成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span></span>。",
+          "记原矩阵前两列为 <math><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>。分别用 F 乘 G 的四列。第 1 列为 <math><mrow><mn>1</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>1</mn></msub></mrow></math>，第 2 列为 <math><mrow><mn>0</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>1</mn><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>。第 3、4 列都是 <math><mrow><mn>0</mn><msub><mi>c</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "因此 FG=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>1</span><span>1</span></span> <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>−1</span></span> = <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span><span>−1</span><span>−1</span><span>−1</span><span>−1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>−1</span><span>−1</span></span>=A。F 的列线性无关，G 左端是单位阵，故 F 列满秩、G 行满秩。",
+          "一般证明也一样。设可逆矩阵 P 记录全部行变换。按主元列号抽取原矩阵的列后，<math><mrow><mi>P</mi><mi>F</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>I</mi><mi>r</mi></msub></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，所以 <math><mrow><mi>P</mi><mi>F</mi><mi>G</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>G</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mi>A</mi></mrow></math>。左乘 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 即得 A=FG。若在消元时也做列变换，则要另行还原列变换。",
+          "满秩分解并不唯一。对任意二阶可逆矩阵 S，有 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>F</mi><mi>S</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>S</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>G</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi><mi>G</mi></mrow></math>，两个因子的秩也不变。"
         ],
         "sec": "一 填空题",
         "label": "1",
@@ -4112,7 +4494,9 @@ const matrixPapers = [
         "steps": [
           "A=(1,0,i)ᵀ(1,2)。",
           "两向量模平方为 2、5。",
-          "取共轭转置除以二者之积，虚数变号。"
+          "取共轭转置除以二者之积，虚数变号。",
+          "把秩一分解写成 A=FG，其中 F=(1,0,i)ᵀ，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span></span>。FᴴF=2，GGᴴ=5。故 A⁺=Gᴴ(GGᴴ)⁻¹(FᴴF)⁻¹Fᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−i</span><span>2</span><span>0</span><span>−2i</span></span>/10。",
+          "相乘验算，AA⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>−i</span><span>0</span><span>0</span><span>0</span><span>i</span><span>0</span><span>1</span></span>/2、A⁺A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>2</span><span>4</span></span>/5。两者自伴且分别固定 A 的列空间和 Aᴴ 的列空间。"
         ],
         "sec": "一 填空题",
         "label": "2",
@@ -4129,9 +4513,12 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>0</span><span>-1</span><span>2</span><span>0</span><span>-1</span><span>1</span><span>0</span></span> 的 Jordan 标准形。",
         "a": "diag(0,J₂(1))",
         "steps": [
+          "求 det(λI−A)。利用第三列或第三行的零元按块展开，得 (λ)(λ²−2λ+1)=(λ)(λ−1)²。所以 1 为二重根，0 为单根。",
+          "A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−1</span><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>−1</span><span>1</span><span>−1</span></span>。依次做 R₁ ← R₁/(−1)，R₂ ← R₂ + R₁，R₃ ← R₃ + R₁，R₃ ↔ R₂，R₂ ← R₂/(−1)，行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span></span>。有两个主元，所以 dim N(A−I)=3−2=1。",
           "沿第三列展开得 λ(λ−1)²。",
           "A−I 的秩为 2，故根 1 的几何重数为 1。",
-          "二重根只对应一个二阶块。"
+          "二重根只对应一个二阶块。",
+          "因此根 1 的两个代数重数必须集中在同一个块中，根 0 对应一个一阶块。可取 J=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。直接核对 tr J=tr A=2。"
         ],
         "sec": "一 填空题",
         "label": "3",
@@ -4169,7 +4556,8 @@ const matrixPapers = [
         "steps": [
           "列和为 3、6、9。",
           "对称矩阵的行和相同。",
-          "所有元素的平方和为 5+14+29=48。"
+          "所有元素的平方和为 5+14+29=48。",
+          "故 <span class=\"pnorm\">‖A‖<sub>1</sub></span>=<span class=\"pnorm\">‖A‖<sub>∞</sub></span>=max{3,6,9}=9，<span class=\"pnorm\">‖A‖<sub>F</sub></span>=√48=4√3。"
         ],
         "sec": "一 填空题",
         "label": "5",
@@ -4188,7 +4576,9 @@ const matrixPapers = [
         "steps": [
           "N 为上移位矩阵。",
           "N² 只在右上角为 1，N³=0。",
-          "二项式展开只保留前三项。"
+          "二项式展开只保留前三项。",
+          "N 只有第一条超对角线为 1，N² 只有右上角为 1，N³=0。对 (2I+N)ᵏ 作二项式展开，含 N³ 及更高幂的项都消失。",
+          "于是主对角元为 2ᵏ，第一条超对角元为 k·2ᵏ⁻¹，右上角为 k(k−1)2ᵏ⁻²/2，其余为零。令 k=1 时恰好还原 A。"
         ],
         "sec": "一 填空题",
         "label": "6",
@@ -4205,9 +4595,9 @@ const matrixPapers = [
         "q": "A 是三阶矩阵，根为 −1,0,1，求 det(exp(sin A))。",
         "a": "1",
         "steps": [
-          "sin A 的根为 −sin 1,0,sin 1。",
-          "迹为零。",
-          "利用 det(exp B)=exp(tr B)。"
+          "由矩阵函数的谱映射，sin A 的特征值为 sin(−1)、sin 0、sin 1。",
+          "迹为特征值之和。正弦是奇函数，故 tr(sin A)=−sin 1+0+sin 1=0。",
+          "由 det(exp B)=exp(tr B)，取 B=sin A，得 det(exp(sin A))=exp(0)=1。"
         ],
         "sec": "一 填空题",
         "label": "7",
@@ -4225,7 +4615,11 @@ const matrixPapers = [
         "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>-3</span><span>-4</span><span>-6</span><span>2</span><span>3</span><span>8</span></span>，核为 {0}，值域为 ℝ³。",
         "steps": [
           "将 β 的 α 坐标按列排成 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span></span>。",
+          "设 v 的新坐标是 y，则旧坐标为 Py。对 T(v) 按旧坐标算得 APy，按新坐标算得 PCy，所以 PC=AP。",
+          "先算 AP=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>3</span><span>6</span><span>−1</span><span>−1</span><span>2</span><span>2</span><span>3</span><span>8</span></span>，三列依次是 A 的第 1 列、前两列之和与全部列之和。再由新旧坐标关系倒推得 P⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>1</span></span>。",
           "先算 AP，再左乘 P⁻¹，即第一行减第二行、第二行减第三行。",
+          "代入得到 C=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>−3</span><span>−4</span><span>−6</span><span>2</span><span>3</span><span>8</span></span>。验算 PC=AP，且 tr C=tr A=6。",
+          "沿 A 的第一行展开，det A=1×(−3)−2×(−5−6)+3×(−1)=16。故 rank A=3，由秩与零度定理 dim N(T)=3−3=0。",
           "det A=16≠0，变换既单射又满射。"
         ],
         "sec": "解答题",
@@ -4243,9 +4637,11 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.2</span><span>0.6</span><span>0.6</span><span>0.2</span></span>，证明 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>k</mi><mn>2</mn></msup><msup><mi>A</mi><mi>k</mi></msup></mrow></math> 收敛并求和。",
         "a": "<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>，亦即 180P−(30/343)(I−P)，P 为元素全为 1/2 的二阶阵。",
         "steps": [
-          "沿 (1,1) 与 (1,−1) 两方向的根为 4/5 和 −2/5，均在单位圆内。",
-          "几何级数两次施加 x d/dx 得 x(1+x)/(1−x)³。",
-          "代入两根，按谱阵合并。"
+          "直接相乘，A(1,1)ᵀ=0.8(1,1)ᵀ，A(1,−1)ᵀ=−0.4(1,−1)ᵀ。第一条方向的正交投影 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span></span>/2，另一条为 I−P。",
+          "两个投影相乘为零且各自幂等。因此 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>5</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mi>P</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>P</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。两项对应的标量级数用比值判别法，极限分别为 4/5、2/5，均绝对收敛。",
+          "在 ∣x∣&lt;1 内对 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>x</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> 求导再乘 x，得 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><mi>k</mi><msup><mi>x</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math>。",
+          "重复一次得到 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>k</mi><mn>2</mn></msup><msup><mi>x</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup><mo>&#x0003D;</mo><mi>x</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>x</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>3</mn></msup></mrow></math>。",
+          "代入 f(4/5)=(4/5)(9/5)/(1/5)³=180，f(−2/5)=(−2/5)(3/5)/(7/5)³=−30/343。故和为 180P−(30/343)(I−P)，也就是 A(I+A)(I−A)⁻³。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -4262,9 +4658,15 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>-1</span></span> 的奇异值分解。",
         "a": "U 的列为 (1,−1)ᵀ/√2、(1,1)ᵀ/√2。Σ 为 2×3，正对角元 √3、1。V 的列为 (1,−1,2)ᵀ/√6、(1,1,0)ᵀ/√2、(−1,1,1)ᵀ/√3。",
         "steps": [
-          "AAᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>-1</span><span>-1</span><span>2</span></span>，根为 3 和 1。",
-          "将对应单位特征向量作为 U 的列。",
-          "右向量由 Aᵀu/σ 得到，最后一列取单位核向量。"
+          "A 是 2×3 矩阵。选阶数较小的 AAᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−1</span><span>−1</span><span>2</span></span>。它的迹为 4，行列式为 3。",
+          "因此 det(λI−AAᴴ)=λ²−4λ+3。解二次方程得 λ₁=3、λ₂=1。取非负平方根，σ₁=√3、σ₂=1，正奇异值共 2 个。",
+          "当 λ=3 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>−1</span><span>−1</span><span>−1</span></span> z=0，可取 z=(1,−1)ᵀ。模长为 √2，故 u₁=(1,−1)ᵀ/√2。",
+          "当 λ=1 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>−1</span><span>1</span></span> z=0，可取 z=(1,1)ᵀ。模长为 √2，故 u₂=(1,1)ᵀ/√2。",
+          "由 v₁=Aᴴu₁/σ₁，先算 Aᴴu₁=(√2/2,−√2/2,√2)ᵀ，再除以 √3 得 (1,−1,2)ᵀ/√6。",
+          "由 v₂=Aᴴu₂/σ₂，先算 Aᴴu₂=(1,1,0)ᵀ/√2，再除以 1 得 (1,1,0)ᵀ/√2。",
+          "为补齐 3 个正交单位向量，解 Az=0。将核的基正交单位化得 (−1,1,1)ᵀ/√3。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>√3</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -4282,9 +4684,15 @@ const matrixPapers = [
         "a": "x=2，y=−2，P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>-2</span><span>0</span><span>1</span><span>3</span></span>，A=2(I−E)+6E，E=(A−2I)/4。",
         "steps": [
           "A−2I 秩为 1，第二行是首行的 −2 倍。",
+          "A−2I 首行为 (−1,−1,1)，第二行为 (x,2,y)，比例系数由第二项算出为 −2，所以 x=2、y=−2。第三行已经是首行的 3 倍。",
           "由迹知剩余根为 10−4=6。",
+          "根 2 的方程为 z=x₁+x₂，故可取 (−1,1,0)ᵀ、(1,0,1)ᵀ。解 (A−6I)v=0 得 x₂=−2x₁、z=3x₁，取 (1,−2,3)ᵀ。三列组成 P，满足 AP=P diag(2,2,6)。",
           "前两列取根 2 的基，末列取根 6 的向量，得 diag(2,2,6)。",
-          "插值给到根 6 的投影 E。"
+          "插值给到根 6 的投影 E。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=2 时，P(2)=(A−(6)I)/(−4)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>1</span><span>−1</span><span>−2</span><span>2</span><span>2</span><span>3</span><span>3</span><span>1</span></span>/4。",
+          "λ=6 时，P(6)=(A−(2)I)/(4)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−1</span><span>−1</span><span>1</span><span>2</span><span>2</span><span>−2</span><span>−3</span><span>−3</span><span>3</span></span>/4。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(2)P(2) + (6)P(6)。不同投影相乘为零，同一个投影的正整数次幂保持不变。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -4301,9 +4709,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>1</span><span>-2</span><span>-3</span><span>-1</span><span>-1</span><span>4</span><span>5</span><span>3</span></span>，b=(3,3,−3)ᵀ。用满秩分解求 A⁺，判断 Ax=b 相容性并求最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>10</span><span>4</span><span>2</span><span>3</span><span>0</span><span>3</span><span>-7</span><span>-4</span><span>1</span><span>13</span><span>4</span><span>5</span></span> /36。相容，最短解 (1,0,−1,1)ᵀ。",
         "steps": [
-          "取前两列为 F，则 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。",
-          "用 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 计算。",
-          "A⁺b 代回等于精确解，且在 A 的行空间中，故范数最小。"
+          "先对系数矩阵作初等行变换。R₂ ← R₂ − R₁，R₃ ← R₃ + R₁，R₂ ← R₂/(−2)，R₃ ← R₃ − 4R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>1</span><span>−2</span><span>−1</span><span>4</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>−6</span><span>−6</span><span>20</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>0</span><span>0</span><span>3</span></span>。它们的行列式分别为 24、9。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>20</span><span>6</span><span>6</span><span>3</span></span>/24，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span></span>/3。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>10</span><span>4</span><span>2</span><span>3</span><span>0</span><span>3</span></span>/12，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>1</span><span>1</span><span>1</span></span>/3。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>10</span><span>4</span><span>2</span><span>3</span><span>0</span><span>3</span><span>−7</span><span>−4</span><span>1</span><span>13</span><span>4</span><span>5</span></span>/36。",
+          "先将 b 投影到列空间。y=F⁺b=(3,0)ᵀ，Fy=(3,3,−3)ᵀ。这恰好是 b，故方程相容。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(1,0)ᵀ。于是 x₀=Gᵀw=A⁺b=(1,0,−1,1)ᵀ。",
+          "验算 Ax₀=(3,3,−3)ᵀ。代回满足原方程。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -4320,10 +4732,10 @@ const matrixPapers = [
         "q": "① 证实方阵 A 对称当且仅当根全实且存在正交 Q 使 QᵀAQ 为实对角阵。② A 为 m×n，B 为 n×k，证 R(A)=R(AB) 当且仅当存在 k×n 的 D 使 ABD=A。",
         "a": "两项均成立。",
         "steps": [
-          "实对称阵由谱定理可在每个特征空间选标准正交基，合并即 Q。",
-          "反向由 A=QΛQᵀ 取转置即得。",
-          "总有 R(AB)⊆R(A)，若相等就能将 A 各列表示为 AB 各列的组合，系数并成 D。",
-          "反向由 A=ABD 得另一个包含关系。"
+          "① 必要性。实对称矩阵满足实谱定理，其特征值均为实数，且存在 n 个标准正交的实特征向量 qⱼ。以它们为列得 Q，故 AQ=QΛ，左乘 Qᵀ 即得 QᵀAQ=Λ。",
+          "① 充分性。若 QᵀAQ=Λ，其中 Q 正交、Λ 为实对角阵，则 A=QΛQᵀ，故 Aᵀ=QΛᵀQᵀ=A。",
+          "② 必要性。设 R(A)=R(AB)。记 A 的第 j 列为 aⱼ，则存在 k 维列向量 dⱼ 使 ABdⱼ=aⱼ。对 j=1,…,n 逐列拼接，得到 k×n 矩阵 D=(d₁,…,dₙ)，满足 ABD=A。",
+          "② 充分性。任意 ABx=A(Bx) 属于 R(A)，所以 R(AB)⊆R(A)。反过来，若 ABD=A，则任意 Ay=AB(Dy) 属于 R(AB)。由双向包含得到所求等式。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -4340,9 +4752,12 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>2</span><span>0</span><span>-2</span><span>3</span><span>1</span><span>2</span><span>-2</span><span>-2</span></span>，求 exp(At)。",
         "a": "I+sinh(t)A+(cosh(t)−1)A²",
         "steps": [
+          "沿第一行展开得 (λ+1)[(λ−3)(λ+2)+2]+2[2(λ+2)−2]，化简为 λ³−λ。",
           "特征式为 λ(λ−1)(λ+1)，有三个不同根。",
           "令 p(z)=1+bz+cz²，在 ±1 处令其值为 exp(±t)。",
-          "两式相加减得 b=sinh t，c=cosh t−1，代入 A。"
+          "两式相加减得 b=sinh t，c=cosh t−1，代入 A。",
+          "在 0 处常数项为 1。在 ±1 处有 b+c=eᵗ−1、−b+c=e⁻ᵗ−1。于是 b=(eᵗ−e⁻ᵗ)/2，c=(eᵗ+e⁻ᵗ)/2−1。",
+          "直接相乘得 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−3</span><span>4</span><span>2</span><span>−2</span><span>3</span><span>1</span><span>−2</span><span>2</span><span>2</span></span>。把 b,c 代入 I+bA+cA² 即为指数矩阵。验算 b(0)=c(0)=0，b′(0)=1，c′(0)=0。"
         ],
         "sec": "解答题",
         "label": "八",
@@ -4370,7 +4785,8 @@ const matrixPapers = [
         "steps": [
           "α 长度为 √6，取目标 −√6 e₁。",
           "v 为两向量之差，vᵀv=12+2√6，vᵀα=6+√6。",
-          "代回得 Hα=α−v=−√6 e₁。"
+          "代回得 Hα=α−v=−√6 e₁。",
+          "写出矩阵时令 t=1+√6，则 H=I−<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>t²</span><span>2t</span><span>t</span><span>2t</span><span>4</span><span>2</span><span>t</span><span>2</span><span>1</span></span>/(6+√6)。因为 E=vvᵀ/(vᵀv) 是对称幂等阵，HᵀH=(I−2E)²=I，确为正交反射。"
         ],
         "sec": "回忆题",
         "label": "1",
@@ -4387,9 +4803,15 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>-1</span></span> 的奇异值分解。",
         "a": "取 V 的列为 (1,1)ᵀ/√2、(1,−1)ᵀ/√2，Σ 的正对角元为 √3、1。U 的列为 (1,2,−1)ᵀ/√6、(1,0,1)ᵀ/√2、(1,−1,−1)ᵀ/√3。",
         "steps": [
-          "AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>2</span></span> 的特征值是 3、1。",
-          "将相应单位特征向量排成 V。",
-          "按 uⱼ=Avⱼ/σⱼ 求前两列，用 N(Aᵀ) 的单位向量补最后一列，得到 A=UΣVᵀ。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>2</span></span>。它的迹为 4，行列式为 3。",
+          "因此 det(λI−AᴴA)=λ²−4λ+3。解二次方程得 λ₁=3、λ₂=1。取非负平方根，σ₁=√3、σ₂=1，正奇异值共 2 个。",
+          "当 λ=3 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>1</span><span>1</span><span>−1</span></span> z=0，可取 z=(1,1)ᵀ。模长为 √2，故 v₁=(1,1)ᵀ/√2。",
+          "当 λ=1 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span></span> z=0，可取 z=(1,−1)ᵀ。模长为 √2，故 v₂=(1,−1)ᵀ/√2。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√2/2,√2,−√2/2)ᵀ，再除以 √3 得 (1,2,−1)ᵀ/√6。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(1,0,1)ᵀ/√2，再除以 1 得 (1,0,1)ᵀ/√2。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (−1,1,1)ᵀ/√3。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√3</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "回忆题",
         "label": "2",
@@ -4408,7 +4830,9 @@ const matrixPapers = [
         "steps": [
           "令 P=A−I，直接得 P²=P。",
           "利用 I 与 P 可交换，将指数拆成 eᵗ 与 exp(tP)。",
-          "P 的正整数次幂均为 P，合并系数得结果。"
+          "P 的正整数次幂均为 P，合并系数得结果。",
+          "具体地，P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>4</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。因此 exp(tP)=I+(t+t²/2!+⋯)P=I+(eᵗ−1)P。",
+          "代入得 exp(tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>e²ᵗ</span><span>4(e²ᵗ−eᵗ)</span><span>e²ᵗ−eᵗ</span><span>0</span><span>eᵗ</span><span>0</span><span>0</span><span>0</span><span>eᵗ</span></span>。代 t=0 得 I，逐项求导再令 t=0 得 A。"
         ],
         "sec": "回忆题",
         "label": "3",
@@ -4425,11 +4849,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>2</span><span>1</span><span>1</span><span>1</span></span>，b=(3,1,4)ᵀ。求满秩分解，判断相容性并求最小范数解或最小二乘解。",
         "a": "相容，最小范数解 (5,6,1,5,5)ᵀ/7。",
         "steps": [
-          "取 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，G 为 A 的前两行。",
-          "F 列满秩，G 行满秩，FG=A。",
-          "b 的末项为前两项之和，故只须解 Gx=(3,1)ᵀ。",
-          "求 GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>1</span><span>1</span><span>2</span></span>，解 GGᵀy=(3,1)ᵀ 得 y=(5,1)ᵀ/7。",
-          "取 x=Gᵀy 即与核垂直的最短解。"
+          "先对系数矩阵作初等行变换。R₃ ← R₃ − R₁，R₁ ← R₁ − R₂，R₃ ← R₃ − R₂。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1、2 列，所以 rank A=2。",
+          "选原矩阵主元列得到 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span></span>。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>−1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "计算两个可逆的 Gram 矩阵。FᵀF=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>3</span><span>3</span><span>6</span></span>，GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>−1</span><span>−1</span><span>2</span></span>。它们的行列式分别为 3、7。用二阶伴随矩阵公式，得 (FᵀF)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>−3</span><span>−3</span><span>2</span></span>/3，(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>4</span></span>/7。",
+          "先求两个单侧逆。F⁺=(FᵀF)⁻¹Fᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>−3</span><span>0</span><span>−1</span><span>2</span><span>1</span></span>/3，G⁺=Gᵀ(GGᵀ)⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>4</span><span>−1</span><span>3</span><span>2</span><span>1</span><span>2</span><span>1</span></span>/7。满秩分解允许反序相乘，故 A⁺=G⁺F⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>−4</span><span>1</span><span>−1</span><span>5</span><span>4</span><span>−6</span><span>9</span><span>3</span><span>5</span><span>−4</span><span>1</span><span>5</span><span>−4</span><span>1</span></span>/21。",
+          "先将 b 投影到列空间。y=F⁺b=(2,1)ᵀ，Fy=(3,1,4)ᵀ。这恰好是 b，故方程相容。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=(5/7,6/7)ᵀ。于是 x₀=Gᵀw=A⁺b=(5/7,6/7,1/7,5/7,5/7)ᵀ。",
+          "验算 Ax₀=(3,1,4)ᵀ。代回满足原方程。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "回忆题",
         "label": "4",
@@ -4448,7 +4874,8 @@ const matrixPapers = [
         "steps": [
           "记 M=AAᴴ，N(M)=N(Aᴴ)，取正交补得 R(M)=R(A)。",
           "因此存在 X 使 A=MX。",
-          "代入 MM⁻A=MM⁻MX=MX=A。"
+          "代入 MM⁻A=MM⁻MX=MX=A。",
+          "前面核空间相等可直接验证。若 AAᴴy=0，则 0=yᴴAAᴴy=<span class=\"pnorm\">‖Aᴴy‖<sub>2</sub></span>²，所以 Aᴴy=0。反向左乘 A 即可。由于 M=Mᴴ，故 R(M)=N(M)⊥=N(Aᴴ)⊥=R(A)。"
         ],
         "sec": "回忆题",
         "label": "5",
@@ -4475,6 +4902,7 @@ const matrixPapers = [
         "a": "对",
         "steps": [
           "展开 (A−B)²=A−B 得 AB+BA=2B。",
+          "具体地，左乘 A 得 AB+ABA=2AB，即 ABA=AB。右乘 A 得 ABA+BA=2BA，即 ABA=BA。代回原式得 2AB=2B。",
           "分别左乘和右乘 A 得 ABA=AB=BA。",
           "代回知 AB=B，故幂等。"
         ],
@@ -4532,6 +4960,7 @@ const matrixPapers = [
         "a": "对",
         "steps": [
           "AB+BA=2B，左右分别乘 A 得 AB=ABA=BA。",
+          "具体地，左乘 A 得 AB+ABA=2AB，即 ABA=AB。右乘 A 得 ABA+BA=2BA，即 ABA=BA。代回原式得 2AB=2B。",
           "因此 AB=B，BAB=B。",
           "B 的最小多项式整除 λ(λ−1)，可对角化。"
         ],
@@ -4723,7 +5152,8 @@ const matrixPapers = [
         "steps": [
           "不正交能说明特征值相同，正交却不能保证特征值不同。",
           "取 A=I，选 e₁,e₂,e₃,e₂+e₃+e₄。",
-          "条件满足，但只有一个根 1。"
+          "条件满足，但只有一个根 1。",
+          "第四个向量有非零的第 4 分量，所以四向量线性无关。它与 e₂、e₃ 的内积都是 1，与 e₁ 的内积为 0。又 AAᴴ=I，四个向量都对应 1。"
         ],
         "sec": "一 判断题",
         "label": "14",
@@ -4740,6 +5170,8 @@ const matrixPapers = [
         "q": "A,B 为同阶方阵，则 AB 和 BA 的特征多项式相同。",
         "a": "对",
         "steps": [
+          "构造 <math><mrow><mi>M</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd><mi>t</mi><mi>A</mi></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，两块单位阵阶数分别取 A 的行数、列数。从第二块行减去 B 倍第一块行，得上三角块阵，故 det M=det(I−tBA)。",
+          "从原矩阵的第一块行减去 tA 倍第二块行，得到下三角块阵，故 det M=det(I−tAB)。两次消元都不改变行列式。",
           "用分块消元得 det(I−tAB)=det(I−tBA)。",
           "取 t=1/λ，乘 λⁿ。",
           "两多项式在所有非零 λ 上相同，故恒等。"
@@ -4760,6 +5192,7 @@ const matrixPapers = [
         "a": "对",
         "steps": [
           "取 S=A 的正定平方根。",
+          "正定性保证 S 可逆，且 Sᴴ=S、A=S²。用 S 做相似变换得 S⁻¹ABS=S⁻¹S²BS=SBS。又 (SBS)ᴴ=SᴴBᴴSᴴ=SBS。",
           "S⁻¹ABS=SBS。",
           "其二次型为 (Sx)ᴴB(Sx)≥0，故与其相似的 AB 根非负。"
         ],
@@ -4798,6 +5231,7 @@ const matrixPapers = [
         "a": "错",
         "steps": [
           "先循环置换为 tr(BAX)。",
+          "记 C=BA，则 tr(CX)=∑ₖ∑ₗ Cₖₗxₗₖ。其中只有 l=i、k=j 的一项含 xᵢⱼ，系数正是 Cⱼᵢ。",
           "逐元素对 xᵢⱼ 求导得到 (BA)ⱼᵢ。",
           "按同形梯度约定结果为 (BA)ᵀ，一般不等于 AB。"
         ],
@@ -4854,9 +5288,9 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>i</span><span>1</span><span>0</span><span>i</span><span>i</span><span>1</span></span>，x∈ℂ³。<br>判断：用 Aᵀ 的盖尔圆能改进直接使用 A 的估计。",
         "a": "错",
         "steps": [
-          "两者对角元均为 1。",
-          "行半径分别为 0,1,2 和 2,1,0。",
-          "圆盘并集完全一致，无法缩小区域。"
+          "A 三行对角元都是 1，半径依次为 0+0=0、|i|+0=1、|i|+|i|=2。三盘同心，并集等于最大的闭盘 |z−1|≤2。",
+          "Aᵀ 的行半径等于 A 的列半径，依次为 2、1、0。圆心仍全部是 1，所以三个盘只是顺序反过来。<figure class=\"discs\"><figcaption>转置前后重合 · 半径为零的盘退化为圆心</figcaption><svg viewBox=\"0 0 610 628\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　1，半径 0。D₂　1，半径 1。D₃　1，半径 2\"><rect width=\"610\" height=\"628\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V603\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−1</text><path d=\"M106.75 17 V603\" stroke=\"#dae6eb\"/><text x=\"106.75\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">−0.5</text><path d=\"M170.5 17 V603\" stroke=\"#dae6eb\"/><text x=\"170.5\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M234.25 17 V603\" stroke=\"#dae6eb\"/><text x=\"234.25\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0.5</text><path d=\"M298.0 17 V603\" stroke=\"#dae6eb\"/><text x=\"298.0\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M361.75 17 V603\" stroke=\"#dae6eb\"/><text x=\"361.75\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1.5</text><path d=\"M425.5 17 V603\" stroke=\"#dae6eb\"/><text x=\"425.5\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M489.25 17 V603\" stroke=\"#dae6eb\"/><text x=\"489.25\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2.5</text><path d=\"M553.0 17 V603\" stroke=\"#dae6eb\"/><text x=\"553.0\" y=\"622\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M32 569.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"575.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−2</text><path d=\"M32 505.25 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"511.25\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1.5</text><path d=\"M32 441.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"447.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 377.75 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"383.75\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−0.5</text><path d=\"M32 314.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"320.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 250.25 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"256.25\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0.5</text><path d=\"M32 186.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"192.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M32 122.75 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"128.75\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1.5</text><path d=\"M32 59.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">2</text><path d=\"M31 314.0 H589 l-9 -4 m9 4 l-9 4 M170.5 603 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"304.0\">Re</text><text x=\"179.5\" y=\"22\">Im</text></g><circle cx=\"298.0\" cy=\"314.0\" r=\"255.0\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"298.0\" cy=\"314.0\" r=\"4\" fill=\"#a44c10\"/><circle cx=\"298.0\" cy=\"314.0\" r=\"127.5\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"298.0\" cy=\"314.0\" r=\"4\" fill=\"#365ec0\"/><circle cx=\"298.0\" cy=\"314.0\" r=\"0.0\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"298.0\" cy=\"314.0\" r=\"4\" fill=\"#006d66\"/><g class=\"eigmarks\"><path d=\"M292.0 308.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M292.0 308.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M292.0 308.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　1，半径 0</span><span style=\"color:#365ec0\">D₂　1，半径 1</span><span style=\"color:#a44c10\">D₃　1，半径 2</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1，1，1。这些近似值仅用于核对图形。</p></details></figure>",
+          "两组覆盖区域相同，取交集也不会缩小范围。因此“转置能改进估计”的说法错误。"
         ],
         "sec": "一 判断题",
         "label": "21",
@@ -4865,8 +5299,11 @@ const matrixPapers = [
         "type": "判断",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "转置后用原来的列计算半径。要比较覆盖区域，需比较两组圆盘的并集。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "谱范数定义",
@@ -4875,7 +5312,8 @@ const matrixPapers = [
         "steps": [
           "这是从属 2 范数定义。",
           "用 SVD 将 x 写在右奇异向量基下，像的长度不超过最大奇异值。",
-          "取对应的单位右奇异向量达到等号。"
+          "取对应的单位右奇异向量达到等号。",
+          "令 y=Vᴴx，酉性给出 ∑∣yⱼ∣²=1。于是 <span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²=∑σⱼ²∣yⱼ∣²≤σ₁²。取 y=e₁，即 x=Ve₁，左边为 σ₁²，故最大值为 σ₁。"
         ],
         "sec": "一 判断题",
         "label": "22",
@@ -4893,8 +5331,12 @@ const matrixPapers = [
         "a": "S=span{I,N,N²}，N=A+I，维数 3。所问级数发散。",
         "steps": [
           "N³=0，N² 的 (3,1) 元为 1/4，三者线性无关。",
+          "设 aI+bN+cN²=0。先看对角元得 a=0，再看第 (2,1) 元得 b/2=0，最后第 (3,1) 元给 c/4=0。故这三者独立。",
+          "A=−(I−N)，且 (I−N)(I+N+N²)=I。对 k≥0，用二项式展开得 Aᵏ=(−1)ᵏ[I−kN+k(k−1)N²/2]。",
           "A⁻¹=−I−N−N²，故有限和均在该闭子空间内，反向可由 I,A,A² 生成。",
-          "Aᵏ 的 (2,1) 元为 k(−1)ᵏ⁻¹/2，除以 k+2 后不趋零。"
+          "两个收敛级数逐项线性组合仍收敛，且和为对应的线性组合。又 N=A+I、N²=A²+2A+I，故上述三维空间的每个元素都是有限和，S 正好等于它。",
+          "Aᵏ 的 (2,1) 元为 k(−1)ᵏ⁻¹/2，除以 k+2 后不趋零。",
+          "具体地，第 (2,1) 元的绝对值为 k/[2(k+2)]，趋于 1/2。级数收敛必须通项趋零，故即使对角元上的交错级数收敛，整个矩阵级数依旧发散。"
         ],
         "sec": "解答题",
         "label": "二",
@@ -4912,9 +5354,12 @@ const matrixPapers = [
         "a": "表示矩阵为列 (−2,1,−2,4)ᵀ 乘行 (1,1,1,2)，核为全部零迹矩阵。",
         "steps": [
           "迹满足线性，因此 f 线性。",
+          "令 M=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>3</span><span>2</span><span>4</span></span>。逐式有 f(sX+tY)=[s tr X+t tr Y]M=sf(X)+tf(Y)。求 M 在给定基下的坐标 c，则 c₄=4，c₃+c₄=2，c₂+c₃+c₄=3，c₁+c₂+c₃+c₄=1。",
           "把固定矩阵从右下到左上逐项作差得到坐标 (−2,1,−2,4)ᵀ。",
           "各基的迹给出各列的倍数。",
-          "固定矩阵非零，故核为 tr X=0 的三维空间。"
+          "固定矩阵非零，故核为 tr X=0 的三维空间。",
+          "故所求表示矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>−2</span><span>−2</span><span>−2</span><span>−4</span><span>1</span><span>1</span><span>1</span><span>2</span><span>−2</span><span>−2</span><span>−2</span><span>−4</span><span>4</span><span>4</span><span>4</span><span>8</span></span>，秩为 1。",
+          "由 tr X=0 得 X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>s</span><span>t</span><span>u</span><span>−s</span></span>，其中 s,t,u 独立任取。故核的一组基为 E₁₁−E₂₂、E₁₂、E₂₁，维数为 3。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -4932,10 +5377,14 @@ const matrixPapers = [
         "a": "① 若 A=PJQ，J 为矩形标准形，则 X=Q⁻¹<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>I</span><span>U</span><span>V</span><span>VU</span></span> P⁻¹，U,V 任意相容实块。② 存在。",
         "steps": [
           "取可逆 P,Q 使 J 仅左上 r 阶块为 I。",
+          "将两式左右分别消去 P、Q，得 JYJ=J、YJY=Y。设 Y=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>S</span><span>U</span><span>V</span><span>W</span></span>。由 JYJ 的左上块为 S，知 S=Iᵣ。",
+          "代入得 YJY=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>I</span><span>U</span><span>V</span><span>VU</span></span>，所以 W=VU，U、V 没有其他约束。反代 X=Q⁻¹YP⁻¹ 后两式同时成立，故没有漏解。",
           "令 Y=QXP，JYJ=J 固定左上块，YJY=Y 固定右下块为 VU。",
           "第二问中 A 有 n 个互异实根 1,…,n，可实对角化。",
           "标量多项式 1+x+…+x²⁰²³ 在非负半轴连续增至无穷。",
-          "逐个取原像后沿同一基还原 X。"
+          "逐个取原像后沿同一基还原 X。",
+          "具体写成 A=S diag(1,…,n) S⁻¹。设 g(x)=1+x+⋯+x²⁰²³，g(0)=1 且 g(x) 在 [0,+∞) 严格递增并趋于无穷，所以能对每个 j 找到 tⱼ≥0 使 g(tⱼ)=j。",
+          "取 X=S diag(t₁,…,tₙ) S⁻¹。逐次乘方时中间的 S⁻¹S 消去，故 g(X)=S diag(g(t₁),…,g(tₙ)) S⁻¹=A。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -4952,10 +5401,15 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>-6</span><span>1</span><span>0</span><span>-3</span><span>1</span><span>1</span><span>-4</span></span>。求 J、使 P⁻¹AP=Jᵀ 的 P，及 √(sin A)。",
         "a": "J=diag(J₂(−1),−1)，P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>-1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span></span>。令 c=i√(sin 1)，一种复平方根为 cI+cos 1 (A+I)/(2c)。",
         "steps": [
+          "把唯一可能的特征值 -1 从对角线上减去。N=A+I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>−6</span><span>1</span><span>1</span><span>−3</span><span>1</span><span>1</span><span>−3</span></span>。可写成列向量 u=(2,1,1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>−3</span></span> 的乘积。",
+          "vᵀu=(1)×(2)+(1)×(1)+(−3)×(1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "N=A+I 秩为 1 且 N²=0，因此有一个二阶和一个一阶块。",
           "P 的列满足 Np₁=p₂，Np₂=Np₃=0。",
+          "构造转置 Jordan 形要令第一列经 N 作用后等于第二列。取 p₁=e₁，p₂=Np₁=(2,1,1)ᵀ，再解 2x+2y−6z=0，取与 p₂ 独立的 p₃=(−1,1,0)ᵀ。",
+          "于是 P=(p₁,p₂,p₃) 的行列式为 −1。由 AP=PJᵀ，得到 P⁻¹AP=Jᵀ。",
           "sin A=−sin 1 I+cos 1 N，设根为 cI+dN，比较系数得 c²=−sin 1，2cd=cos 1。",
-          "原题未指定复平方根分支。"
+          "原题未指定复平方根分支。",
+          "取 d=cos 1/(2c)。验算 (cI+dN)²=c²I+2cdN+d²N²=−sin 1 I+cos 1 N=sin A。这里 sin 1&gt;0，故 c 非零，可作除法。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -5060,6 +5514,8 @@ const matrixPapers = [
         "q": "A 为 n×p，B 为 p×n，则 AB、BA 非零特征根相同。",
         "a": "对",
         "steps": [
+          "构造 <math><mrow><mi>M</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd><mi>t</mi><mi>A</mi></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，两块单位阵阶数分别取 A 的行数、列数。从第二块行减去 B 倍第一块行，得上三角块阵，故 det M=det(I−tBA)。",
+          "从原矩阵的第一块行减去 tA 倍第二块行，得到下三角块阵，故 det M=det(I−tAB)。两次消元都不改变行列式。",
           "由 det(I−tAB)=det(I−tBA)。",
           "取非零特征值的倒数为 t。",
           "两式同根且重数相同，阶数差只影响零根。"
@@ -5081,7 +5537,8 @@ const matrixPapers = [
         "steps": [
           "逆向映射要交换两个块的位置。",
           "正确的右上块为 A₂⁺，左下为 A₁⁺。",
-          "取 A₁=1,A₂=2 即可验算。"
+          "取 A₁=1,A₂=2 即可验算。",
+          "此时 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>2</span><span>0</span></span> 可逆，A⁺=A⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1/2</span><span>1</span><span>0</span></span>。若照题给顺序放置，得到 X=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>1/2</span><span>0</span></span>，则 AX=diag(1/2,2)≠I。"
         ],
         "sec": "一 判断题",
         "label": "6",
@@ -5100,7 +5557,8 @@ const matrixPapers = [
         "steps": [
           "两个 Gram 阵均可逆。",
           "前式给左逆，后式给右逆。",
-          "另一方向相乘均为正交投影，符合四个条件。"
+          "另一方向相乘均为正交投影，符合四个条件。",
+          "以 B 为例，x≠0 时 xᴴBᴴBx=<span class=\"pnorm\">‖Bx‖<sub>2</sub></span>²&gt;0。令 L=(BᴴB)⁻¹Bᴴ，则 LB=I、BL=B(BᴴB)⁻¹Bᴴ 自伴，BLB=B、LBL=L。故 L=B⁺。对 Cᴴ 使用同一结论再取共轭转置，得 C⁺=Cᴴ(CCᴴ)⁻¹。"
         ],
         "sec": "一 判断题",
         "label": "7",
@@ -5138,7 +5596,8 @@ const matrixPapers = [
         "steps": [
           "Q 列满秩，R 行满秩。",
           "因此可用满秩分解逆序公式。",
-          "Q⁺=Qᴴ、R⁺=R⁻¹。"
+          "Q⁺=Qᴴ、R⁺=R⁻¹。",
+          "直接令 X=R⁻¹Qᴴ，则 XA=R⁻¹QᴴQR=I，AX=QRR⁻¹Qᴴ=QQᴴ。二者都自伴，且 AXA=A(XA)=A，XAX=(XA)X=X，故 X=A⁺。"
         ],
         "sec": "一 判断题",
         "label": "9",
@@ -5233,7 +5692,9 @@ const matrixPapers = [
         "steps": [
           "分块取共轭转置得第一式。",
           "令 X=A⁺⊗B⁺。",
-          "按混合乘法公式逐因子验证四个 Penrose 方程。"
+          "按混合乘法公式逐因子验证四个 Penrose 方程。",
+          "令 M=A⊗B，X=A⁺⊗B⁺。由混合乘法法则，MX=(AA⁺)⊗(BB⁺)，XM=(A⁺A)⊗(B⁺B)。各因子均自伴，故 (MX)ᴴ=MX，(XM)ᴴ=XM。",
+          "另两式为 MXM=(AA⁺A)⊗(BB⁺B)=M，XMX=(A⁺AA⁺)⊗(B⁺BB⁺)=X。由四个 Penrose 方程的唯一性，M⁺=X。"
         ],
         "review": 2,
         "sec": "一 判断题",
@@ -5310,7 +5771,8 @@ const matrixPapers = [
         "steps": [
           "先取单位特征向量，扩成正交基。",
           "在此基下第一列对角线以下全为零。",
-          "对右下块重复构造，归纳得证。"
+          "对右下块重复构造，归纳得证。",
+          "归纳步骤中若 U 第一列为 q，Aq=λq，则 UᴴAU=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>λ</span><span>b</span><span>0</span><span>C</span></span>。取 W 使 WᴴCW 上三角，令 P=U diag(1,W)。此时 PᴴAP=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>λ</span><span>bW</span><span>0</span><span>WᴴCW</span></span> 仍是上三角阵，且 P 酉。一阶时结论显然。"
         ],
         "sec": "一 判断题",
         "label": "18",
@@ -5367,7 +5829,9 @@ const matrixPapers = [
         "steps": [
           "A 的特征式为 (λ−1)(λ−4)。",
           "B 的根为 a,b。",
-          "两组根两两相乘，计入重数。"
+          "两组根两两相乘，计入重数。",
+          "det(λI−A)=(λ−3)(λ−2)−2=(λ−1)(λ−4)。取可逆 P 使 P⁻¹AP=diag(1,4)。",
+          "以 P⊗I 作相似变换，A⊗B 化为 diag(B,4B)。两个块均为上三角，故四个根依次为 a,b,4a,4b。"
         ],
         "review": 2,
         "sec": "二 化简与计算",
@@ -5385,9 +5849,9 @@ const matrixPapers = [
         "q": "若 A²=A，化简 exp(tA)。",
         "a": "I+(eᵗ−1)A",
         "steps": [
-          "所有正整数次幂都是 A。",
-          "常数项保留 I。",
-          "其余各项的系数相加为 eᵗ−1。"
+          "由 A²=A，若 Aᵏ=A，则 Aᵏ⁺¹=A²=A。归纳得 k≥1 时 Aᵏ=A。",
+          "代入定义 exp(tA)=I+tA+t²A²/2!+⋯，保留常数项 I，其余项合并为 (t+t²/2!+⋯)A。",
+          "括号内的级数等于 eᵗ−1，所以 exp(tA)=I+(eᵗ−1)A。在 t=0 时得到 I，符合初值。"
         ],
         "sec": "二 化简与计算",
         "label": "2",
@@ -5404,9 +5868,9 @@ const matrixPapers = [
         "q": "若 A=QR 且 QᴴQ=I，求 QᴴA。",
         "a": "R",
         "steps": [
-          "将 A 代入。",
-          "结合律得 (QᴴQ)R。",
-          "代入单位阵即可。"
+          "将 A=QR 的两边同左乘 Qᴴ，得到 QᴴA=Qᴴ(QR)。",
+          "利用结合律 Qᴴ(QR)=(QᴴQ)R。此处恰好出现已知的列正交条件。",
+          "代入 QᴴQ=I，得 QᴴA=IR=R。即使 Q 是长方形也成立。"
         ],
         "sec": "二 化简与计算",
         "label": "3",
@@ -5423,9 +5887,10 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2i</span><span>i</span><span>1</span></span> 的 QR 分解。",
         "a": "Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2，R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。",
         "steps": [
-          "首列单位化得到 q₁。",
-          "q₁ᴴa₂=i/√2，减投影得 (3i,3)ᵀ/2。",
-          "其长度为 3/√2，单位化得到 q₂。"
+          "两列 a₁=(1,i)ᵀ，a₂=(2i,1)ᵀ。首列模长 √2，得 q₁=(1,i)ᵀ/√2。复数内积必须对 q₁ 取共轭转置。",
+          "投影系数 r₁₂=q₁ᴴa₂=(2i−i)/√2=i/√2。减去投影后 v₂=(2i,1)ᵀ−(i,−1)ᵀ/2=(3i,3)ᵀ/2。",
+          "r₂₂=<span class=\"pnorm\">‖v₂‖<sub>2</sub></span>=√(9/4+9/4)=3/√2。单位化得 q₂=(i,1)ᵀ/√2，且 q₁ᴴq₂=(i−i)/2=0。",
+          "把两列和投影系数分别排成 Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2、R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。相乘得 QR=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>4i</span><span>2i</span><span>2</span></span> /2=A，符合要求。"
         ],
         "sec": "二 化简与计算",
         "label": "4",
@@ -5442,9 +5907,11 @@ const matrixPapers = [
         "q": "A 的对角元为 2,4,6,9，除 a₁₂=1/2 外，其余非对角元为 1/4。估计谱半径，证 det A≥(13/4)(21/4)(33/4)，判断能否对角化。",
         "a": "按原图首行后两项为 1/4，首行半径 1。33/4≤ρ(A)≤39/4，可对角化。",
         "steps": [
-          "原图首行是 (2,1/2,1/4,1/4)，其余行半径均为 3/4。",
-          "各盘互不相交，每盘一实根，故可对角化。",
-          "四根下界分别为 1,13/4,21/4,33/4，乘起来即证。"
+          "对角元为 2、4、6、9。首行半径 1/2+1/4+1/4=1，其余三行半径都是 3/4。",
+          "相邻圆心距为 2、2、3，分别大于 7/4、3/2、3/2。四盘两两分离，每盘一根。实矩阵的非实根成共轭对，会同时落在同一个盘中，所以这里四根都是实数。<figure class=\"discs\"><figcaption>四个正实根 · 最右一盘给出谱半径的界</figcaption><svg viewBox=\"0 0 610 223\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 1。D₂　4，半径 0.75。D₃　6，半径 0.75。D₄　9，半径 0.75\"><rect width=\"610\" height=\"223\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V198\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M95.31 17 V198\" stroke=\"#dae6eb\"/><text x=\"95.31\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M147.62 17 V198\" stroke=\"#dae6eb\"/><text x=\"147.62\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M199.92 17 V198\" stroke=\"#dae6eb\"/><text x=\"199.92\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M252.23 17 V198\" stroke=\"#dae6eb\"/><text x=\"252.23\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M304.54 17 V198\" stroke=\"#dae6eb\"/><text x=\"304.54\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">5</text><path d=\"M356.85 17 V198\" stroke=\"#dae6eb\"/><text x=\"356.85\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M409.15 17 V198\" stroke=\"#dae6eb\"/><text x=\"409.15\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">7</text><path d=\"M461.46 17 V198\" stroke=\"#dae6eb\"/><text x=\"461.46\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M513.77 17 V198\" stroke=\"#dae6eb\"/><text x=\"513.77\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M566.08 17 V198\" stroke=\"#dae6eb\"/><text x=\"566.08\" y=\"217\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">10</text><path d=\"M32 163.81 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"169.81\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 111.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"117.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 59.19 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"65.19\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M31 111.5 H589 l-9 -4 m9 4 l-9 4 M43.0 198 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"101.5\">Re</text><text x=\"52.0\" y=\"22\">Im</text></g><circle cx=\"147.62\" cy=\"111.5\" r=\"52.31\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"147.62\" cy=\"111.5\" r=\"4\" fill=\"#006d66\"/><text x=\"147.62\" y=\"47.19\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"252.23\" cy=\"111.5\" r=\"39.23\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"252.23\" cy=\"111.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"252.23\" y=\"60.27000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"356.85\" cy=\"111.5\" r=\"39.23\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"356.85\" cy=\"111.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"356.85\" y=\"60.27000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"513.77\" cy=\"111.5\" r=\"39.23\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"513.77\" cy=\"111.5\" r=\"4\" fill=\"#814298\"/><text x=\"513.77\" y=\"60.27000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M137.65 105.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M246.54 105.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M352.03 105.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M510.24 105.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 1</span><span style=\"color:#365ec0\">D₂　4，半径 0.75</span><span style=\"color:#a44c10\">D₃　6，半径 0.75</span><span style=\"color:#814298\">D₄　9，半径 0.75</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1.924，4.006，6.023，9.047。这些近似值仅用于核对图形。</p></details></figure>",
+          "将圆盘投影到实轴。依次得到 [1,3]、[13/4,19/4]、[21/4,27/4]、[33/4,39/4]，每段各含一个正根。",
+          "全部根为正，谱半径就是最右边的根，所以 33/4≤ρ(A)≤39/4。行列式等于四根之积，各因子均为正，逐个取下界得 det A≥1·(13/4)(21/4)(33/4)。",
+          "四个特征值互异，对应的特征向量线性无关，可取为一组基，所以 A 可对角化。"
         ],
         "sec": "三 估计",
         "label": "1",
@@ -5453,17 +5920,24 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "先把每个根限制在互不相交的正实区间，再由最大根和根的乘积得到谱半径、行列式的界。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "秩一最小二乘",
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>4</span><span>2</span><span>2</span><span>4</span><span>1</span><span>1</span><span>2</span></span>，β=(1,1,2)ᵀ，求最优解。",
         "a": "(1,1,2)ᵀ/9",
         "steps": [
-          "A=uvᵀ，u=(2,2,1)ᵀ，v=β。",
-          "右侧不与 u 平行，无精确解。",
-          "A⁺β=v(uᵀβ)/(9×6)=v/9。"
+          "以下将右端向量 β 记为 b。先对系数矩阵作初等行变换。R₁ ← R₁/(2)，R₂ ← R₂ − 2R₁，R₃ ← R₃ − R₁。行最简形为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，主元在第 1 列，所以 rank A=1。",
+          "选原矩阵主元列得到 F=(2,2,1)ᵀ。行最简形的非零行构成 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>2</span></span>。G 的各列给出原列在 F 下的坐标，故 A=FG，且 F 列满秩、G 行满秩。",
+          "写成 A=uvᵀ，u=(2,2,1)ᵀ，v=(1,1,2)ᵀ。uᵀu=9，vᵀv=6，uᵀb=6。所以 A⁺=vuᵀ/(9×6)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>1</span><span>2</span><span>2</span><span>1</span><span>4</span><span>4</span><span>2</span></span>/54。",
+          "先将 b 投影到列空间。y=F⁺b=2/3，Fy=(4/3,4/3,2/3)ᵀ。它与 b=(1,1,2)ᵀ 不同，故原方程不相容。",
+          "最小二乘解满足正规方程 AᵀAx=Aᵀb，即 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>9</span><span>9</span><span>18</span><span>9</span><span>9</span><span>18</span><span>18</span><span>18</span><span>36</span></span> x=(6,6,12)ᵀ。这等价于要求 Ax=Fy，也就是 Gx=y。",
+          "求解 Gx=y 时令 x=Gᵀw，这样 x 与 N(G) 正交。代入得 GGᵀw=y，解得 w=1/9。于是 x₀=Gᵀw=A⁺b=(1/9,1/9,2/9)ᵀ。",
+          "验算 Ax₀=(4/3,4/3,2/3)ᵀ。残差 b−Ax₀=(−1/3,−1/3,4/3)ᵀ，左乘 Aᵀ 得零，确为最小二乘解。任意其他解都可写成 x₀+h，其中 h∈N(A)=N(G)。于是 <span class=\"pnorm\">‖x₀+h‖<sub>2</sub></span>²=<span class=\"pnorm\">‖x₀‖<sub>2</sub></span>²+<span class=\"pnorm\">‖h‖<sub>2</sub></span>²，故仅 h=0 时范数最小。"
         ],
         "sec": "四 计算",
         "label": "1",
@@ -5482,7 +5956,8 @@ const matrixPapers = [
         "steps": [
           "相乘得到 A²=A。",
           "归纳得到 Aᵏ=A，k≥1。",
-          "指数展开常数项以外合并得结果。"
+          "指数展开常数项以外合并得结果。",
+          "具体计算 A²=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4−2</span><span>4−2</span><span>−2+1</span><span>−2+1</span></span>=A。于是 exp(tA)=I+(t+t²/2!+⋯)A=I+(eᵗ−1)A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2eᵗ−1</span><span>2eᵗ−2</span><span>1−eᵗ</span><span>2−eᵗ</span></span>。"
         ],
         "sec": "四 计算",
         "label": "2",
@@ -5499,9 +5974,10 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>13</span><span>12</span><span>12</span><span>13</span></span>，求 Hermite 矩阵 B 使 B²=A。",
         "a": "一种取法 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>2</span><span>2</span><span>3</span></span>。",
         "steps": [
-          "对角和反对角方向根为 25、1。",
-          "取正根 5、1 后按两投影还原。",
-          "直接平方核对对角为 13，非对角为 12。"
+          "A(1,1)ᵀ=25(1,1)ᵀ，A(1,−1)ᵀ=(1,−1)ᵀ。归一化得正交阵 Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>−1</span></span>/√2，所以 A=Q diag(25,1)Qᵀ。",
+          "令 B=Q diag(s,t)Qᵀ，则 B²=Q diag(s²,t²)Qᵀ。取 s=5，t=1 就有 B²=A。",
+          "乘开得 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>s+t</span><span>s−t</span><span>s−t</span><span>s+t</span></span>/2=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>2</span><span>2</span><span>3</span></span>。它是实对称阵，且平方的主对角元为 9+4=13，非对角元为 6+6=12。",
+          "若求全部 Hermite 解，B 与 B²=A 交换，故保持 A 的两个一维特征空间，只能在这组基下取 s=±5、t=±1。四种选择都成立。"
         ],
         "sec": "五 计算",
         "label": "1",
@@ -5518,9 +5994,14 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>2</span><span>-1</span></span>，求奇异值及奇异值分解。",
         "a": "U=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>-1</span></span> /√2，Σ=diag(2√2,√2)，V=I。",
         "steps": [
-          "两列正交。",
-          "两列长度分别为 2√2 和 √2。",
-          "按原顺序单位化得到左奇异向量。"
+          "A 是 2×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>8</span><span>0</span><span>0</span><span>2</span></span>。它的迹为 10，行列式为 16。",
+          "因此 det(λI−AᴴA)=λ²−10λ+16。解二次方程得 λ₁=8、λ₂=2。取非负平方根，σ₁=2√2、σ₂=√2，正奇异值共 2 个。",
+          "当 λ=8 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>0</span><span>−6</span></span> z=0，可取 z=(1,0)ᵀ。模长为 1，故 v₁=(1,0)ᵀ/1。",
+          "当 λ=2 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>0</span><span>0</span><span>0</span></span> z=0，可取 z=(0,1)ᵀ。模长为 1，故 v₂=(0,1)ᵀ/1。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(2,2)ᵀ，再除以 2√2 得 (1,1)ᵀ/√2。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(1,−1)ᵀ，再除以 √2 得 (1,−1)ᵀ/√2。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2√2</span><span>0</span><span>0</span><span>√2</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "五 计算",
         "label": "2",
@@ -5540,7 +6021,8 @@ const matrixPapers = [
           "令 H=−iA，则 Hᴴ=iAᵀ=−iA。",
           "A=iH 的根都为实数乘 i。",
           "非零根成共轭对 ±it，给行列式因子 1+t²，零根贡献 1。",
-          "故行列式本身就不小于 1。"
+          "故行列式本身就不小于 1。",
+          "写非零根为 ±itⱼ（按重数列出，tⱼ&gt;0）。则 det(I+A)=∏ⱼ(1+itⱼ)(1−itⱼ)=∏ⱼ(1+tⱼ²)≥1。因此绝对值不等式也成立，等号只在所有特征值都为零时成立。因 H 可酉对角化，这等价于 A=0。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -5559,7 +6041,9 @@ const matrixPapers = [
         "steps": [
           "奇异时左侧为零。",
           "否则 QR 分解有 ｜det Q｜=1，故左侧为 ∏｜rⱼⱼ｜。",
-          "每个对角元模不超过所对应 R 列的模长，酉变换保持列长，逐项相乘即可。"
+          "每个对角元模不超过所对应 R 列的模长，酉变换保持列长，逐项相乘即可。",
+          "具体地，αⱼ=∑ᵢ₌₁ʲ rᵢⱼqᵢ。由正交性 <span class=\"pnorm\">‖αⱼ‖<sub>2</sub></span>²=∑ᵢ₌₁ʲ ∣rᵢⱼ∣²≥∣rⱼⱼ∣²。故 ∣det A∣=∏ⱼ∣rⱼⱼ∣≤∏ⱼ<span class=\"pnorm\">‖αⱼ‖<sub>2</sub></span>。",
+          "非奇异时各因子均正，等号要求每列主对角线上方的元素全为零，即 R 对角，等价于各列两两正交。奇异时若有零列，两边也都为零。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -5663,7 +6147,8 @@ const matrixPapers = [
         "steps": [
           "两个 Gram 阵均可逆。",
           "前式给左逆，后式给右逆。",
-          "另一方向相乘均为正交投影，符合四个条件。"
+          "另一方向相乘均为正交投影，符合四个条件。",
+          "以 B 为例，x≠0 时 xᴴBᴴBx=<span class=\"pnorm\">‖Bx‖<sub>2</sub></span>²&gt;0。令 L=(BᴴB)⁻¹Bᴴ，则 LB=I、BL=B(BᴴB)⁻¹Bᴴ 自伴，BLB=B、LBL=L。故 L=B⁺。对 Cᴴ 使用同一结论再取共轭转置，得 C⁺=Cᴴ(CCᴴ)⁻¹。"
         ],
         "sec": "一 判断题",
         "label": "5",
@@ -5720,7 +6205,8 @@ const matrixPapers = [
         "steps": [
           "酉相似化为上三角矩阵。",
           "F 范数不变，其平方包含全部对角元的模平方和。",
-          "其余项非负，得到不等式。"
+          "其余项非负，得到不等式。",
+          "设 T=UᴴAU，则 tr(TᴴT)=tr(UᴴAᴴAU)=tr(AᴴA)。左边为 ∑ᵢ∣λᵢ∣²+∑ᵢ&lt;ⱼ∣tᵢⱼ∣²，右边是全部 aᵢⱼ 的模平方和。舍去左边第二项即得结论。"
         ],
         "sec": "一 判断题",
         "label": "8",
@@ -5834,7 +6320,9 @@ const matrixPapers = [
         "steps": [
           "分块取共轭转置得第一式。",
           "令 X=A⁺⊗B⁺。",
-          "按混合乘法公式逐因子验证四个 Penrose 方程。"
+          "按混合乘法公式逐因子验证四个 Penrose 方程。",
+          "令 M=A⊗B，X=A⁺⊗B⁺。由混合乘法法则，MX=(AA⁺)⊗(BB⁺)，XM=(A⁺A)⊗(B⁺B)。各因子均自伴，故 (MX)ᴴ=MX，(XM)ᴴ=XM。",
+          "另两式为 MXM=(AA⁺A)⊗(BB⁺B)=M，XMX=(A⁺AA⁺)⊗(B⁺BB⁺)=X。由四个 Penrose 方程的唯一性，M⁺=X。"
         ],
         "review": 2,
         "sec": "一 判断题",
@@ -5871,6 +6359,8 @@ const matrixPapers = [
         "q": "A 为 n×p，B 为 p×n，则 AB、BA 非零根相同且 tr(AB)=tr(BA)。",
         "a": "对",
         "steps": [
+          "构造 <math><mrow><mi>M</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>I</mi></mtd><mtd><mi>t</mi><mi>A</mi></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mi>I</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math>，两块单位阵阶数分别取 A 的行数、列数。从第二块行减去 B 倍第一块行，得上三角块阵，故 det M=det(I−tBA)。",
+          "从原矩阵的第一块行减去 tA 倍第二块行，得到下三角块阵，故 det M=det(I−tAB)。两次消元都不改变行列式。",
           "分块消元可证 det(I−tAB)=det(I−tBA)。",
           "比较非零根即可。",
           "两迹均为 ∑ᵢⱼ aᵢⱼbⱼᵢ。"
@@ -5967,9 +6457,9 @@ const matrixPapers = [
         "q": "A=QR，QᴴQ=I，化简 R−QᴴA。",
         "a": "0",
         "steps": [
-          "先代入 A。",
-          "QᴴQR=R。",
-          "两项相减为零。"
+          "将 A=QR 代入原式得 R−Qᴴ(QR)。",
+          "结合律给出 Qᴴ(QR)=(QᴴQ)R=IR=R。",
+          "所以 R−QᴴA=R−R=0，所得零矩阵与 R 同型。"
         ],
         "sec": "二 化简与计算",
         "label": "1",
@@ -5986,9 +6476,9 @@ const matrixPapers = [
         "q": "A²=A，化简 exp A。",
         "a": "I+(e−1)A",
         "steps": [
-          "正整数次幂均为 A。",
-          "指数常数项为 I。",
-          "正次项系数和为 e−1。"
+          "从 A²=A 出发，左右乘 A 仍得 A³=A²=A。归纳知 k≥1 时 Aᵏ=A。",
+          "展开 exp A=I+A+A²/2!+A³/3!+⋯=I+(1+1/2!+1/3!+⋯)A。",
+          "系数和等于 e 扣掉常数项 1，故 exp A=I+(e−1)A。"
         ],
         "sec": "二 化简与计算",
         "label": "2",
@@ -6005,9 +6495,9 @@ const matrixPapers = [
         "q": "c 是非零复数，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>c</span><span>c</span><span>0</span></span>。求谱半径以及从 k=0 起 ∑Aᵏ 收敛的条件。",
         "a": "ρ(A)=｜c｜，0&lt;｜c｜&lt;1",
         "steps": [
-          "特征式为 λ²−c²。",
-          "取 ±c 的最大模。",
-          "几何级数收敛等价于谱半径小于 1。"
+          "展开 det(λI−A)=λ²−(−c)(−c)=(λ−c)(λ+c)，所以特征值为 c、−c，谱半径为 ∣c∣。",
+          "直接平方得 A²=c²I。故 A²ᵏ=c²ᵏI，A²ᵏ⁺¹=c²ᵏA。若 ∣c∣≥1，偶数项不趋零，级数发散。",
+          "若 ∣c∣&lt;1，偶数项与奇数项分别是公比 c² 的收敛几何级数，和为 (I+A)/(1−c²)。结合 c≠0，收敛条件为 0&lt;∣c∣&lt;1。"
         ],
         "sec": "二 化简与计算",
         "label": "3",
@@ -6024,9 +6514,9 @@ const matrixPapers = [
         "q": "已知 (A−I)²=0，求 exp(t(A−I)) 及 exp(tA)。",
         "a": "I+t(A−I)，eᵗ[I+t(A−I)]",
         "steps": [
-          "令 N=A−I，N²=0。",
-          "指数只保留前两项。",
-          "A=I+N 且两项交换，乘 eᵗ 即可。"
+          "记 N=A−I，由 N²=0 得 Nᵏ=0（k≥2）。",
+          "按定义 exp(tN)=I+tN+t²N²/2!+⋯=I+tN，故 exp(t(A−I))=I+t(A−I)。",
+          "由 A=I+N 且 IN=NI，可拆开矩阵指数。exp(tA)=exp(tI)exp(tN)=eᵗ[I+t(A−I)]。"
         ],
         "sec": "二 化简与计算",
         "label": "4",
@@ -6043,9 +6533,13 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>-1</span><span>1</span><span>1</span></span>，求 (A−2I)²、exp(t(A−2I)) 和 exp(tA)。",
         "a": "0，I+t(A−2I)，e²ᵗ[I+t(A−2I)]",
         "steps": [
+          "把唯一可能的特征值 2 从对角线上减去。N=A−2I=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span><span>1</span><span>−1</span></span>。可写成列向量 u=(1,1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>−1</span></span> 的乘积。",
+          "vᵀu=(1)×(1)+(−1)×(1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "N=A−2I 的两行均为 (1,−1)。",
           "直接计算 N²=0。",
-          "将 A 分成数量阵与 N，分别取指数再相乘。"
+          "将 A 分成数量阵与 N，分别取指数再相乘。",
+          "具体展开 exp(tN)=I+tN+t²N²/2!+⋯=I+tN。故 exp(tA)=e²ᵗ<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>t + 1</span><span>−t</span><span>t</span><span>1 − t</span></span>。",
+          "代入 t=0 得单位阵，求导得 Φ′(t)=e²ᵗ[2(I+tN)+N]，利用 N²=0 可知右边就是 AΦ(t)。"
         ],
         "sec": "二 化简与计算",
         "label": "5",
@@ -6062,9 +6556,15 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>-4</span><span>2</span><span>1</span></span>，求正 SVD 和完整 SVD。",
         "a": "V 为交换两列的置换阵，Σ 正对角元为 3√2、3。U 列为 (1,−4,1)ᵀ/(3√2)、(2,1,2)ᵀ/3、(1,0,−1)ᵀ/√2。",
         "steps": [
-          "两列正交，长度为 3、3√2。",
-          "降序排列，右向量按 e₂,e₁ 选取。",
-          "保留前两个左向量是正 SVD，补最后一列和 Σ 的零行即完整 SVD。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>9</span><span>0</span><span>0</span><span>18</span></span>。它的迹为 27，行列式为 162。",
+          "因此 det(λI−AᴴA)=λ²−27λ+162。解二次方程得 λ₁=18、λ₂=9。取非负平方根，σ₁=3√2、σ₂=3，正奇异值共 2 个。",
+          "当 λ=18 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−9</span><span>0</span><span>0</span><span>0</span></span> z=0，可取 z=(0,1)ᵀ。模长为 1，故 v₁=(0,1)ᵀ/1。",
+          "当 λ=9 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>0</span><span>9</span></span> z=0，可取 z=(1,0)ᵀ。模长为 1，故 v₂=(1,0)ᵀ/1。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(1,−4,1)ᵀ，再除以 3√2 得 (1,−4,1)ᵀ/3√2。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(2,1,2)ᵀ，再除以 3 得 (2/3,1/3,2/3)ᵀ。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (−1,0,1)ᵀ/√2。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3√2</span><span>0</span><span>0</span><span>3</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。"
         ],
         "sec": "二 分解计算",
         "label": "1",
@@ -6081,9 +6581,10 @@ const matrixPapers = [
         "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2i</span><span>i</span><span>1</span></span> 的 QR 分解。",
         "a": "Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2，R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。",
         "steps": [
-          "首列单位化得到 q₁。",
-          "q₁ᴴa₂=i/√2，减投影得 (3i,3)ᵀ/2。",
-          "其长度为 3/√2，单位化得到 q₂。"
+          "两列 a₁=(1,i)ᵀ，a₂=(2i,1)ᵀ。首列模长 √2，得 q₁=(1,i)ᵀ/√2。复数内积必须对 q₁ 取共轭转置。",
+          "投影系数 r₁₂=q₁ᴴa₂=(2i−i)/√2=i/√2。减去投影后 v₂=(2i,1)ᵀ−(i,−1)ᵀ/2=(3i,3)ᵀ/2。",
+          "r₂₂=<span class=\"pnorm\">‖v₂‖<sub>2</sub></span>=√(9/4+9/4)=3/√2。单位化得 q₂=(i,1)ᵀ/√2，且 q₁ᴴq₂=(i−i)/2=0。",
+          "把两列和投影系数分别排成 Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2、R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。相乘得 QR=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>4i</span><span>2i</span><span>2</span></span> /2=A，符合要求。"
         ],
         "sec": "二 分解计算",
         "label": "2",
@@ -6100,9 +6601,9 @@ const matrixPapers = [
         "q": "exp(tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos3t</span><span>-sin3t</span><span>sin3t</span><span>cos3t</span></span>，求 exp(−tA)、零点导数和 A。",
         "a": "将 t 换为 −t。零点导数和 A 均为 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-3</span><span>3</span><span>0</span></span>。",
         "steps": [
-          "余弦是偶函数，正弦是奇函数。",
-          "逐元素求导后代 t=0。",
-          "利用 exp(tA) 在零点的导数等于 A。"
+          "将 t 替换为 −t。由正弦奇、余弦偶，exp(−tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos 3t</span><span>sin 3t</span><span>−sin 3t</span><span>cos 3t</span></span>。",
+          "逐元素求导，得 d exp(tA)/dt=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−3sin 3t</span><span>−3cos 3t</span><span>3cos 3t</span><span>−3sin 3t</span></span>。",
+          "代入 t=0 得 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>−3</span><span>3</span><span>0</span></span>。又 d exp(tA)/dt=A exp(tA)，在零点等于 AI=A。故 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>−3</span><span>3</span><span>0</span></span>。"
         ],
         "sec": "三 计算题",
         "label": "1",
@@ -6122,9 +6623,9 @@ const matrixPapers = [
         "q": "求 x′=Ax，x(0)=(1,1)ᵀ，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-3</span><span>3</span><span>0</span></span>。",
         "a": "(cos 3t−sin 3t,sin 3t+cos 3t)ᵀ",
         "steps": [
-          "A²=−9I。",
-          "故 exp(tA)=cos 3t I+sin 3t A/3。",
-          "右乘初值。"
+          "矩阵平方为 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−9</span><span>0</span><span>0</span><span>−9</span></span>=−9I，故 A²ᵏ=(−9)ᵏI，A²ᵏ⁺¹=(−9)ᵏA。",
+          "在 exp(tA) 中分别合并偶次和奇次项，得 cos(3t)I+sin(3t)A/3=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos 3t</span><span>−sin 3t</span><span>sin 3t</span><span>cos 3t</span></span>。",
+          "乘初值得 x(t)=(cos 3t−sin 3t,sin 3t+cos 3t)ᵀ。代 t=0 得 (1,1)ᵀ，且两分量求导分别为 −3x₂、3x₁，满足原系统。"
         ],
         "sec": "三 计算题",
         "label": "2",
@@ -6141,9 +6642,15 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>i</span><span>1</span><span>i</span><span>1</span></span>，求 A⁺、AᴴA 的特征根及 <span class=\"pnorm\">‖A‖<sub>2</sub></span>。",
         "a": "A⁺=Aᴴ/4，根为 4,0，谱范数为 2。",
         "steps": [
-          "两行相同故秩一。",
-          "AᴴA 迹为 4，唯一非零根为 4。",
-          "开方得谱范数，秩一逆用模平方和作分母。"
+          "A 是 2×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−2i</span><span>2i</span><span>2</span></span>。它的迹为 4，行列式为 0。",
+          "因此 det(λI−AᴴA)=λ²−4λ+0。解二次方程得 λ₁=4、λ₂=0。取非负平方根，σ₁=2、σ₂=0，正奇异值共 1 个。",
+          "当 λ=4 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−2</span><span>−2i</span><span>2i</span><span>−2</span></span> z=0，可取 z=(1,i)ᵀ。模长为 √2，故 v₁=(1,i)ᵀ/√2。",
+          "当 λ=0 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−2i</span><span>2i</span><span>2</span></span> z=0，可取 z=(1,−i)ᵀ。模长为 √2，故 v₂=(1,−i)ᵀ/√2。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√2i,√2i)ᵀ，再除以 2 得 (i,i)ᵀ/√2。",
+          "为补齐 2 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (−1,1)ᵀ/√2。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 1 列，得简化分解 A=σ₁u₁v₁ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。",
+          "故 <span class=\"pnorm\">‖A‖<sub>2</sub></span>=σ₁=2。把 Σ 中非零元 2 取倒数并转置得 Σ⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span></span>/2，所以 A⁺=VΣ⁺Uᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−i</span><span>−i</span><span>1</span><span>1</span></span>/4。"
         ],
         "sec": "三 计算题",
         "label": "3",
@@ -6160,9 +6667,10 @@ const matrixPapers = [
         "q": "用盖尔圆盘定理估计 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>2</span><span>1/9</span><span>1/9</span><span>1/9</span><span>1/9</span><span>4</span><span>1/9</span><span>1/9</span><span>1/4</span><span>1/16</span><span>6</span><span>1/16</span><span>1/10</span><span>1/10</span><span>1/10</span><span>8</span></span> 的谱半径范围。",
         "a": "7.7≤ρ(A)≤8.3",
         "steps": [
-          "第三行的非对角元模之和为 1/4+1/16+1/16=3/8，四盘半径依次为 1/3、1/3、3/8、3/10。",
-          "各盘分离且每盘一实根。",
-          "最后一盘的根最大，给出上下界。"
+          "圆心依次为 2、4、6、8。前两行半径均为 3×1/9=1/3。第三行为 1/4+1/16+1/16=3/8，第四行为 3/10。",
+          "任意两个圆心至少相距 2，半径之和不超过 3/4。四盘互不相交，由隔离定理可知各含一个特征值。<figure class=\"discs\"><figcaption>第四盘决定谱半径</figcaption><svg viewBox=\"0 0 610 208\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 1/3。D₂　4，半径 1/3。D₃　6，半径 3/8。D₄　8，半径 3/10\"><rect width=\"610\" height=\"208\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V183\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M104.45 17 V183\" stroke=\"#dae6eb\"/><text x=\"104.45\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M165.89 17 V183\" stroke=\"#dae6eb\"/><text x=\"165.89\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M227.34 17 V183\" stroke=\"#dae6eb\"/><text x=\"227.34\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M288.78 17 V183\" stroke=\"#dae6eb\"/><text x=\"288.78\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M350.23 17 V183\" stroke=\"#dae6eb\"/><text x=\"350.23\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">5</text><path d=\"M411.67 17 V183\" stroke=\"#dae6eb\"/><text x=\"411.67\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M473.12 17 V183\" stroke=\"#dae6eb\"/><text x=\"473.12\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">7</text><path d=\"M534.57 17 V183\" stroke=\"#dae6eb\"/><text x=\"534.57\" y=\"202\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M32 165.45 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"171.45\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 104.0 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"110.0\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 42.55 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"48.55\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M31 104.0 H589 l-9 -4 m9 4 l-9 4 M43.0 183 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"94.0\">Re</text><text x=\"52.0\" y=\"22\">Im</text></g><circle cx=\"411.67\" cy=\"104.0\" r=\"23.04\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"411.67\" cy=\"104.0\" r=\"4\" fill=\"#a44c10\"/><text x=\"411.67\" y=\"68.96000000000001\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"165.89\" cy=\"104.0\" r=\"20.48\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"165.89\" cy=\"104.0\" r=\"4\" fill=\"#006d66\"/><text x=\"165.89\" y=\"71.52\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><circle cx=\"288.78\" cy=\"104.0\" r=\"20.48\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"288.78\" cy=\"104.0\" r=\"4\" fill=\"#365ec0\"/><text x=\"288.78\" y=\"71.52\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"534.57\" cy=\"104.0\" r=\"18.43\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"534.57\" cy=\"104.0\" r=\"4\" fill=\"#814298\"/><text x=\"534.57\" y=\"73.57\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><g class=\"eigmarks\"><path d=\"M159.02 98.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M282.71 98.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M406.1 98.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M529.08 98.0l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 1/3</span><span style=\"color:#365ec0\">D₂　4，半径 1/3</span><span style=\"color:#a44c10\">D₃　6，半径 3/8</span><span style=\"color:#814298\">D₄　8，半径 3/10</span></div><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1.986，3.999，6.007，8.008。这些近似值仅用于核对图形。</p></details></figure>",
+          "前三个盘中的根满足 |λ|≤6+3/8=6.375。第四盘恰含一个根 λ₄，满足 |λ₄−8|≤0.3。由三角不等式和反三角不等式得 7.7≤|λ₄|≤8.3。",
+          "因为 7.7>6.375，所以 λ₄ 的模最大。于是 ρ(A)=|λ₄|，即 7.7≤ρ(A)≤8.3。"
         ],
         "sec": "三 计算题",
         "label": "4",
@@ -6171,8 +6679,11 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "除了谱半径上界，还要说明最右侧圆盘确实含根，才有对应的下界。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "正规矩阵与谱阵",
@@ -6182,7 +6693,13 @@ const matrixPapers = [
           "实对称故正规。",
           "由 A²=2I−A 得根 1,−2。",
           "P 为根 −2 的谱阵，另一个是 I−P。",
-          "取倒数或高次幂只改系数。"
+          "取倒数或高次幂只改系数。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=−2 时，P(−2)=(A−(1)I)/(−3)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>−1</span><span>−1</span><span>−1</span><span>1</span><span>1</span><span>−1</span><span>1</span><span>1</span></span>/3。",
+          "λ=1 时，P(1)=(A−(−2)I)/(3)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>−1</span><span>2</span></span>/3。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(−2)P(−2) + (1)P(1)。不同投影相乘为零，同一个投影的正整数次幂保持不变。",
+          "所以 100 次幂展开后所有混合项消失，A¹⁰⁰=(−2)¹⁰⁰P(−2) + (1)¹⁰⁰P(1)。",
+          "将每个非零特征值换成倒数，得 A⁻¹=P(1)−P(−2)/2。与 A 相乘得到 P(1)+P(−2)=I。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -6199,10 +6716,11 @@ const matrixPapers = [
         "q": "X 非零，P=I−2XXᴴ/(XᴴX)。求 Pᴴ−P、P²−I、P⁻¹−P、PX，判断酉性，求 XXᴴ 及 P 的根。取 α=(1,2,2)ᵀ，β=(3,0,0)ᵀ，X=α−β，写出 P 并验证互换。",
         "a": "前三项均零，PX=−X，P 酉。例中 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>2</span><span>2</span><span>1</span><span>-2</span><span>2</span><span>-2</span><span>1</span></span> /3。",
         "steps": [
-          "令 E=XXᴴ/(XᴴX)，E 自伴幂等，故 P 自伴且自逆。",
-          "XXᴴ 在 X 方向根为 ‖X‖²，其余为 0。",
-          "P 相应根为 −1 和 n−1 个 1。",
-          "代入 X=(−2,2,2)ᵀ 得 P，直接乘得 Pα=β，再用 P²=I 得 Pβ=α。"
+          "记 s=XᴴX&gt;0，E=XXᴴ/s。由于 s 为实数，Eᴴ=E。又 E²=X(XᴴX)Xᴴ/s²=E。",
+          "P=I−2E，所以 Pᴴ−P=0，P²−I=−4E+4E²=0。故 P⁻¹=P，P⁻¹−P=0，且 PᴴP=P²=I，P 是酉矩阵。",
+          "XXᴴX=sX，故 PX=X−2X=−X。任取 y⊥X，XXᴴy=0，所以 Py=y。X 方向及其正交补张成全空间，XXᴴ 的特征值为 s 和 n−1 个 0，P 为 −1 和 n−1 个 1。",
+          "代入 X=α−β=(−2,2,2)ᵀ，s=12，XXᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>−4</span><span>−4</span><span>−4</span><span>4</span><span>4</span><span>−4</span><span>4</span><span>4</span></span>。于是 P=I−XXᴴ/6=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>2</span><span>2</span><span>1</span><span>−2</span><span>2</span><span>−2</span><span>1</span></span>/3。",
+          "逐行乘得 Pα=(1+4+4,2+2−4,2−4+2)ᵀ/3=(3,0,0)ᵀ=β。Pβ 为 P 首列的 3 倍，等于 (1,2,2)ᵀ=α。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -6219,9 +6737,10 @@ const matrixPapers = [
         "q": "A=J₃(1)，求 B 使 B¹⁰=A。",
         "a": "令 N=A−I，B=I+N/10−9N²/200。",
         "steps": [
-          "N³=0。",
-          "将 (1+z) 的 1/10 次幂展开到二次，系数 1/10、−9/200。",
-          "代入 N 后高次项全为零，十次方即 I+N。"
+          "取 N=A−I，则 N² 仅第 (1,3) 元为 1，N³=0。设 B=I+aN+bN²，令 X=aN+bN²，则 X²=a²N²，X³=0。",
+          "二项式展开得 B¹⁰=I+10X+45X²=I+10aN+(10b+45a²)N²。",
+          "与 I+N 比较，10a=1，10b+45a²=0。解得 a=1/10，b=−9/200。",
+          "所以可取 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1/10</span><span>−9/200</span><span>0</span><span>1</span><span>1/10</span><span>0</span><span>0</span><span>1</span></span>。代回得 N² 的系数为 −90/200+45/100=0，故 B¹⁰=A。"
         ],
         "sec": "六 计算与证明",
         "label": "1",
@@ -6240,7 +6759,8 @@ const matrixPapers = [
         "steps": [
           "Hermite 阵可酉对角化。",
           "两根平方均为 1，故 A²=I。",
-          "按奇偶次幂化简。"
+          "按奇偶次幂化简。",
+          "具体地，写 A=UΛUᴴ，Λ 对角元均为 ±1。于是 A²⁰²⁰=U(Λ²)¹⁰¹⁰Uᴴ=UIUᴴ=I，A²⁰²¹=A²⁰²⁰A=A。"
         ],
         "sec": "六 计算与证明",
         "label": "2",
@@ -6257,9 +6777,9 @@ const matrixPapers = [
         "q": "证明 AᴴAx=AᴴAy 推出 Ax=Ay。",
         "a": "成立。",
         "steps": [
-          "令 z=x−y。",
-          "由 AᴴAz=0 得 zᴴAᴴAz=0。",
-          "即 <span class=\"pnorm\">‖Az‖<sub>2</sub></span>²=0，故 Ax=Ay。"
+          "将等式两侧相减，令 z=x−y，得到 AᴴAz=0。不能假设 AᴴA 可逆。",
+          "左乘 zᴴ，得 0=zᴴAᴴAz=(Az)ᴴ(Az)=∑ⱼ∣(Az)ⱼ∣²。",
+          "每一项非负，和为零要求各分量都为零，因此 Az=0，即 Ax=Ay。若 A 有非零核，仍不能推出 x=y。"
         ],
         "sec": "六 计算与证明",
         "label": "3",
@@ -6276,6 +6796,8 @@ const matrixPapers = [
         "q": "说明正 SVD 或 SVD 的含义，并举一个应用例子。",
         "a": "A=UΣVᴴ，正 SVD 只保留正奇异值及对应列。可用于低秩近似。",
         "steps": [
+          "设 A 为 m×n 矩阵，秩为 r。取 AᴴA 的标准正交特征向量 vⱼ，正特征值降序写成 σⱼ²。令 uⱼ=Avⱼ/σⱼ，则 uᵢᴴuⱼ=vᵢᴴAᴴAvⱼ/(σᵢσⱼ)，同下标得 1，异下标得 0。",
+          "零特征值对应 Av=0。由此 A=∑ⱼ₌₁ʳ σⱼuⱼvⱼᴴ 即正 SVD。分别把 uⱼ 和 vⱼ 补成标准正交基，并把对角阵补零为 m×n，即得完整分解 UΣVᴴ。",
           "Vᴴ 先换到右奇异向量基，Σ 分方向伸缩，U 变换输出基。",
           "保留前 r 项得秩不超过 r 的近似。",
           "例如 diag(5,2,0) 的最佳秩一近似为 diag(5,0,0)，谱范数误差为第二奇异值 2。"
@@ -6307,7 +6829,13 @@ const matrixPapers = [
           "三角形给三个不同根。",
           "直接验算 AP=−P、AQ=−2Q、AR=−3R。",
           "exp A=e⁻¹P+e⁻²Q+e⁻³R。",
-          "行列式为 e⁻⁶，谱半径为 e⁻¹。"
+          "行列式为 e⁻⁶，谱半径为 e⁻¹。",
+          "按不同特征值分别计算谱投影。对根 λ，取多项式在 λ 点为 1、其余各根处为 0，即 <math><mrow><msub><mi>P</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mrow><mi>&#x003BC;</mi><mo>&#x02260;</mo><mi>&#x003BB;</mi></mrow></msub><mfrac><mrow><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mi>I</mi></mrow><mrow><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi></mrow></mfrac></mrow></math>。",
+          "λ=−3 时，P(−3)=(A−(−2)I)·(A−(−1)I)/(2)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span>。",
+          "λ=−2 时，P(−2)=(A−(−3)I)·(A−(−1)I)/(−1)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>−1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。",
+          "λ=−1 时，P(−1)=(A−(−3)I)·(A−(−2)I)/(2)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>。",
+          "核对各投影之和为 I，且 AP(λ)=λP(λ)。因此 A=A∑P(λ)=(−3)P(−3) + (−2)P(−2) + (−1)P(−1)。不同投影相乘为零，同一个投影的正整数次幂保持不变。",
+          "由此 exp A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>e⁻¹</span><span>e⁻¹−e⁻²</span><span>0</span><span>0</span><span>e⁻²</span><span>0</span><span>0</span><span>0</span><span>e⁻³</span></span>。行列式为 e⁻¹·e⁻²·e⁻³=e⁻⁶。若还要求原矩阵的数值，则 det A=−6，ρ(A)=3。"
         ],
         "sec": "解答题",
         "label": "一",
@@ -6324,6 +6852,8 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>-2</span><span>6</span><span>-1</span><span>0</span><span>3</span><span>-1</span><span>-1</span><span>4</span></span>，求最小多项式、Jordan 形并判断能否对角化。",
         "a": "m=(λ−1)²，J=diag(J₂(1),1)，不能对角化。",
         "steps": [
+          "把唯一可能的特征值 1 从对角线上减去。N=A−I=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>−2</span><span>−2</span><span>6</span><span>−1</span><span>−1</span><span>3</span><span>−1</span><span>−1</span><span>3</span></span>。可写成列向量 u=(−2,−1,−1)ᵀ 与行向量 vᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>−3</span></span> 的乘积。",
+          "vᵀu=(1)×(−2)+(1)×(−1)+(−3)×(−1)=0，因此 N²=u(vᵀu)vᵀ=0。又因 u、v 非零，rank N=1。",
           "A−I 非零且平方为零。",
           "其秩为 1，故有两个 Jordan 块。",
           "存在二阶块排除对角化。"
@@ -6343,9 +6873,9 @@ const matrixPapers = [
         "q": "证明 Ax=b 有解当且仅当 AA⁺b=b。",
         "a": "等价成立。",
         "steps": [
-          "若 b=Ax，则 AA⁺b=AA⁺Ax。",
-          "用 AA⁺A=A 得到 b。",
-          "反过来取 x=A⁺b 就是解。"
+          "必要性。若方程有解 x₀，则 b=Ax₀。代入 AA⁺b=AA⁺Ax₀，利用 AA⁺A=A 得 AA⁺b=Ax₀=b。",
+          "充分性。若已知 AA⁺b=b，就取 x₀=A⁺b。代回得 Ax₀=AA⁺b=b，所以一定有解。",
+          "因此相容的充要条件为 AA⁺b=b。几何上 AA⁺ 把 b 正交投影到列空间，投影后不变正好意味着 b∈R(A)。"
         ],
         "sec": "解答题",
         "label": "三",
@@ -6362,9 +6892,17 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span></span>，b=(2,3,4)ᵀ，求 SVD、广义逆 A⁺ 和最优解。",
         "a": "V=I，Σ 正对角元 √2,1。A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1/2</span><span>0</span><span>1/2</span><span>0</span><span>1</span><span>0</span></span>，最小二乘解 (3,3)ᵀ。",
         "steps": [
-          "两列正交，单位化后作为 U 的前两列。",
-          "补 (1,0,−1)ᵀ/√2 即完整分解。",
-          "首末方程矛盾，第一项取 2 和 4 的平均，第二项取 3。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span></span>。它的迹为 3，行列式为 2。",
+          "因此 det(λI−AᴴA)=λ²−3λ+2。解二次方程得 λ₁=2、λ₂=1。取非负平方根，σ₁=√2、σ₂=1，正奇异值共 2 个。",
+          "当 λ=2 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>0</span><span>−1</span></span> z=0，可取 z=(1,0)ᵀ。模长为 1，故 v₁=(1,0)ᵀ/1。",
+          "当 λ=1 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span></span> z=0，可取 z=(0,1)ᵀ。模长为 1，故 v₂=(0,1)ᵀ/1。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(1,0,1)ᵀ，再除以 √2 得 (1,0,1)ᵀ/√2。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(0,1,0)ᵀ，再除以 1 得 (0,1,0)ᵀ。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (−1,0,1)ᵀ/√2。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√2</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。",
+          "将正奇异值取倒数并转置矩形对角阵，得 Σ⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>√2</span><span>0</span><span>0</span><span>0</span><span>2</span><span>0</span></span>/2。于是 A⁺=VΣ⁺Uᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>2</span><span>0</span></span>/2。",
+          "代入 x=A⁺b=(3,3)ᵀ，残差 b−Ax=(−1,0,1)ᵀ。残差非零但 Aᴴ(b−Ax)=0，故原方程不相容，所得为最小二乘解。两列线性无关，故解唯一。"
         ],
         "sec": "解答题",
         "label": "四",
@@ -6381,9 +6919,17 @@ const matrixPapers = [
         "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，b=(1,1,2)ᵀ，求 SVD、A⁺ 及最优解。",
         "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>-1</span><span>1</span><span>-1</span><span>2</span><span>1</span></span> /3，唯一解 (1,1)ᵀ。",
         "steps": [
-          "AᵀA 的根为 3,1，V 取 (1,1)ᵀ/√2、(1,−1)ᵀ/√2。",
-          "Σ 正对角元 √3、1，U 依次取 (1,1,2)ᵀ/√6、(1,−1,0)ᵀ/√2、(1,1,−1)ᵀ/√3。",
-          "列满秩公式给伪逆，代回满足方程。"
+          "A 是 3×2 矩阵。选阶数较小的 AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>2</span></span>。它的迹为 4，行列式为 3。",
+          "因此 det(λI−AᴴA)=λ²−4λ+3。解二次方程得 λ₁=3、λ₂=1。取非负平方根，σ₁=√3、σ₂=1，正奇异值共 2 个。",
+          "当 λ=3 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>1</span><span>1</span><span>−1</span></span> z=0，可取 z=(1,1)ᵀ。模长为 √2，故 v₁=(1,1)ᵀ/√2。",
+          "当 λ=1 时，解 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span></span> z=0，可取 z=(1,−1)ᵀ。模长为 √2，故 v₂=(1,−1)ᵀ/√2。",
+          "由 u₁=Av₁/σ₁，先算 Av₁=(√2/2,√2/2,√2)ᵀ，再除以 √3 得 (1,1,2)ᵀ/√6。",
+          "由 u₂=Av₂/σ₂，先算 Av₂=(1,−1,0)ᵀ/√2，再除以 1 得 (1,−1,0)ᵀ/√2。",
+          "为补齐 3 个正交单位向量，解 Aᴴz=0。将核的基正交单位化得 (−1,−1,1)ᵀ/√3。这些向量与前面由正奇异值求得的向量正交。",
+          "将左奇异向量按编号排成 U 的列，右奇异向量按编号排成 V 的列。取 Σ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>√3</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span></span>。逐列有 AV=UΣ，且 UᴴU=I、VᴴV=I，所以 A=UΣVᴴ。",
+          "若只保留正奇异值，取 U、V 各自前 2 列，得简化分解 A=σ₁u₁v₁ᴴ + σ₂u₂v₂ᴴ。零空间的标准正交基可有不同选法。同一对左右奇异向量同时乘相同的单位复数不改变分解。",
+          "将正奇异值取倒数并转置矩形对角阵，得 Σ⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>√3</span><span>0</span><span>0</span><span>0</span><span>3</span><span>0</span></span>/3。于是 A⁺=VΣ⁺Uᴴ=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>−1</span><span>1</span><span>−1</span><span>2</span><span>1</span></span>/3。",
+          "代入 x=A⁺b=(1,1)ᵀ，残差 b−Ax=(0,0,0)ᵀ。残差为零，故有精确解。两列线性无关，故解唯一。"
         ],
         "sec": "解答题",
         "label": "五",
@@ -6402,7 +6948,8 @@ const matrixPapers = [
         "steps": [
           "记右边为 X。",
           "XB=A⁺A，BX 的四块均为 AA⁺/2，两者均自伴。",
-          "再用 AA⁺A=A 及 A⁺AA⁺=A⁺ 验得 BXB=B、XBX=X。"
+          "再用 AA⁺A=A 及 A⁺AA⁺=A⁺ 验得 BXB=B、XBX=X。",
+          "具体地，BX=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>AA⁺</span><span>AA⁺</span><span>AA⁺</span><span>AA⁺</span></span> /2。与 B 相乘后每块均为 (AA⁺A+AA⁺A)/2=A。另一方面 XBX 的两块都是 A⁺AA⁺/2=A⁺/2，验证完毕。"
         ],
         "sec": "解答题",
         "label": "六",
@@ -6419,9 +6966,10 @@ const matrixPapers = [
         "q": "A 为 n 阶实矩阵。证明 n maxᵢⱼ｜aᵢⱼ｜ 是与向量 2 范数相容的矩阵范数。",
         "a": "满足范数公理、次乘性及相容性。",
         "steps": [
-          "令 m(A) 为最大绝对元素，非负性、齐次性和三角不等式逐元素成立。",
-          "m(AB)≤n m(A)m(B)，乘 n 得次乘性。",
-          "用 <span class=\"pnorm\">‖A‖<sub>2</sub></span>≤<span class=\"pnorm\">‖A‖<sub>F</sub></span>≤n m(A) 得相容性。"
+          "记 m(A)=maxᵢⱼ∣aᵢⱼ∣，定义 ν(A)=n m(A)。显然 ν(A)≥0，且 ν(A)=0 当且仅当全部 aᵢⱼ=0。",
+          "逐项有 ∣taᵢⱼ∣=∣t∣∣aᵢⱼ∣，故 ν(tA)=∣t∣ν(A)。由 ∣aᵢⱼ+bᵢⱼ∣≤m(A)+m(B)，取最大并乘 n 得 ν(A+B)≤ν(A)+ν(B)。",
+          "乘积的每个元素满足 ∣(AB)ᵢⱼ∣≤∑ₖ∣aᵢₖ∣∣bₖⱼ∣≤n m(A)m(B)，再取最大并乘 n，得 ν(AB)≤ν(A)ν(B)。",
+          "用柯西不等式逐行估计，∣(Ax)ᵢ∣²≤(∑ⱼ∣aᵢⱼ∣²)<span class=\"pnorm\">‖x‖<sub>2</sub></span>²≤n m(A)²<span class=\"pnorm\">‖x‖<sub>2</sub></span>²。对 n 行求和得 <span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²≤n²m(A)²<span class=\"pnorm\">‖x‖<sub>2</sub></span>²，开平方即 <span class=\"pnorm\">‖Ax‖<sub>2</sub></span>≤ν(A)<span class=\"pnorm\">‖x‖<sub>2</sub></span>。"
         ],
         "sec": "解答题",
         "label": "七",
@@ -6447,9 +6995,11 @@ const matrixPapers = [
         "q": "证明复矩阵 A 若 Aᵏ=I 则可对角化。若 A≠0 且某 k≥2 使 Aᵏ=0，则不能对角化。",
         "a": "两项均成立。",
         "steps": [
+          "若 Aᵏ=I，则 p(λ)=λᵏ−1 是零化多项式，所以最小多项式整除 p。p 的任一根均非零，代入 p′(λ)=kλᵏ⁻¹ 都不为零。",
           "λᵏ−1 与导数 kλᵏ⁻¹ 无公共根。",
           "故前者的最小多项式没有重根。",
-          "后者根全为 0，若能对角化，矩阵只能为零。"
+          "后者根全为 0，若能对角化，矩阵只能为零。",
+          "具体地，前一情形由最小多项式在复数域分裂且无重根知 A 可对角化。后一情形若 Ax=λx，x≠0，则 λᵏx=Aᵏx=0，只能 λ=0。若可对角化就有 A=P diag(0,…,0)P⁻¹=0，违背 A≠0。"
         ],
         "sec": "残页题",
         "label": "1",
@@ -6466,9 +7016,10 @@ const matrixPapers = [
         "q": "矩阵对角元为 2,4,6,8。第 i 行其余元素从左到右为 i/(i+1)、i/(i+1)²、i/(i+1)³。求实根个数并说明可对角化。",
         "a": "四个不同实根，可对角化。",
         "steps": [
-          "四个半径为 7/8、26/27、63/64、124/125。",
-          "都小于 1，相邻圆心距为 2。",
-          "各盘孤立且关于实轴对称，非实共轭根不可能单独出现。"
+          "第 i 行圆心为 2i。三项的模都是正数，故 rᵢ=i/(i+1)+i/(i+1)²+i/(i+1)³。提取首项后用等比数列求和得 rᵢ=1−1/(i+1)³。",
+          "代入 i=1,2,3,4，半径依次为 7/8、26/27、63/64、124/125，都严格小于 1。圆心至少相距 2，任意两个半径和均小于 2。因此四盘两两分离。<figure class=\"discs\"><figcaption>相邻闭盘之间仍有间隙</figcaption><svg viewBox=\"0 0 610 231\" role=\"img\" aria-label=\"复平面上的行盖尔圆盘。D₁　2，半径 7/8。D₂　4，半径 26/27。D₃　6，半径 63/64。D₄　8，半径 124/125\"><rect width=\"610\" height=\"231\" fill=\"#fbfdfd\"/><path d=\"M43.0 17 V206\" stroke=\"#dae6eb\"/><text x=\"43.0\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">0</text><path d=\"M99.72 17 V206\" stroke=\"#dae6eb\"/><text x=\"99.72\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">1</text><path d=\"M156.43 17 V206\" stroke=\"#dae6eb\"/><text x=\"156.43\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">2</text><path d=\"M213.15 17 V206\" stroke=\"#dae6eb\"/><text x=\"213.15\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">3</text><path d=\"M269.87 17 V206\" stroke=\"#dae6eb\"/><text x=\"269.87\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">4</text><path d=\"M326.59 17 V206\" stroke=\"#dae6eb\"/><text x=\"326.59\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">5</text><path d=\"M383.3 17 V206\" stroke=\"#dae6eb\"/><text x=\"383.3\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">6</text><path d=\"M440.02 17 V206\" stroke=\"#dae6eb\"/><text x=\"440.02\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">7</text><path d=\"M496.74 17 V206\" stroke=\"#dae6eb\"/><text x=\"496.74\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">8</text><path d=\"M553.45 17 V206\" stroke=\"#dae6eb\"/><text x=\"553.45\" y=\"225\" text-anchor=\"middle\" font-size=\"19\" fill=\"#445c69\">9</text><path d=\"M32 172.22 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"178.22\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">−1</text><path d=\"M32 115.5 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"121.5\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">0</text><path d=\"M32 58.78 H584\" stroke=\"#dae6eb\"/><text x=\"27\" y=\"64.78\" text-anchor=\"end\" font-size=\"18\" fill=\"#445c69\">1</text><path d=\"M31 115.5 H589 l-9 -4 m9 4 l-9 4 M43.0 206 V14 l-4 9 m4 -9 l4 9\" stroke=\"#57737d\" stroke-width=\"1.6\" fill=\"none\"/><g fill=\"#34525e\" font-size=\"19\"><text x=\"582\" y=\"105.5\">Re</text><text x=\"52.0\" y=\"22\">Im</text></g><circle cx=\"496.74\" cy=\"115.5\" r=\"56.26\" fill=\"#814298\" fill-opacity=\".11\" stroke=\"#814298\" stroke-width=\"2.6\"/><circle cx=\"496.74\" cy=\"115.5\" r=\"4\" fill=\"#814298\"/><text x=\"496.74\" y=\"47.24\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#814298\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₄</text><circle cx=\"383.3\" cy=\"115.5\" r=\"55.83\" fill=\"#a44c10\" fill-opacity=\".11\" stroke=\"#a44c10\" stroke-width=\"2.6\"/><circle cx=\"383.3\" cy=\"115.5\" r=\"4\" fill=\"#a44c10\"/><text x=\"383.3\" y=\"47.67\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#a44c10\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₃</text><circle cx=\"269.87\" cy=\"115.5\" r=\"54.62\" fill=\"#365ec0\" fill-opacity=\".11\" stroke=\"#365ec0\" stroke-width=\"2.6\"/><circle cx=\"269.87\" cy=\"115.5\" r=\"4\" fill=\"#365ec0\"/><text x=\"269.87\" y=\"48.88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#365ec0\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₂</text><circle cx=\"156.43\" cy=\"115.5\" r=\"49.63\" fill=\"#006d66\" fill-opacity=\".11\" stroke=\"#006d66\" stroke-width=\"2.6\"/><circle cx=\"156.43\" cy=\"115.5\" r=\"4\" fill=\"#006d66\"/><text x=\"156.43\" y=\"53.870000000000005\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"600\" fill=\"#006d66\" stroke=\"#fbfdfd\" stroke-width=\"5\" paint-order=\"stroke\">D₁</text><g class=\"eigmarks\"><path d=\"M139.23 109.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M269.28 109.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M381.72 109.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/><path d=\"M492.12 109.5l12 12m-12 0l12 -12\" stroke=\"#b51539\" stroke-width=\"4\" fill=\"none\"/></g></svg><div class=\"disc-key\"><span style=\"color:#006d66\">D₁　2，半径 7/8</span><span style=\"color:#365ec0\">D₂　4，半径 26/27</span><span style=\"color:#a44c10\">D₃　6，半径 63/64</span><span style=\"color:#814298\">D₄　8，半径 124/125</span></div><p>最右侧两盘间隙很小，以半径和严格小于 2 的计算为准。</p><details><summary>验算 · 标出特征值位置</summary><p>红色 × 标出数值计算结果，保留至多三位小数。按重数列出为 1.802，4.095，6.078，8.024。这些近似值仅用于核对图形。</p></details></figure>",
+          "每盘恰有一根，且实系数使非实根与共轭根成对出现。共轭根到实圆心的距离相同，故孤立盘中不可能有非实根。",
+          "四个互异实根对应四个线性无关的实特征向量，取其为基即可将原矩阵相似对角化。"
         ],
         "sec": "残页题",
         "label": "2",
@@ -6477,8 +7028,11 @@ const matrixPapers = [
         "type": "解答",
         "cat": "盖尔圆盘",
         "link": "4-14",
-        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
-        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+        "summary": "把每一行的半径写成有限等比和。严格小于 1 是避免相邻闭圆盘相切的关键。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页",
+        "more": [
+          "4-15"
+        ]
       },
       {
         "topic": "张量积",
@@ -6487,7 +7041,10 @@ const matrixPapers = [
         "steps": [
           "块对角元素为 aᵢᵢB，逐块求迹。",
           "混合乘积法则把四个 Penrose 方程分别拆开，得到伪逆公式。",
-          "两阵各作 SVD，非零奇异值逐对相乘，数量为秩的乘积。"
+          "两阵各作 SVD，非零奇异值逐对相乘，数量为秩的乘积。",
+          "令 M=A⊗B，X=A⁺⊗B⁺。由混合乘法法则，MX=(AA⁺)⊗(BB⁺)，XM=(A⁺A)⊗(B⁺B)。各因子均自伴，故 (MX)ᴴ=MX，(XM)ᴴ=XM。",
+          "另两式为 MXM=(AA⁺A)⊗(BB⁺B)=M，XMX=(A⁺AA⁺)⊗(B⁺BB⁺)=X。由四个 Penrose 方程的唯一性，M⁺=X。",
+          "迹的计算式为 tr(A⊗B)=∑ᵢ tr(aᵢᵢB)=(∑ᵢaᵢᵢ)tr B。将两阵 SVD 相乘得到 (U₁⊗U₂)(Σ₁⊗Σ₂)(V₁⊗V₂)ᴴ。两端酉阵不改变秩，中间的正对角元恰有 r(A)r(B) 个。"
         ],
         "review": 2,
         "sec": "残页题",
@@ -6506,8 +7063,10 @@ const matrixPapers = [
         "a": "Y=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>1</span><span>0</span><span>1/4</span></span>",
         "steps": [
           "按列拉直得 (I⊗A+Bᵀ⊗I)vec Y=vec I。",
+          "令 Y=(y₁,y₂)。按列拉直后，系数矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>4</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>4</span></span>，右端为 (1,0,0,1)ᵀ。",
           "前两式给首列 (−1,0)ᵀ。",
-          "后两式等价于 (A+I)y₂=e₂+y₁，解得 (1,1/4)ᵀ。"
+          "后两式等价于 (A+I)y₂=e₂+y₁，解得 (1,1/4)ᵀ。",
+          "因此 Y=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>1</span><span>0</span><span>1/4</span></span>。验算 AY=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>−2</span><span>0</span><span>3/4</span></span>，YB=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>−1</span><span>2</span><span>0</span><span>1/4</span></span>，相加为 I₂。"
         ],
         "sec": "残页题",
         "label": "4",
@@ -6527,7 +7086,9 @@ const matrixPapers = [
           "按 A 的互相正交的特征子空间分解全空间。",
           "由 A(Bx)=B(Ax) 知 B 在每个子空间内作用，故为分块对角阵。",
           "各块正规，在块内分别酉对角化 B，不影响 A 的数量块。",
-          "合并各基即得 V。"
+          "合并各基即得 V。",
+          "写成矩阵就是 UᴴAU=diag(λⱼI)，UᴴBU=diag(Bⱼ)。由 BᴴB=BBᴴ 逐块得 BⱼᴴBⱼ=BⱼBⱼᴴ。取酉阵 Wⱼ 使 WⱼᴴBⱼWⱼ 对角，令 V=U diag(Wⱼ)。",
+          "此时 VᴴV=I，VᴴAV 的第 j 块仍为 λⱼI，VᴴBV 的第 j 块为 WⱼᴴBⱼWⱼ，两者均为对角阵。"
         ],
         "sec": "残页题",
         "label": "5",

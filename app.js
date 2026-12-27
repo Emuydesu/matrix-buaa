@@ -111,6 +111,7 @@ function show(j,alternate=false){
   $('opts').replaceChildren();
   $('fav').hidden=$('read').hidden=!cur;
   $('tag').textContent=$('note').textContent='';
+  knowledge.sourceLabel(cur);
   if(!cur){$('stem').textContent='没有符合条件的题目，请调整筛选条件。';return}
   state.last=cur.i;
   save();
@@ -156,6 +157,7 @@ function explain(){
   const ok=pick===cur.a;
   const note=reading?'自主复习 · 未计分':(ok?'回答正确':'回答错误')+'　你的答案 '+pick;
   box.append(make('div',note+'　参考答案 '+cur.a,'result '+(reading?'':ok?'ok':'bad')));
+  addReportButton(box.querySelector('.result'),'daily/'+cur.i+(alt?'/alt':''),'日常练习 · 第 '+cur.num+' 题'+(alt?'（变式）':''),cur.topic);
   const lesson=make('div','','lesson');
   const summary=make('p',''); summary.append(fmt(cur.summary));
   lesson.append(make('b','知识点 · '+cur.topic),summary);

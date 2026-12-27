@@ -68,3 +68,25 @@
 #paperDesk mfrac:has(msqrt){math-style:normal;margin-inline:.1em}
 #paperDesk mfrac msqrt{padding:.13em .12em .08em}
 #paperDesk math:has(mfrac msqrt){margin-block:.35em}
+.quiz-source{color:#526e77;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:6px 0 0}
+#paperDesk .discs{background:#fbfdfd;border:1px solid #d5e4e5;border-radius:12px;margin:14px 0;padding:14px;color:#183943;overflow:hidden;break-inside:avoid}
+#paperDesk .discs figcaption{font-size:16px;color:#154a4b;font-weight:650;line-height:1.5}
+#paperDesk .discs svg{display:block;width:100%;margin:8px auto;font-family:Cambria,"Microsoft YaHei",sans-serif}
+#paperDesk .disc-key{display:flex;gap:4px 15px;flex-wrap:wrap;font-weight:600;font-size:14px}
+#paperDesk .discs p{margin:6px 0 0;color:#4b656c;font-size:14px;line-height:1.6}
+#paperDesk .discs details{border-top:1px solid #d5e4e5;padding-top:7px;margin:10px 0 0;font-size:14px}
+#paperDesk .discs summary{cursor:pointer;color:#00695b;font-weight:600}
+#paperDesk .discs:not(:has(details[open])) .eigmarks{display:none}
+#paperDesk .disc-table{overflow-x:auto;margin:12px 0}
+#paperDesk .disc-table table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;line-height:1.65}
+#paperDesk .disc-table th{background:#edf6f4;color:#11584d}
+#paperDesk .disc-table :is(td,th){border:1px solid #d6e5e3;padding:8px 5px;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#paperDesk .disc-table td:first-child{white-space:nowrap}
+@media(max-width:560px){
+ #paperDesk .discs{margin:12px -5px 12px -18px;padding:9px}
+ #paperDesk .disc-table{margin:10px -4px 10px -16px}
+ #paperDesk .disc-table table{font-size:13px}
+ #paperDesk .disc-table :is(td,th){padding:6px 3px}
+ #paperDesk .discs figcaption{font-size:15px}
+ #paperDesk .disc-key{font-size:13px;gap:3px 10px}
+}
