@@ -1,0 +1,67 @@
+#paperModes,#paperDesk{width:min(1024px,calc(100% - 36px));margin:18px auto;color:#1b3540}
+#paperModes{display:flex;align-items:center;gap:4px;border-bottom:1px solid #ccdcd9}
+#paperModes button{font-size:16px;font-weight:600;color:#60747b;min-height:45px;border:0;background:none;border-radius:0;padding:8px 16px;border-bottom:3px solid transparent}
+#paperModes button[aria-pressed=true]{color:#00695b;border-color:#007569}
+#paperDesk[hidden],body.paperOpen main,body.paperOpen #settings{display:none!important}
+#paperDesk{font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif;margin-bottom:42px;--green:#09695d;--muted:#576e77;--border:#d6e2e1}
+#paperDesk .line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#paperDesk small{font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--muted)}
+#paperDesk .end{margin-left:auto}
+#paperDesk .cap{padding:2px 0 18px}
+#paperDesk select{font-size:17px;max-width:100%;font-weight:600}
+#paperDesk .split{display:grid;grid-template-columns:minmax(0,1fr) 266px;gap:18px;align-items:start}
+#paperDesk .sheet,#paperDesk .side{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;min-width:0}
+#paperDesk .side{padding:18px}
+#paperDesk button{font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;min-height:42px;padding:8px 13px;min-width:0}
+#paperDesk button:not(:disabled):hover{border-color:#138779;background-color:#e6f6f3;color:#055a4d}
+#paperDesk .solid{background:var(--green);color:white;border-color:var(--green)}
+#paperDesk .question{margin:22px 0;font-size:19px;line-height:2;font-weight:500}
+#paperDesk .question,#paperDesk .why{overflow-wrap:anywhere}
+#paperDesk math{font-family:"Cambria Math",math;font-size:1.11em;font-weight:400;margin:.12em 0}
+#paperDesk math:has(mtable){margin:.45em .2em}
+#paperDesk .longmath{display:block;overflow-x:auto;max-width:100%;padding:6px 0}
+#paperDesk .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#paperDesk .answers button{font-size:17px;min-height:54px;opacity:1}
+#paperDesk .chosen{border-color:var(--green);color:var(--green);background:#ebf8f5;box-shadow:0 0 0 1px var(--green)}
+#paperDesk textarea{font:16px/1.65 Cambria,"Microsoft YaHei",sans-serif;border-radius:10px;border:1px solid #c8d7d8;background:#fafcfb;padding:14px;width:100%;resize:vertical;color:inherit}
+#paperDesk .controls{margin:20px 0 0}
+#paperDesk .divider{margin:20px 0 14px;border-top:1px solid var(--border);padding-top:14px}
+#paperDesk .why{margin-top:18px}
+#paperDesk .result{padding:12px 15px;border-radius:10px;background:#eff5f6;line-height:1.95}
+#paperDesk .good{background:#dff5ec;color:#006350}
+#paperDesk .miss{background:#ffebe7;color:#9e331f}
+#paperDesk .draft{background:#fff3d5;color:#86530c}
+#paperDesk .topic{font-size:17px;font-weight:700;margin:18px 0 8px}
+#paperDesk ol{margin:8px 0 18px;padding-left:24px}
+#paperDesk li{margin-bottom:12px;line-height:1.88}
+#paperDesk li::marker{color:var(--green);font-weight:600}
+#paperDesk a{color:#066a5b}
+#paperDesk .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+#paperDesk .group{margin:14px 0 6px;font-size:14px;font-weight:600}
+#paperDesk .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#paperDesk .tiles button{font-size:14px;min-height:36px;padding:5px 0;border-radius:7px}
+#paperDesk [aria-current=true]{outline:2px solid #193d49;outline-offset:0}
+#paperDesk progress{accent-color:var(--green);height:8px;width:100%;margin:11px 0 5px;display:block}
+#paperDesk .reset{border:0;background:none;color:var(--muted);padding:4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#paperDesk .warning{color:#ad391c}
+@media(max-width:800px){#paperDesk .split{grid-template-columns:minmax(0,1fr)}
+#paperDesk .cap{gap:7px}#paperDesk .cap .end{margin:0;width:100%}
+#paperDesk .sheet,#paperDesk .side{padding:16px}#paperDesk .question{font-size:17px}
+#paperDesk,#paperModes{width:calc(100% - 20px);margin-top:12px}#paperDesk button{padding:7px 10px}
+#paperDesk .line{gap:7px}#paperDesk .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}#paperDesk .controls button{font-size:14px}#paperDesk math{font-size:1.04em}}
+#paperDesk [hidden]{display:none!important}
+#paperDesk .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#paperDesk .tools select{font-size:15px;min-width:0;font-weight:500}
+#paper-jump{width:100%;text-overflow:ellipsis}
+#paper-notice{display:block;margin:10px 0 15px}
+#paper-empty{padding:26px;background:white;border-radius:12px}
+#paperDesk .pmat{display:inline-grid;vertical-align:middle;white-space:nowrap;gap:0 .55em;padding:.08em .42em;margin:.26em .2em;border-inline:1.6px solid;border-radius:4px;text-align:center;font:1.04em/1.42 "Cambria Math",serif}
+#paperDesk .pnorm{white-space:nowrap;font-family:"Cambria Math",math}
+#paperDesk .pnorm sub{font-size:.72em;line-height:0;vertical-align:-.28em}
+#paperDesk .starred{position:relative}
+#paperDesk .starred:after{content:"★";position:absolute;right:1px;top:-4px;font-size:12px;color:#ac6200}
+#paperDesk #paper-star[aria-pressed=true]{color:#865000;background:#fff6d9;border-color:#d9b975}
+#paperDesk .theory{border-left:3px solid #268479;padding:10px 14px;background:#f1f8f7;border-radius:0 8px 8px 0}
+#paperDesk .theory small{display:inline-block;margin-top:6px}
+#paper-related{display:block;margin-top:14px}
+@media(max-width:600px){#paperDesk .tools select{max-width:100%;font-size:14px;flex:1 1 36%;padding:6px}#paperDesk #paper-jump{flex-basis:100%}#paperDesk .cap select{font-size:15px;width:100%}#paperDesk .tools button{min-height:34px;padding:4px 8px;font-size:14px}#paperDesk .pmat{gap:0 .38em}}

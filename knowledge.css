@@ -1,0 +1,17 @@
+
+#explain .knowledge,#paperDesk .knowledge{font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#233e48;margin:10px 0 0;border-top:1px solid #d2e3e2;padding-top:8px;min-width:0;overflow-wrap:anywhere}
+#explain .knowledge summary,#paperDesk .knowledge summary{cursor:pointer;color:#00695b;font-size:15px;font-weight:650;padding:4px 0}
+.knowledge .expand-hint{font-size:13px;font-weight:400;margin-left:12px}
+.knowledge[open] .expand-hint{font-size:0}
+.knowledge[open] .expand-hint:after{content:"收起";font-size:13px}
+.knowledge .k-text{padding:9px 13px;background:white;border:1px solid #dce8e7;border-radius:8px}
+.k-line+.k-line{margin-top:6px}
+.knowledge .pnorm{font-family:"Cambria Math",math;white-space:nowrap}
+.knowledge .pnorm sub{font-size:.72em;vertical-align:-.28em;line-height:0}
+.k-source{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:9px}
+.knowledge .ref{color:#345969;font-size:13px;display:inline-block;margin:0;padding:0;border:none}
+#paperDesk .knowledge button,#explain .knowledge button{background:white;padding:5px 9px;border:1px solid #a6cdc3;color:#08695e;font-size:13px;min-height:32px}
+.knowledge .k-frame{margin-top:9px;text-align:right}
+.knowledge .k-scroll{max-width:100%;max-height:65vh;overflow:auto;border:1px solid #d2e3e2;margin-top:5px;overscroll-behavior:contain}
+.knowledge img{display:block;width:100%;max-width:none;height:auto}
+.knowledge .magnify img{width:1120px}

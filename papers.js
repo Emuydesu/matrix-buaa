@@ -1,0 +1,244 @@
+// The independent paper workspace never writes to the daily practice keys.
+(() => {
+  const main=document.querySelector('main');
+  const modes=document.createElement('div'), desk=document.createElement('div');
+  modes.id='paperModes'; desk.id='paperDesk'; desk.hidden=true;
+  main.before(modes,desk);
+  modes.innerHTML='<button>日常练习</button><button>历年试卷</button>';
+  const [normal,exams]=modes.children;
+  const el=id=>desk.querySelector('#paper-'+id);
+  const local=location.protocol==='file:';
+  let paper,store,key,pos,showSolution=false;
+  const isAuto=q=>['判断','选择'].includes(q.type);
+  const prefix='matrix-buaa.paper.v1.';
+  const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+k))??fallback}catch{return fallback}};
+  const bookmarks=new Set(read('stars',[]));
+  const all=matrixPapers.flatMap((p,n)=>p.items.map((q,i)=>({q,n,i,id:p.id+'/'+i})));
+  let matches=[],paperIndex=0,total=0,autoTotal=0;
+  const itemKey=i=>paper.id+'/'+i;
+  const display=q=>q.sec==='解答题'?q.label+' · 解答题':q.sec+' · 第 '+q.label+' 题';
+  desk.innerHTML=`
+    <div class="line cap"><select id="paper-choose" aria-label="选择历年试卷"></select>
+      <small id="paper-info"></small><small class="end" id="paper-status"></small></div>
+    <div class="tools">
+      <select id="paper-scope" aria-label="练习范围和收藏"><option>本卷全部</option><option>本卷收藏</option><option>跨卷练习</option><option>跨卷收藏</option></select>
+      <select id="paper-concept" aria-label="按知识点筛选"></select>
+      <small id="paper-found"></small><button class="end" id="paper-all">返回整卷</button>
+      <select id="paper-jump" aria-label="筛选结果"></select>
+    </div>
+    <small id="paper-notice"></small>
+    <div id="paper-warning" class="warning" role="status"></div>
+    <div id="paper-empty" hidden>当前范围没有匹配题目。可切换知识点或返回整卷，点击题目旁的 ☆ 加入收藏。</div><div class="split" id="paper-split"><div class="sheet">
+      <div class="line"><b id="paper-kind"></b><small id="paper-value"></small><small id="paper-index"></small><button class="end" id="paper-star"></button></div>
+      <div class="question" id="paper-prompt"></div><div id="paper-work"></div>
+      <div class="line controls"><button id="paper-prev">上一题</button><button id="paper-grade" class="solid"></button><button id="paper-next">下一题</button></div>
+      <div class="line divider"><button id="paper-view">直接看解析</button><button id="paper-redo">重做本题</button><small class="end" id="paper-note"></small></div>
+      <div id="paper-explain" aria-live="polite"></div>
+    </div><div class="side">
+      <div class="line"><strong>本卷得分</strong><small class="end" id="paper-count"></small></div>
+      <span class="big" id="paper-total"></span><small id="paper-max"></small>
+      <progress max="23" id="paper-progress"></progress><small id="paper-breakdown"></small>
+      <div id="paper-map"></div>
+      <div class="divider"><small>绿为满分，红为失分，黄为待评。判断与选择自动判分，填空和大题对照解析自评。每题按本次得分统计。</small></div>
+      <button id="paper-gap">下一道未评分题</button>
+      <div><button id="paper-clear" class="reset">清空本卷作答，保留收藏</button></div>
+    </div></div>`;
+  const section=label=>{const opt=document.createElement('optgroup');opt.label=label;el('choose').append(opt);return opt};
+  const formal=section('历年期末卷'),extra=section('补充练习 · 回忆、模拟与大作业'),arch=section('早年扫描资料');
+  matrixPapers.forEach((p,i)=>(p.id.startsWith('old')?arch:['mock','24memory','project22','project20'].includes(p.id)?extra:formal).append(new Option(p.title,i)));
+  for(const cat of ['全部知识点',...Array.from(new Set(all.map(x=>x.q.cat))).sort((a,b)=>a.localeCompare(b,'zh-CN'))])
+    el('concept').add(new Option(cat,cat==='全部知识点'?'':cat));
+  function filtered(){return el('scope').selectedIndex!==0 || !!el('concept').value}
+  function refreshList(){
+    const s=el('scope').selectedIndex,cat=el('concept').value;
+    matches=all.filter(x=>(s>=2||x.n===paperIndex)&&(!(s%2)||bookmarks.has(x.id))&&(!cat||cat===x.q.cat));
+    el('found').textContent=matches.length+' 题 · 已收藏 '+bookmarks.size+' 题';
+    el('all').hidden=!filtered();el('jump').hidden=!filtered()||!matches.length;
+    el('jump').replaceChildren();
+    if(filtered())for(const x of matches)el('jump').add(new Option(matrixPapers[x.n].title+' / '+display(x.q)+' / '+x.q.topic,x.id));
+    el('split').hidden=!matches.length;el('empty').hidden=!!matches.length;
+  }
+  function visit(x,scroll=true){
+    if(!x)return;
+    if(x.n!==paperIndex)init(x.n,x.i,scroll);else go(x.i,scroll);
+  }
+  function applyFilter(){
+    refreshList();if(!matches.length)return;
+    const current=matches.find(x=>x.id===itemKey(pos));
+    if(current)draw();else visit(matches[0],false);
+  }
+  function whole(){el('scope').selectedIndex=0;el('concept').value='';refreshList()}
+  el('scope').onchange=el('concept').onchange=applyFilter;
+  el('jump').onchange=()=>visit(matches[el('jump').selectedIndex],false);
+  el('all').onclick=()=>{whole();draw()};
+  el('star').onclick=()=>{
+    const id=itemKey(pos);
+    if(bookmarks.has(id))bookmarks.delete(id);else bookmarks.add(id);
+    save();applyFilter();
+  };
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(store));localStorage.setItem(prefix+'stars',JSON.stringify([...bookmarks]));localStorage.setItem(prefix+'last',JSON.stringify(paper.id));el('warning').textContent=''}
+    catch{el('warning').textContent='浏览器无法保存试卷记录，关闭页面后可能丢失本次作答。'}
+  }
+  function init(n,at,scroll=false){
+    paperIndex=n;el('choose').value=String(n);
+    paper=matrixPapers[n];
+    key='matrix-buaa.paper.v1.'+paper.id;
+    try{store=JSON.parse(localStorage.getItem(key))}catch{store=null}
+    if(!store?.answers || !Number.isInteger(store.pos) || !paper.items[store.pos])store={pos:0,answers:{}};
+    total=paper.items.reduce((s,q)=>s+q.pts,0);
+    autoTotal=paper.items.reduce((s,q)=>s+(isAuto(q)?q.pts:0),0);
+    el('notice').textContent=paper.note;
+    el('max').textContent=' / '+total+' 分';
+    el('progress').max=paper.items.length;
+    el('info').textContent=paper.items.length+' 题 · '+total+' 分';
+    refreshList();
+    el('map').innerHTML='';
+    for(const g of new Set(paper.items.map(q=>q.sec))){
+      const h=document.createElement('div');h.className='group';
+      h.textContent=g+' · '+paper.items.filter(q=>q.sec===g).reduce((s,q)=>s+q.pts,0)+' 分';
+      const grid=document.createElement('div');grid.className='tiles';
+      paper.items.forEach((q,i)=>{
+        if(q.sec!==g)return;
+        const b=document.createElement('button');b.id='paper-q'+i;b.textContent=q.label;
+        b.setAttribute('aria-label',display(q));
+        b.onclick=()=>{whole();go(i)};grid.append(b);
+      });
+      el('map').append(h,grid);
+    }
+    go(at??store.pos,scroll);
+  }
+  function stats(){
+    let sum=0,count=0,tf=0;
+    paper.items.forEach((q,i)=>{
+      const a=store.answers[i]||{},b=el('q'+i);
+      const scored=Number.isFinite(a.score);
+      if(scored){sum+=a.score;count++;if(isAuto(q))tf+=a.score}
+      b.className=scored?(a.score===q.pts?'good':'miss'):(a.text?.trim()?'draft':'');
+      b.setAttribute('aria-current',String(pos===i));b.classList.toggle('starred',bookmarks.has(itemKey(i)));
+    });
+    el('total').textContent=sum;
+    el('count').textContent='已评 '+count+' / '+paper.items.length;
+    el('status').textContent=count===paper.items.length?'全卷已评 · '+sum+' 分':'进度仅保存在本浏览器';
+    el('progress').value=count;
+    el('breakdown').textContent='自动 '+tf+' / '+autoTotal+'　自评 '+(sum-tf)+' / '+(total-autoTotal);
+    el('gap').disabled=count===paper.items.length;
+  }
+  function go(i,scroll=true){
+    pos=store.pos=i;
+    store.answers[i]??={};
+    showSolution=!!store.answers[i].opened;
+    draw();save();
+    if(scroll)window.scrollTo(0,0);
+  }
+  function fit(){
+    if(desk.hidden)return;
+    desk.querySelectorAll('.longmath').forEach(w=>w.replaceWith(w.firstChild));
+    desk.querySelectorAll('math,.pmat').forEach(m=>{
+      const parent=m.parentElement, css=getComputedStyle(parent);
+      const width=parent.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+      if(Math.max(m.scrollWidth,m.getBoundingClientRect().width)>width-4){
+        const w=document.createElement('span');w.className='longmath';m.before(w);w.append(m);
+      }
+    });
+  }
+  function draw(){
+    const q=paper.items[pos],a=store.answers[pos],tf=isAuto(q),scored=Number.isFinite(a.score);
+    const solution=el('explain'),work=el('work'),grade=el('grade');
+    el('kind').textContent=display(q);
+    const active=matches.findIndex(x=>x.id===itemKey(pos));
+    const marked=bookmarks.has(itemKey(pos));
+    el('star').textContent=marked?'★ 已收藏':'☆ 收藏';
+    el('star').setAttribute('aria-pressed',String(marked));
+    el('jump').selectedIndex=active;
+    el('value').textContent=q.pts+' 分';el('index').textContent=(active+1)+' / '+matches.length;
+    el('prompt').innerHTML=q.q;
+    el('prev').disabled=active<=0;el('next').disabled=active>=matches.length-1;
+    el('note').textContent=scored?'本题得分 '+a.score+' / '+q.pts:tf?'查看解析不计分':'草稿自动保存在本机';
+    grade.hidden=showSolution;grade.textContent=tf?'提交'+q.type:'对照答案自评';grade.disabled=!a.text?.trim();
+    grade.onclick=()=>{
+      if(tf)a.score=a.text===q.a?q.pts:0;
+      a.opened=showSolution=true;save();draw();
+    };
+    el('view').hidden=showSolution;
+    el('view').onclick=()=>{showSolution=true;draw()};
+    el('redo').hidden=!showSolution;
+    el('redo').textContent=a.opened?'重做本题':'返回作答';
+    el('redo').onclick=()=>{
+      if(a.opened){delete a.score;delete a.opened;if(tf)delete a.text}
+      showSolution=false;save();draw();
+    };
+    if(tf){
+      work.innerHTML=q.type==='选择'?'<div class="answers"><button>A</button><button>B</button></div>':'<div class="answers"><button>对</button><button>错</button></div>';
+      for(const b of work.firstChild.children){
+        const v=b.textContent;b.disabled=showSolution;
+        b.className=showSolution&&q.a===v?'good':a.text===v?(showSolution?'miss':'chosen'):'';
+        b.setAttribute('aria-pressed',String(a.text===v));
+        b.onclick=()=>{a.text=v;save();draw()};
+      }
+    }else{
+      const t=document.createElement('textarea');
+      t.rows=q.type==='填空'?3:7;t.setAttribute('aria-label','我的答案');
+      t.placeholder=q.type==='填空'?'按空格顺序写出答案，可用分号分隔。':'写下推导过程或结论，也可以在纸上计算后直接看解析。';
+      t.value=a.text||'';t.readOnly=showSolution;
+      t.oninput=()=>{a.text=t.value;grade.disabled=!t.value.trim();stats();save()};
+      work.replaceChildren(t);
+    }
+    solution.replaceChildren();
+    if(showSolution){
+      const cls=scored?(a.score===q.pts?'good':'miss'):'';
+      let desc=tf&&scored?(a.score?'回答正确':'回答错误')+' · 你的答案为'+a.text+'。':'';
+      const ref=(name,href)=>local?'<a target="_blank" rel="noopener" href="'+href+'">'+name+'</a>':name;
+      const knowledgeIds=[q.link,...(q.more||[])];
+      if(!paper.src && !q.link.startsWith('6-'))knowledgeIds.push('6-'+q.review);
+      const answer=paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
+        paper.src?paper.src+' · 第 '+q.page+' 页':ref('本卷答案第 '+q.key+' 页','历年卷/2024-2025矩阵理论I期末考试答案 (1).pdf#page='+String(q.key)[0]);
+      solution.innerHTML=`<div class="why"><div class="result ${cls}">${desc}<strong>参考答案</strong>　${q.a}</div>
+        <div id="paper-rating" class="line"></div>
+        <div class="topic">知识点 · ${q.topic}</div><div class="theory">${q.summary}</div><div class="topic">解题过程</div>
+        <ol>${q.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
+        <small>题源 · ${answer}</small><button id="paper-related">跨卷练习 · ${q.cat}</button></div>`;
+      knowledge.attach(solution.querySelector('.theory'),knowledgeIds,local?sources:null);
+      el('related').onclick=()=>{el('scope').selectedIndex=2;el('concept').value=q.cat;applyFilter();window.scrollTo(0,0)};
+      if(!tf){
+        const r=el('rating');r.style.marginTop='16px';
+        const s=document.createElement('select');s.setAttribute('aria-label','本题自评分');
+        s.add(new Option('选择分数',''));
+        for(let k=q.pts;k>=0;k-=Number.isInteger(q.pts)?1:0.5)s.add(new Option(k+' 分',k));
+        s.value=a.score??'';
+        const b=document.createElement('button');b.className='solid';b.textContent=scored?'修改得分':'记录得分';
+        b.disabled=true;s.onchange=()=>b.disabled=s.value==='';
+        b.onclick=()=>{a.score=Number(s.value);a.opened=true;save();draw()};
+        r.append('自评',s,b);
+      }
+    }
+    stats();fit();
+  }
+  el('choose').onchange=()=>{whole();init(Number(el('choose').value))};
+  const move=delta=>visit(matches[matches.findIndex(x=>x.id===itemKey(pos))+delta]);
+  el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
+  el('gap').onclick=()=>{
+    for(let j=1;j<=paper.items.length;j++){
+      const i=(pos+j)%paper.items.length;
+      if(!Number.isFinite(store.answers[i]?.score)){whole();go(i);return}
+    }
+  };
+  el('clear').onclick=()=>{
+    if(!confirm('确定清空这张试卷的答案、草稿和评分？日常练习记录会保留。'))return;
+    store={pos:0,answers:{}};whole();go(0);
+  };
+  function switchMode(on){
+    document.body.classList.toggle('paperOpen',on);desk.hidden=!on;
+    normal.setAttribute('aria-pressed',String(!on));exams.setAttribute('aria-pressed',String(on));
+    if(on){if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));else fit()}
+    window.scrollTo(0,0);
+  }
+  normal.onclick=()=>{if(location.hash==='#papers')location.hash='practice';else switchMode(false)};
+  exams.onclick=()=>{location.hash='papers'};
+  window.addEventListener('hashchange',()=>switchMode(location.hash==='#papers'));
+  document.addEventListener('keydown',e=>{
+    if(!desk.hidden||modes.contains(e.target))e.stopImmediatePropagation();
+  },true);
+  window.addEventListener('resize',fit);
+  switchMode(location.hash==='#papers');
+})();

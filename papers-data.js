@@ -1,0 +1,6545 @@
+const matrixPapers = [
+  {
+    "id": "2024-25-A",
+    "title": "2024–2025 学年 · 期末 A 卷",
+    "course": "矩阵理论与应用 I",
+    "items": [
+      {
+        "topic": "线性子空间的封闭性",
+        "q": "设 <math><mrow><mi>V</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mrow><mn>3</mn><mo>&#x000D7;</mo><mn>3</mn></mrow></msup><mo>&#x02223;</mo><mi>A</mi></mrow></math> 的行列式等于 <math><mrow><mn>0</mn><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>，则 <math><mrow><mi>V</mi></mrow></math> 在 <math><mrow><mi mathvariant=\"double-struck\">R</mi></mrow></math> 上定义的普通矩阵加法和数乘下构成一个线性空间。",
+        "a": "错",
+        "steps": [
+          "只需找到两个属于集合的矩阵，证明它们的和不属于该集合。",
+          "取 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>、<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。两者都有零对角元，行列式均为零。",
+          "但 <math><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mn>3</mn></msub></mrow></math>，行列式为 <math><mrow><mn>1</mn></mrow></math>。该集合对加法不封闭，所以不能构成线性空间。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "1",
+        "type": "判断",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "不同基下的坐标",
+        "q": "在有限维线性空间中，同一个向量在不同基下的坐标可能相同。",
+        "a": "对",
+        "steps": [
+          "题目说“可能”，只须给出一个例子。即使要求向量非零，也很容易构造。",
+          "在 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>2</mn></msup></mrow></math> 中取基 <math><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 和 <math><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。二者的第二个基向量不同。",
+          "取 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math>，则 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><msub><mi>e</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0</mn><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，两组坐标都是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。换基时有些向量的坐标可以保持不变。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "2",
+        "type": "判断",
+        "cat": "坐标与换基",
+        "link": "5-1",
+        "summary": "同一向量换基时坐标一般会改变，但若 Px=x，两组坐标仍相同。",
+        "ref": "专题 · 换基与相似 · 第 1 页"
+      },
+      {
+        "topic": "相似与 Jordan 块",
+        "q": "设 <math><mrow><mi>n</mi></mrow></math> 阶复方阵 <math><mrow><mi>A</mi></mrow></math>、<math><mrow><mi>B</mi></mrow></math> 有相同的特征多项式和最小多项式，则 <math><mrow><mi>A</mi></mrow></math> 与 <math><mrow><mi>B</mi></mrow></math> 一定相似。",
+        "a": "错",
+        "steps": [
+          "取 <math><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，令 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mi>J</mi><mo>&#x0002C;</mo><mi>J</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mi>J</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。两个方阵的阶数都是 4。",
+          "它们都是严格上三角矩阵，特征多项式同为 <math><mrow><msup><mi>&#x003BB;</mi><mn>4</mn></msup></mrow></math>。两者非零且平方均为零，所以最小多项式同为 <math><mrow><msup><mi>&#x003BB;</mi><mn>2</mn></msup></mrow></math>。",
+          "每个 <math><mrow><mi>J</mi></mrow></math> 的秩为 1，故 <math><mrow><mi>A</mi></mrow></math> 的秩为 2，<math><mrow><mi>B</mi></mrow></math> 的秩为 1。相似变换保持秩，反例成立。",
+          "特征多项式只给出每个特征值对应的总阶数，最小多项式只给出最大块阶数。还要知道其余各块的大小和个数。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "3",
+        "type": "判断",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页",
+        "more": [
+          "3-30",
+          "3-27"
+        ]
+      },
+      {
+        "topic": "矩阵乘积的列空间与零空间",
+        "q": "设 <math><mrow><mi>A</mi></mrow></math>、<math><mrow><mi>B</mi></mrow></math> 均是 <math><mrow><mi>n</mi></mrow></math> 阶复方阵，则 <math><mrow><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02286;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02286;</mo><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+        "a": "对",
+        "steps": [
+          "按定义，列空间由所有可能的输出构成，零空间由使输出为零的输入构成。",
+          "任取 <math><mrow><mi>y</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，存在 <math><mrow><mi>x</mi></mrow></math> 使 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>B</mi><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。令 <math><mrow><mi>z</mi><mo>&#x0003D;</mo><mi>B</mi><mi>x</mi></mrow></math>，就有 <math><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>A</mi><mi>z</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "任取 <math><mrow><mi>x</mi><mo>&#x02208;</mo><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，都有 <math><mrow><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，从而 <math><mrow><mi>A</mi><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mi>A</mi><mn>0</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，所以 <math><mrow><mi>x</mi><mo>&#x02208;</mo><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。看输出时关注左因子，看被消去的输入时关注右因子。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "4",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "核由齐次方程得到，像由变换矩阵的主元列张成。核的维数加秩等于定义域维数。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
+      },
+      {
+        "topic": "矩阵正弦与可逆性",
+        "q": "设 <math><mrow><mi>A</mi></mrow></math> 是 <math><mrow><mi>n</mi></mrow></math> 阶可逆复方阵，则 <math><mrow><mi>sin</mi><mi>A</mi></mrow></math> 必可逆。",
+        "a": "错",
+        "steps": [
+          "取 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><msub><mi>I</mi><mi>n</mi></msub></mrow></math>，其行列式为 <math><mrow><msup><mi>&#x003C0;</mi><mi>n</mi></msup><mo>&#x02260;</mo><mn>0</mn></mrow></math>，满足题设。",
+          "由正弦幂级数，每次幂 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C0;</mi><msub><mi>I</mi><mi>n</mi></msub><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mo>&#x0003D;</mo><msup><mi>&#x003C0;</mi><mi>k</mi></msup><msub><mi>I</mi><mi>n</mi></msub></mrow></math>，因此 <math><mrow><mi>sin</mi><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003C0;</mi><msub><mi>I</mi><mi>n</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>sin</mi><mi>&#x003C0;</mi><mo stretchy=\"false\">&#x00029;</mo><msub><mi>I</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "可逆只排除了零特征值。要使 <math><mrow><mi>sin</mi><mi>A</mi></mrow></math> 可逆，必须排除正弦函数的所有零点，即每个特征值都不能是 <math><mrow><mi>&#x003C0;</mi></mrow></math> 的整数倍。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "5",
+        "type": "判断",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "正交变换与基的选择",
+        "q": "设 <math><mrow><mi>T</mi></mrow></math> 是 <math><mrow><mi>n</mi></mrow></math> 维欧氏空间 <math><mrow><mi>V</mi></mrow></math> 的一个正交变换，则 <math><mrow><mi>T</mi></mrow></math> 对应的矩阵一定是正交矩阵。",
+        "a": "错",
+        "steps": [
+          "取 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。交换坐标保持内积，所以它确实是正交变换。选一组基 <math><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "因为 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><msub><mi>e</mi><mn>1</mn></msub></mrow></math>，把两组坐标按列排列得到 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "计算 <math><mrow><msup><mi>C</mi><mi>T</mi></msup><mi>C</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02260;</mo><mi>I</mi></mrow></math>，故该矩阵不正交。",
+          "一般基下有 <math><mrow><msup><mi>C</mi><mi>T</mi></msup><mi>G</mi><mi>C</mi><mo>&#x0003D;</mo><mi>G</mi></mrow></math>，其中 <math><mrow><mi>G</mi></mrow></math> 是基的度量矩阵。若补上“在标准正交基下”，就有 <math><mrow><mi>G</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math>，结论成立。",
+          "再看斜基 β=((1,0)ᵀ,(1,1)ᵀ)。逆时针转 90° 后两列坐标为 (−1,1)ᵀ、(−2,1)ᵀ。C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>-2</span><span>1</span><span>1</span></span>，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>2</span></span>。此时 CᵀGC=G，直接验算 CᵀC 却不等于 I。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "6",
+        "type": "判断",
+        "cat": "正交变换与基",
+        "link": "2-12",
+        "summary": "一般基用度量矩阵 G 衡量长度，正交变换满足 CᵀGC=G。标准正交基下 G=I，此时可直接检查 CᵀC=I。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 12 页",
+        "more": [
+          "1-10"
+        ]
+      },
+      {
+        "topic": "可交换正规矩阵的同时酉对角化",
+        "q": "设 <math><mrow><mi>A</mi></mrow></math>、<math><mrow><mi>B</mi></mrow></math> 均是正规复矩阵，且 <math><mrow><mi>A</mi><mi>B</mi><mo>&#x0003D;</mo><mi>B</mi><mi>A</mi></mrow></math>，则 <math><mrow><mi>A</mi><mi>B</mi></mrow></math> 和 <math><mrow><mi>B</mi><mi>A</mi></mrow></math> 均是正规矩阵。",
+        "a": "对",
+        "steps": [
+          "由正规矩阵谱定理，<math><mrow><mi>A</mi></mrow></math> 的不同特征子空间互相正交，直和为全空间。对 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>x</mi></mrow></math>，由交换性得 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>B</mi><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>B</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>B</mi><mi>x</mi></mrow></math>。",
+          "因此每个特征子空间都在 <math><mrow><mi>B</mi></mrow></math> 下不变。在按这些子空间分组的标准正交基下，<math><mrow><mi>B</mi></mrow></math> 分块对角，且正规性保证每个块都正规。",
+          "在每块内部再酉对角化 <math><mrow><mi>B</mi></mrow></math>，此时 <math><mrow><mi>A</mi></mrow></math> 在该块内是数量矩阵，仍为对角形。于是有同一酉矩阵 <math><mrow><mi>U</mi></mrow></math> 使 <math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>A</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>1</mn></msub></mrow></math>，<math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>B</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>2</mn></msub></mrow></math>。",
+          "所以 <math><mrow><msup><mi>U</mi><mi>H</mi></msup><mi>A</mi><mi>B</mi><mi>U</mi><mo>&#x0003D;</mo><msub><mi>D</mi><mn>1</mn></msub><msub><mi>D</mi><mn>2</mn></msub></mrow></math> 为对角矩阵。能酉对角化就正规，又 <math><mrow><mi>B</mi><mi>A</mi><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi></mrow></math>，故二者均正规。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "7",
+        "type": "判断",
+        "cat": "可交换与正规矩阵",
+        "link": "3-18",
+        "summary": "可交换使每个特征子空间保持不变，正规性允许在各块中取标准正交特征向量。由此可同时酉对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 18 页"
+      },
+      {
+        "topic": "谱范数与 Frobenius 范数",
+        "q": "设 <math><mrow><mi>A</mi></mrow></math> 是 <math><mrow><mi>n</mi></mrow></math> 阶复方阵，则 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mn>2</mn></msub><mo>&#x02264;</mo><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub></mrow></math>。",
+        "a": "对",
+        "steps": [
+          "按从大到小排列奇异值 <math><mrow><msub><mi>&#x003C3;</mi><mn>1</mn></msub><mo>&#x02265;</mo><mo>&#x022EF;</mo><mo>&#x02265;</mo><msub><mi>&#x003C3;</mi><mi>n</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math>，谱范数等于最大的奇异值 <math><mrow><msub><mi>&#x003C3;</mi><mn>1</mn></msub></mrow></math>。",
+          "Frobenius 范数的平方为 <math><mrow><mo>tr</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mi>H</mi></msup><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msubsup><mi>&#x003C3;</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>。",
+          "各项都非负，故 <math><mrow><msubsup><mi>&#x003C3;</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02264;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msubsup><mi>&#x003C3;</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>。开平方即得结论。等号成立当且仅当其余奇异值全为零，即秩不超过 1。",
+          "例如 A=diag(3,4)，最大奇异值为 4，平方和开根号为 5。若改成 diag(0,4)，两个范数就都是 4。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "8",
+        "type": "判断",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "比较时把两个范数都写成奇异值的函数。一个只看最大项，另一个把所有项的平方加起来再开根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "Jordan 块与条件收敛",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则级数 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></mfrac><msup><mi>A</mi><mi>k</mi></msup></mrow></math> 收敛但不绝对收敛。",
+        "a": "对",
+        "steps": [
+          "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>I</mi></mrow></math>。仅有 <math><mrow><msub><mi>N</mi><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math> 非零，因而 <math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。这里 <math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，要逐项分析收敛性。",
+          "把 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>N</mi></mrow></math> 作二项式展开。含 <math><mrow><mi>N</mi></mrow></math> 二次及以上的项全部消失，得到 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>N</mi></mrow></math>。",
+          "除以 <math><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math>。对角元产生 <math><mrow><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mi>k</mi><mn>2</mn></msup></mrow></math>，绝对收敛。第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 项产生 <math><mrow><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0002F;</mo><mi>k</mi></mrow></math>，按交错级数判别法收敛。其余元素为零，故矩阵级数收敛。",
+          "但 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x02265;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math>，而调和级数发散。有限维空间中范数等价，所以该级数仅条件收敛。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "9",
+        "type": "判断",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "矩阵范数与向量范数的相容性",
+        "q": "<math><mrow><mo>&#x02200;</mo><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>n</mi></mrow></msup></mrow></math>，<math><mrow><mi>x</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mi>n</mi></msup></mrow></math>，若向量范数 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub></mrow></math> 与矩阵范数 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>m</mi></msub></mrow></math> 满足不等式 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub><mo>&#x02265;</mo><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>m</mi></msub><msub><mrow><mo stretchy=\"false\">‖</mo><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub></mrow></math>，则称矩阵范数 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>m</mi></msub></mrow></math> 与向量范数 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub></mrow></math> 是相容的。",
+        "a": "错",
+        "steps": [
+          "相容性的定义是 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub><mo>&#x02264;</mo><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>m</mi></msub><msub><mrow><mo stretchy=\"false\">‖</mo><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mi>v</mi></msub></mrow></math>。矩阵范数给出向量长度放大倍数的上界。",
+          "取 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，使用谱范数与向量 2 范数，这是一对相容范数。",
+          "此时 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，而 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mn>2</mn></msub><msub><mrow><mo stretchy=\"false\">‖</mo><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。题中的方向会得到 <math><mrow><mn>0</mn><mo>&#x02265;</mo><mn>1</mn></mrow></math>，因此不能作为相容性定义。"
+        ],
+        "pts": 2,
+        "review": 6,
+        "key": 1,
+        "sec": "一 判断题",
+        "label": "10",
+        "type": "判断",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "解空间的交与秩",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><msub><mi>V</mi><mn>1</mn></msub></mrow></math> 和 <math><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow></math> 分别是齐次方程组 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 和 <math><mrow><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的解空间，则 <math><mrow><mi>dim</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>V</mi><mn>1</mn></msub><mo>&#x02229;</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo></mrow></math> ____。",
+        "a": "<math><mrow><mn>1</mn></mrow></math>",
+        "steps": [
+          "对 A 作行变换。用第一行减去第二行得到 (0,1,0,−1)，以它消去第二列的其他元素，得到 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>2</span><span>0</span><span>1</span><span>0</span><span>-1</span></span>。",
+          "第 1、2 列有主元，故 rank A=2。共有 4 个未知量，dim V₁=4−2=2。令 x₃=s，x₄=t，得到 x₂=t，x₁=−s−2t。",
+          "所以 x=s(−1,0,1,0)ᵀ+t(−2,1,0,1)ᵀ。这两个向量是基础解系。即使另找到第三个解，它也一定能由这两个向量线性表示。",
+          "把 x 代入 Bx=0，两行依次给出 −2s−4t=0 和 2s+4t=0。两式互为相反数，只多了一个独立约束 s=−2t。",
+          "代回得 x=t(0,1,−2,1)ᵀ，只剩一个自由变量，所以交空间维数为 1。也可以把 A、B 上下拼接，得到秩为 3 的矩阵，直接计算 4−3=1。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "1",
+        "type": "填空",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "先数自由变量，得到每个解空间的维数。求交集时要让同一个向量同时满足两组方程。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页",
+        "more": [
+          "1-13"
+        ]
+      },
+      {
+        "topic": "由系数矩阵判断线性无关",
+        "q": "已知向量组 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub></mrow></math> 线性无关，若向量组 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mi>k</mi><msub><mi>&#x003B1;</mi><mn>1</mn></msub></mrow></math> 也线性无关，则 <math><mrow><mi>k</mi></mrow></math> 应满足 ____。",
+        "a": "<math><mrow><mi>k</mi><mo>&#x02260;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>",
+        "steps": [
+          "以原向量组作为其张成空间的基，把新向量对应的系数逐列写出。",
+          "得到系数矩阵 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>k</mi></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。新向量组线性无关等价于 <math><mrow><mi>C</mi></mrow></math> 可逆。",
+          "沿第一行展开，<math><mrow><mo movablelimits=\"true\">det</mo><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>k</mi></mrow></math>，故 <math><mrow><mi>k</mi><mo>&#x02260;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>。检验边界，若 <math><mrow><mi>k</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，第一个新向量减第二个再加第三个恰好为零。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "2",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "秩一投影与行列式",
+        "q": "设 <math><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mi>w</mi><msup><mi>w</mi><mi>T</mi></msup></mrow></math>，<math><mrow><mi>w</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo stretchy=\"false\">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">]</mo><mi>T</mi></msup><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>n</mi></msup></mrow></math>，则 <math><mrow><mi>M</mi></mrow></math> 的行列式等于 ____。",
+        "a": "<math><mrow><mn>0</mn></mrow></math>",
+        "steps": [
+          "向量 <math><mrow><mi>w</mi></mrow></math> 的每个分量都是 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></math>，所以 <math><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。",
+          "计算 <math><mrow><mi>M</mi><mi>w</mi><mo>&#x0003D;</mo><mi>w</mi><mo>&#x02212;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。由于 <math><mrow><mi>w</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，矩阵 <math><mrow><mi>M</mi></mrow></math> 存在非零核向量，故行列式为零。",
+          "几何上它把向量投影到 <math><mrow><mi>w</mi></mrow></math> 的正交补。注意反射矩阵写作 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mn>2</mn><mi>w</mi><msup><mi>w</mi><mi>T</mi></msup></mrow></math>，多了系数 2。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "3",
+        "type": "填空",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "矩阵与向量的三种范数",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mn>1</mn></msub><mo>&#x0003D;</mo></mrow></math> ____，<math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mi>x</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mo>&#x0221E;</mo></mrow></msub><mo>&#x0003D;</mo></mrow></math> ____，<math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo></mrow></math> ____。",
+        "a": "<math><mrow><mn>4</mn></mrow></math>，<math><mrow><mn>3</mn></mrow></math>，<math><mrow><msqrt><mrow><mn>18</mn></mrow></msqrt></mrow></math>",
+        "steps": [
+          "矩阵 1 范数取最大绝对列和。三列的绝对值之和都是 <math><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>4</mn></mrow></math>。",
+          "<math><mrow><mi>A</mi><mi>x</mi></mrow></math> 是第 1 列加第 3 列，结果是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。这里取向量无穷范数，即最大的分量绝对值 3。",
+          "矩阵有三个 2 和六个 1，因此 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>3</mn><mo>&#x000B7;</mo><msup><mn>2</mn><mn>2</mn></msup><mo>&#x0002B;</mo><mn>6</mn><mo>&#x000B7;</mo><msup><mn>1</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><mn>18</mn></mrow></msqrt></mrow></math>。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "4",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "几何重数与 Jordan 块数",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">R</mi><mrow><mn>3</mn><mo>&#x000D7;</mo><mn>3</mn></mrow></msup></mrow></math>，特征值 <math><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> 是三重根且其只有一个线性无关的特征向量，则 <math><mrow><mi>A</mi></mrow></math> 的 Jordan 标准形是 ____。",
+        "a": "<math><mrow><msub><mi>J</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>",
+        "steps": [
+          "三重根说明对应 2 的所有 Jordan 块总阶数为 3。矩阵是三阶，所以没有其他特征值。",
+          "只有一个线性无关的特征向量说明几何重数是 1。几何重数等于这个特征值对应的 Jordan 块数。",
+          "故只能有一个三阶块。主对角线全为 2，紧贴主对角线的上方两项为 1，其余为 0。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "5",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "盖尔圆盘与单纯矩阵",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>7</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>5</mn></mtd><mtd><mi mathvariant=\"normal\">i</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>6</mn><mi mathvariant=\"normal\">i</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，则 <math><mrow><mi>A</mi></mrow></math> ____（填“是”或者“不是”）单纯矩阵。",
+        "a": "是",
+        "steps": [
+          "按行计算盖尔圆盘。三行的圆心依次是 <math><mrow><mn>7</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>6</mn><mi mathvariant=\"normal\">i</mi></mrow></math>，非对角元绝对值之和依次是 <math><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math>。",
+          "三对圆心距分别为 <math><mrow><mn>12</mn><mo>&#x0002C;</mo><msqrt><mrow><mn>85</mn></mrow></msqrt><mo>&#x0002C;</mo><msqrt><mrow><mn>61</mn></mrow></msqrt></mrow></math>，对应半径和为 <math><mrow><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn></mrow></math>。每个距离都大于对应半径和，三个闭圆盘两两分离。",
+          "由盖尔圆盘的隔离定理，每个孤立圆盘内恰有一个特征值，按代数重数计。因此有三个互异特征值，矩阵可对角化，即为单纯矩阵。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "6",
+        "type": "填空",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "选取极大无关列作满秩分解",
+        "q": "<math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>A</mi></mrow></math> 的满秩分解为 ____。",
+        "a": "一种结果是 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>F</mi><mi>G</mi></mrow></math>，其中 <math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+        "steps": [
+          "记各列为 <math><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>4</mn></msub></mrow></math>。前两列不成比例，而 <math><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>&#x0003D;</mo><msub><mi>c</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></math>，所以秩为 2。",
+          "令 <math><mrow><mi>F</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。将原矩阵每列在这组基下的坐标作为 <math><mrow><mi>G</mi></mrow></math> 的列，依次为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002C;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。",
+          "<math><mrow><mi>F</mi></mrow></math> 列满秩，<math><mrow><mi>G</mi></mrow></math> 前两列构成单位阵，故行满秩。核对 <math><mrow><mi>F</mi><mi>G</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math> 即可。分解不唯一，满足上述条件的其他分解也正确。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "7",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "矩阵幂极限与等比数列",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>a</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>a</mi><mo>&#x02208;</mo><mi mathvariant=\"double-struck\">R</mi></mrow></math>，若极限 <math><mrow><msub><mo>lim</mo><mrow><mi>k</mi><mo>&#x02192;</mo><mo>&#x0221E;</mo></mrow></msub><msup><mi>A</mi><mi>k</mi></msup></mrow></math> 存在，则 <math><mrow><mi>a</mi></mrow></math> 的取值范围是 ____。",
+        "a": "<math><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003C;</mo><mi>a</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math>",
+        "steps": [
+          "逐次相乘得 <math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn><mo>&#x0002B;</mo><mi>a</mi><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msup><mi>a</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><msup><mi>a</mi><mi>k</mi></msup></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。极限存在要求右上角和右下角都收敛。",
+          "若 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>a</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>，则 <math><mrow><msup><mi>a</mi><mi>k</mi></msup><mo>&#x02192;</mo><mn>0</mn></mrow></math>，右上角趋于 <math><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，故极限存在，且左上角始终为 1。",
+          "若 <math><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>a</mi><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003E;</mo><mn>1</mn></mrow></math>，右下角无界。若 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math>，右下角振荡。若 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，右上角等于 <math><mrow><mi>k</mi></mrow></math>，同样发散。故只取开区间。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "8",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "4-17",
+        "summary": "判断幂极限先区分极限为零和极限存在。λ=1 对应的一阶块可保留，其他根须在单位圆内。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 17 页"
+      },
+      {
+        "topic": "矩阵幂张成的空间与最小多项式",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，定义集合 <math><mrow><msub><mi>S</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x0007B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub><msup><mi>A</mi><mi>i</mi></msup><mo>&#x0002C;</mo><mo>&#x02200;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02208;</mo><mi mathvariant=\"double-struck\">R</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>，则 <math><mrow><msub><mi>S</mi><mi>A</mi></msub></mrow></math> ____（填“是”或者“不是”）线性空间，若“是”的话，则 <math><mrow><msub><mi>S</mi><mi>A</mi></msub></mrow></math> 的维数是 ____，若“不是”的话，请给出理由 ____。",
+        "a": "是，维数为 <math><mrow><mn>3</mn></mrow></math>。按收敛级数的和理解。",
+        "steps": [
+          "令 <math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math>。直接相乘，<math><mrow><msup><mi>N</mi><mn>2</mn></msup></mrow></math> 仅第 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 项为 1，<math><mrow><msup><mi>N</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。由主对角、第一条上副对角和右上角依次比较可知 <math><mrow><mi>I</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x0002C;</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></math> 线性无关。",
+          "对非负整数 <math><mrow><mi>i</mi></mrow></math>，<math><mrow><msup><mi>A</mi><mi>i</mi></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>i</mi><mi>N</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>i</mi><mo stretchy=\"false\">&#x00028;</mo><mi>i</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>N</mi><mn>2</mn></msup></mrow></math>。另外 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mi>N</mi><mo>&#x0002B;</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></math>，所以所有部分和均在 <math><mrow><mi>W</mi><mo>&#x0003D;</mo><mo>span</mo><mo stretchy=\"false\">&#x0007B;</mo><mi>I</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x0002C;</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x0007D;</mo></mrow></math> 内。",
+          "有限维子空间 <math><mrow><mi>W</mi></mrow></math> 是闭的，收敛级数的和仍在 <math><mrow><mi>W</mi></mrow></math> 内。反过来，<math><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math>，<math><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mi>A</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn><mi>A</mi><mo>&#x0002B;</mo><mi>I</mi></mrow></math>，所以 <math><mrow><mi>W</mi></mrow></math> 中任意元素用有限项便能表示。由此 <math><mrow><msub><mi>S</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mi>W</mi></mrow></math>。",
+          "原题的任意实系数不保证收敛。例如令每项系数为 1，主对角的部分和就会发散。参考答案将集合解释为所有实际存在的和。"
+        ],
+        "pts": 4,
+        "review": 7,
+        "key": 1,
+        "sec": "二 填空题",
+        "label": "9",
+        "type": "填空",
+        "cat": "最小多项式",
+        "link": "3-15",
+        "summary": "最小多项式整除一切零化多项式。若其次数为 d，则 I 到 A 的 d−1 次幂线性无关，更高次幂均可降次。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 15 页"
+      },
+      {
+        "topic": "线性变换的定义与基下矩阵",
+        "q": "设 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup></mrow></math> 中的一组基为 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，<math><mrow><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，<math><mrow><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。对 <math><mrow><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup></mrow></math> 中任意的向量 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>2</mn></msub><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>3</mn></msub><msub><mi>&#x003B1;</mi><mn>3</mn></msub></mrow></math>，<math><mrow><msub><mi>k</mi><mi>j</mi></msub><mo>&#x02208;</mo><mi mathvariant=\"double-struck\">R</mi></mrow></math>，<math><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn></mrow></math>，定义变换 <math><mrow><mi>T</mi></mrow></math> 为 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>k</mi><mn>1</mn></msub><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mn>2</mn></msub><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mn>3</mn></msub><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，其中 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，<math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，<math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。<br>（1）证明 <math><mrow><mi>T</mi></mrow></math> 是线性变换。<br>（2）求 <math><mrow><mi>T</mi></mrow></math> 在基 <math><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B1;</mi><mn>3</mn></msub></mrow></math> 下的矩阵。",
+        "a": "<math><mrow><mi>T</mi></mrow></math> 是线性变换，<math><mrow><mo stretchy=\"false\">[</mo><mi>T</mi><msub><mo stretchy=\"false\">]</mo><mrow><mi>&#x003B1;</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>3</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+        "steps": [
+          "（1）设 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math>，<math><mrow><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>l</mi><mi>j</mi></msub><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math>。基下坐标唯一，定义良好。对任意实数 <math><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></math>，向量 <math><mrow><mi>s</mi><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mi>y</mi></mrow></math> 的第 <math><mrow><mi>j</mi></mrow></math> 个坐标为 <math><mrow><mi>s</mi><msub><mi>k</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mi>t</mi><msub><mi>l</mi><mi>j</mi></msub></mrow></math>。",
+          "依定义 <math><mrow><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><mi>x</mi><mo>&#x0002B;</mo><mi>t</mi><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02211;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>s</mi><msub><mi>k</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mi>t</mi><msub><mi>l</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>&#x003B1;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>t</mi><mi>T</mi><mo stretchy=\"false\">&#x00028;</mo><mi>y</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，同时得到可加性与齐次性。",
+          "（2）将基向量及其像分别按列排列。记 <math><mrow><mi>P</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，<math><mrow><mi>Y</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。矩阵 <math><mrow><mi>Y</mi></mrow></math> 的列是像的标准坐标，还须换到题设基。",
+          "所求矩阵 <math><mrow><mi>C</mi></mrow></math> 满足 <math><mrow><mi>P</mi><mi>C</mi><mo>&#x0003D;</mo><mi>Y</mi></mrow></math>。对增广矩阵 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>P</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 行化简，或求得 <math><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math> 后计算 <math><mrow><mi>C</mi><mo>&#x0003D;</mo><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>Y</mi></mrow></math>。",
+          "例如第一列是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>，代回 <math><mrow><mo>&#x02212;</mo><msub><mi>&#x003B1;</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003B1;</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。其余两列依次是 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>、<math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
+        ],
+        "pts": 13,
+        "review": 3,
+        "key": "1–2",
+        "sec": "解答题",
+        "label": "三",
+        "type": "解答",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "谱分解与矩阵高次幂",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，试求解以下问题。<br>（1）求 <math><mrow><mi>A</mi></mrow></math> 的谱分解。<br>（2）计算 <math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup></mrow></math>（用谱阵表示即可）。",
+        "a": "<math><mrow><mi>A</mi><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>5</mn><msub><mi>E</mi><mn>5</mn></msub><mo>&#x02212;</mo><mn>5</mn><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>，<math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。下标表示对应特征值。",
+        "steps": [
+          "（1）沿第一列展开，<math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mn>16</mn><mo stretchy=\"false\">]</mo></mrow></math>。得到三个互异特征值 <math><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>5</mn></mrow></math>，所以可对角化。",
+          "对每个特征值，用在该点取 1、其余两点取 0 的插值多项式构造谱阵。代入 <math><mrow><mi>A</mi></mrow></math> 得 <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>24</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "同理 <math><mrow><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>40</mn><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。",
+          "最后 <math><mrow><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>5</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>60</mn><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。三者之和为 <math><mrow><mi>I</mi></mrow></math>，按特征值加权相加即得 <math><mrow><mi>A</mi></mrow></math>。",
+          "（2）各谱阵幂等，且不同谱阵的乘积为零。故 <math><mrow><msup><mi>A</mi><mrow><mn>100</mn></mrow></msup><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msup><mn>5</mn><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mn>5</mn></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>5</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mn>100</mn></mrow></msup><msub><mi>E</mi><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msub></mrow></math>。因指数是偶数，后两项可以合并。"
+        ],
+        "pts": 13,
+        "review": 5,
+        "key": "2–3",
+        "sec": "解答题",
+        "label": "四",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "Jordan 标准形与矩阵指数",
+        "q": "已知矩阵 <math><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，试求解以下问题。<br>（1）求 <math><mrow><mi>A</mi></mrow></math> 的 Jordan 标准形 <math><mrow><mi>J</mi></mrow></math>。<br>（2）求矩阵指数函数 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup></mrow></math>。",
+        "a": "<math><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。令 <math><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math>，则 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mi>t</mi><msup><mi>e</mi><mi>t</mi></msup><mi>B</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">[</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><msup><mi>e</mi><mi>t</mi></msup><mo stretchy=\"false\">]</mo><msup><mi>B</mi><mn>2</mn></msup></mrow></math>。",
+        "steps": [
+          "（1）沿第二列展开，<math><mrow><mo movablelimits=\"true\">det</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>3</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mn>4</mn><mo stretchy=\"false\">]</mo><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math>。",
+          "<math><mrow><mi>B</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>，第三行是第一行的两倍，前两行独立。故秩为 2，特征值 1 的几何重数为 1，只能有一个二阶块，另有一个特征值 2 的一阶块。",
+          "（2）最小多项式为 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。对 <math><mrow><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>z</mi></mrow></msup></mrow></math>，令二次多项式 <math><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><mi>w</mi><mo stretchy=\"false\">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math> 在 1 处匹配函数值和一阶导数，在 2 处匹配函数值。",
+          "于是 <math><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>v</mi><mo>&#x0003D;</mo><mi>t</mi><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>。由此 <math><mrow><mi>w</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>。每个 Jordan 块所需的函数值及导数均相同，故 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup><mo>&#x0003D;</mo><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。",
+          "算得 <math><mrow><msup><mi>B</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。记 <math><mrow><mi>a</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>t</mi></msup></mrow></math>，<math><mrow><mi>b</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow></math>，展开结果为 <math><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd><mtd><mn>0</mn></mtd><mtd><mi>t</mi><mi>a</mi></mtd></mtr><mtr><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>b</mi><mo>&#x02212;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>4</mn><mi>t</mi><mi>a</mi></mtd><mtd><mn>0</mn></mtd><mtd><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2</mn><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mi>a</mi></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>。代入 <math><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得 <math><mrow><mi>I</mi></mrow></math>，在零点求导得 <math><mrow><mi>A</mi></mrow></math>。"
+        ],
+        "pts": 13,
+        "review": 4,
+        "key": "3–4",
+        "sec": "解答题",
+        "label": "五",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页",
+        "more": [
+          "3-30"
+        ]
+      },
+      {
+        "topic": "小范数条件下的逆矩阵估计",
+        "q": "设 <math><mrow><mi>A</mi><mo>&#x02208;</mo><msup><mi mathvariant=\"double-struck\">C</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>n</mi></mrow></msup></mrow></math>，<math><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></math> 是某一矩阵范数，若 <math><mrow><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>，证明 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 可逆且 <math><mrow><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mfrac><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></mfrac></mrow></math>。",
+        "a": "<math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 可逆，且 <math><mrow><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mfrac><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo></mrow></mfrac></mrow></math>。",
+        "steps": [
+          "先证可逆。由矩阵范数的次乘性及谱半径估计，<math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math>。于是 1 不可能是 <math><mrow><mi>A</mi></mrow></math> 的特征值。",
+          "若 <math><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi></mrow></math> 不可逆，则存在非零 <math><mrow><mi>x</mi></mrow></math> 使 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，即 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math>，矛盾。因此可令 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>。",
+          "由 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math> 得 <math><mrow><mi>X</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>A</mi><mi>X</mi></mrow></math>。利用三角不等式和次乘性，<math><mrow><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo><mo>&#x0002B;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo></mrow></math>。",
+          "移项后 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy=\"false\">‖</mo><mi>A</mi><mo stretchy=\"false\">‖</mo><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">‖</mo><mi>X</mi><mo stretchy=\"false\">‖</mo><mo>&#x02264;</mo><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math>。因括号内严格为正，两边同除即得。一般矩阵范数的 <math><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow></math> 必须保留，例如 <math><mrow><msub><mrow><mo stretchy=\"false\">‖</mo><mi>I</mi><mo stretchy=\"false\">‖</mo></mrow><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mi>n</mi></msqrt></mrow></math>。"
+        ],
+        "pts": 5,
+        "review": 5,
+        "key": "4–5",
+        "sec": "解答题",
+        "label": "六",
+        "type": "解答",
+        "cat": "Neumann 级数",
+        "link": "6-5",
+        "summary": "若 ‖C‖<1 则 I−C 可逆。遇到 A+B 时可先提取可逆因子，再对剩余项估计。",
+        "ref": "历年卷分析 · 第 5 页",
+        "more": [
+          "4-19"
+        ]
+      }
+    ],
+    "note": "按原题顺序练习。判断每题 2 分，填空每题 4 分。"
+  },
+  {
+    "id": "23s",
+    "title": "2023 春 · 6 月 12 日",
+    "src": "矩阵理论题目.zip · 2023春矩阵试题",
+    "note": "试题原卷，解析按题面推导。",
+    "items": [
+      {
+        "topic": "广义逆定义",
+        "q": "减号逆 A⁻ 具有性质 A⁻AA⁻=A⁻。",
+        "a": "错",
+        "steps": [
+          "减号逆只要求 AA⁻A=A。",
+          "取 A=diag(1,0)，选 A⁻=I，满足定义。",
+          "此时 A⁻AA⁻=A≠I，所述等式还需要第二个 Penrose 条件。"
+        ],
+        "sec": "一 判断题",
+        "label": "1",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "线性空间公理",
+        "q": "在 ℝ² 中用普通加法，定义数乘 k∘(a,b)ᵀ=(ka,0)ᵀ，构成线性空间。",
+        "a": "错",
+        "steps": [
+          "数乘单位元必须满足 1∘x=x。",
+          "取 x=(0,1)ᵀ，则 1∘x=(0,0)ᵀ。",
+          "单位元公理不成立。"
+        ],
+        "sec": "一 判断题",
+        "label": "2",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "线性判别",
+        "q": "α 是 V 中固定非零向量，Tx=x+α 对所有 x∈V 成立，则 T 是线性变换。",
+        "a": "错",
+        "steps": [
+          "线性变换须将零映到零。",
+          "代入 x=0 得 T0=α。",
+          "已知 α≠0，故平移不线性。"
+        ],
+        "sec": "一 判断题",
+        "label": "3",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "线性变换",
+        "link": "2-4",
+        "summary": "判线性可检验 T(sx+ty)=sT(x)+tT(y)。判断特征值 λ 能否出现，可改查 T−λI 是否有非零核。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 4 页"
+      },
+      {
+        "topic": "幂零矩阵",
+        "q": "三阶方阵 A≠0，Aᵏ=0，k&gt;1，则 A 不能相似对角化。",
+        "a": "对",
+        "steps": [
+          "任一特征值满足 λᵏ=0。",
+          "若可对角化，对角形只能为零阵。",
+          "与零阵相似的只有零阵，与题设矛盾。"
+        ],
+        "sec": "一 判断题",
+        "label": "4",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "谱半径",
+        "q": "方阵 A 的特征根 λ 和谱半径 ρ(A) 满足 ｜λ｜≤ρ(A)≤<span class=\"pnorm\">‖A‖<sub>1</sub></span>。",
+        "a": "对",
+        "steps": [
+          "谱半径是最大特征值模。",
+          "取特征向量 x，得 ｜λ｜<span class=\"pnorm\">‖x‖<sub>1</sub></span>=<span class=\"pnorm\">‖Ax‖<sub>1</sub></span>≤<span class=\"pnorm\">‖A‖<sub>1</sub></span><span class=\"pnorm\">‖x‖<sub>1</sub></span>。",
+          "约去非零范数再取最大值。"
+        ],
+        "sec": "一 判断题",
+        "label": "5",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "矩阵余弦",
+        "q": "若矩阵 A 可逆，则 cos A 也可逆。",
+        "a": "错",
+        "steps": [
+          "取 A=(π/2)I，它可逆。",
+          "代入余弦幂级数得到 cos A=cos(π/2)I=0。",
+          "零矩阵不可逆。"
+        ],
+        "sec": "一 判断题",
+        "label": "6",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "矩阵欧拉公式",
+        "q": "若 A 是 n 阶方阵，则 <math><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>A</mi></mrow></msup><mo>&#x0003D;</mo><mi>cos</mi><mi>A</mi><mo>&#x0002B;</mo><mi>i</mi><mi>sin</mi><mi>A</mi></mrow></math>。",
+        "a": "对",
+        "steps": [
+          "展开指数幂级数，按奇偶次幂分组。",
+          "偶次项系数含 i²ᵏ=(−1)ᵏ，和为 cos A。",
+          "奇次项恰为 i sin A，绝对收敛允许分组。"
+        ],
+        "sec": "一 判断题",
+        "label": "7",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "幂等矩阵",
+        "q": "A∈ℂⁿˣⁿ 满足 A²=A，则 Aᴴ 和 I−A 均幂等。",
+        "a": "对",
+        "steps": [
+          "对原等式取共轭转置得 (Aᴴ)²=Aᴴ。",
+          "展开 (I−A)²=I−2A+A²。",
+          "以 A 代 A² 得 I−A。"
+        ],
+        "sec": "一 判断题",
+        "label": "8",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "Hermite 矩阵",
+        "q": "n 阶 Hermite 矩阵 A 的特征根全为实数。",
+        "a": "对",
+        "steps": [
+          "设 Ax=λx，x≠0。",
+          "xᴴAx 的共轭为 xᴴAᴴx=xᴴAx。",
+          "于是 λ=xᴴAx/(xᴴx) 为实数。"
+        ],
+        "sec": "一 判断题",
+        "label": "9",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "Householder 反射",
+        "q": "Householder 矩阵的行列式等于 −1。",
+        "a": "对",
+        "steps": [
+          "写成 H=I−2uuᴴ，<span class=\"pnorm\">‖u‖<sub>2</sub></span>=1。",
+          "在 u 方向特征值为 −1，正交补上全为 1。",
+          "特征值相乘得 −1。"
+        ],
+        "sec": "一 判断题",
+        "label": "10",
+        "pts": 2,
+        "page": "1",
+        "type": "判断",
+        "cat": "反射变换",
+        "link": "2-14",
+        "summary": "H=I−2vvᴴ/(vᴴv) 在 v 方向取负，在正交补上不变。反射保持长度，构造时先使目标向量等长。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 14 页"
+      },
+      {
+        "topic": "矩阵平方根",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span>，求主平方根 √A。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1/2</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>√2</span></span>",
+        "steps": [
+          "左上二阶块为 I+N，N²=0。",
+          "令其平方根为 I+cN，平方得到 2c=1。",
+          "最后一维取正根 √2。"
+        ],
+        "sec": "二 填空题",
+        "label": "1",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "解的唯一性",
+        "q": "相容方程组 Ax=b 解唯一，当且仅当 A 是____矩阵。",
+        "a": "列满秩",
+        "steps": [
+          "任一解为特解加齐次解。",
+          "唯一等价于 N(A)={0}。",
+          "由秩与零度之和等于列数可得结论。"
+        ],
+        "sec": "二 填空题",
+        "label": "2",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "幂级数边界",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>0</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>0</span><span>-1</span></span>，判别 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><mi>k</mi></mrow></math> 收敛还是发散。",
+        "a": "发散",
+        "steps": [
+          "写 A=−I+N。",
+          "Aᵏ 的第 (1,2) 元为 k(−1)ᵏ⁻¹。",
+          "除以 k 后通项仍不趋于零，所以发散。"
+        ],
+        "sec": "二 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "分块伪逆",
+        "q": "A 是 n 阶可逆矩阵，求 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>A</span><span>0</span><span>0</span></span> 的伪逆。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>A⁻¹</span><span>0</span></span>",
+        "steps": [
+          "原变换将第二块映到第一块。",
+          "逆向在第一块作用 A⁻¹，其余取零。",
+          "两种顺序的积是 diag(I,0) 与 diag(0,I)，可核验四个 Penrose 方程。"
+        ],
+        "sec": "二 填空题",
+        "label": "4",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "行盖尔圆",
+        "q": "写出 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>7i</span><span>0</span><span>1</span><span>1</span><span>7</span><span>0</span><span>i</span><span>1</span><span>15</span></span> 的三个盖尔圆盘。",
+        "a": "D(7i,1)，D(7,1)，D(15,2)",
+        "steps": [
+          "圆心为各行对角元。",
+          "其余元素取模求和得到 1、1、2。",
+          "D(c,r) 表示 ｜z−c｜≤r。"
+        ],
+        "sec": "二 填空题",
+        "label": "5",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a</span><span>1</span><span>0</span><span>b</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>0</span><span>1</span><span>2</span></span>，求 det(A⊗B)。",
+        "a": "16a²b²",
+        "steps": [
+          "张量积是分块上三角阵，对角块为 aB 与 bB。",
+          "det B=4，所以两块行列式分别为 4a²、4b²。",
+          "相乘即得。"
+        ],
+        "review": 2,
+        "sec": "二 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "1",
+        "type": "填空",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "正交矩阵",
+        "q": "对角矩阵为正交矩阵的充要条件是什么？",
+        "a": "每个对角元均为 ±1",
+        "steps": [
+          "实正交矩阵满足 DᵀD=I。",
+          "左边对角元为各元素的平方。",
+          "逐项解 dⱼ²=1，反向也成立。"
+        ],
+        "sec": "二 填空题",
+        "label": "7",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>0</span><span>-1</span><span>2</span><span>0</span><span>-1</span><span>1</span><span>0</span></span> 的 Jordan 标准形。",
+        "a": "diag(0,J₂(1))",
+        "steps": [
+          "沿第三列展开得 λ(λ−1)²。",
+          "A−I 的秩为 2，故根 1 的几何重数为 1。",
+          "二重根只对应一个二阶块。"
+        ],
+        "sec": "二 填空题",
+        "label": "8",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "对称阵谱范数",
+        "q": "实对称矩阵 A 满足 A+I≠0，(A+I)(A+3I)=0，求 <span class=\"pnorm\">‖A‖<sub>2</sub></span>。",
+        "a": "3",
+        "steps": [
+          "实对称阵可正交对角化。",
+          "根只能为 −1 或 −3，若全为 −1 则 A=−I，矛盾。",
+          "谱范数取最大模，等于 3。"
+        ],
+        "sec": "二 填空题",
+        "label": "9",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "Smith 形",
+        "q": "求 λ 矩阵 diag(λ²−1,(λ−1)²) 的 Smith 标准形。",
+        "a": "diag(λ−1,(λ−1)²(λ+1))",
+        "steps": [
+          "一阶子式最大公因式为 λ−1。",
+          "二阶行列式为 (λ−1)³(λ+1)。",
+          "用二阶行列式因子除以一阶的即得第二个不变因子。"
+        ],
+        "sec": "二 填空题",
+        "label": "10",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "换基与核像",
+        "q": "T 在基 α₁,α₂,α₃ 下的矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>-1</span><span>0</span><span>3</span><span>2</span><span>1</span><span>5</span></span>。求在 β₁=α₁，β₂=α₁+α₂，β₃=α₁+α₂+α₃ 下的矩阵，并求核与值域。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>-3</span><span>-4</span><span>-6</span><span>2</span><span>3</span><span>8</span></span>，核为 {0}，值域为 ℝ³。",
+        "steps": [
+          "将 β 的 α 坐标按列排成 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span></span>。",
+          "先算 AP，再左乘 P⁻¹，即第一行减第二行、第二行减第三行。",
+          "det A=16≠0，变换既单射又满射。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "2",
+        "type": "解答",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "简化 SVD",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span> 的简化奇异值分解。",
+        "a": "A=(1,0,0)ᵀ√5 (2,1)/√5",
+        "steps": [
+          "A 只有一行非零，秩为 1。",
+          "将该行单位化得到右奇异向量 (2,1)ᵀ/√5。",
+          "A 乘它得到 √5 e₁，故左奇异向量为 e₁。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "2",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "最小范数最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>2</span><span>4</span><span>6</span><span>-1</span><span>-2</span><span>-3</span></span>，β=(1,1,1)ᵀ。判断 Ax=β 是否相容并求最佳极小二乘解或极小范数解。",
+        "a": "不相容，最优解 (1,2,3)ᵀ/42。",
+        "steps": [
+          "写 A=uvᵀ，u=(1,2,−1)ᵀ，v=(1,2,3)ᵀ。",
+          "β 不与 u 共线，故无精确解。",
+          "将 β 投影到 u 得 vᵀx=uᵀβ/6=1/3。",
+          "最短的 x 与 v 同向，所以 x=v/(3×14)。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 12,
+        "page": "2",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "矩阵指数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>3</span></span>，求实数 t 对应的 <math><mrow><msup><mi>e</mi><mrow><mi>t</mi><mi>A</mi></mrow></msup></mrow></math>。",
+        "a": "<math><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy=\"false\">[</mo><mi>I</mi><mo>&#x0002B;</mo><mi>t</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mn>2</mn><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">]</mo></mrow></math>",
+        "steps": [
+          "令 N=A−2I，后两行均为 (1,−1,1)，首行为零。",
+          "相乘得 N²=0。",
+          "因 2I 与 N 可交换，两指数相乘，后者只保留 I+tN。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 12,
+        "page": "2",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "可逆扰动",
+        "q": "A 可逆，若某矩阵范数满足 ‖B‖&lt;1/‖A⁻¹‖，证明 A+B 可逆。",
+        "a": "A+B 可逆。",
+        "steps": [
+          "写 A+B=A(I+A⁻¹B)。",
+          "由次乘性，‖A⁻¹B‖≤‖A⁻¹‖‖B‖&lt;1。",
+          "故 −A⁻¹B 的谱半径小于 1，Neumann 级数给出第二因子的逆。",
+          "两个因子可逆，乘积也可逆。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 6,
+        "page": "2",
+        "type": "解答",
+        "cat": "Neumann 级数",
+        "link": "6-5",
+        "summary": "若 ‖C‖<1 则 I−C 可逆。遇到 A+B 时可先提取可逆因子，再对剩余项估计。",
+        "ref": "历年卷分析 · 第 5 页",
+        "more": [
+          "4-19"
+        ]
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "21d",
+    "title": "2021–2022 · 矩阵论",
+    "src": "往年题.zip · 2021年试题及答案",
+    "note": "卷首印 2021.01.13，与学年冲突，按卷名和学年列出。沿用原稿跳号。",
+    "items": [
+      {
+        "topic": "Jordan 块和因子",
+        "q": "A 与 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span> 相似，求最小多项式、不变因子和初等因子。",
+        "a": "m=(λ−1)²(λ−2)，不变因子 1,1,m，初等因子 (λ−1)²、λ−2。",
+        "steps": [
+          "前两维为二阶 Jordan 块。",
+          "右下角是正 2，对应因子为 λ−2，原解误写成 λ+2。",
+          "两因子互素，其乘积是最小多项式。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "三阶 A≠3I，A²−6A+9I=0，求 Jordan 形。",
+        "a": "diag(3,J₂(3))",
+        "steps": [
+          "N=A−3I 非零且 N²=0。",
+          "最大块为二阶。",
+          "唯一的三阶分拆为 2+1。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "外积特征式",
+        "q": "A=(a₁,…,aₙ)ᵀ，B=(b₁,…,bₙ)，求 AB 的特征多项式。",
+        "a": "λⁿ⁻¹(λ−∑aⱼbⱼ)",
+        "steps": [
+          "秩至多为 1，零根代数重数至少 n−1。",
+          "所有特征值之和等于迹 BA。",
+          "最后一根就是 BA，允许也为 0。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "正交列与伪逆",
+        "q": "若 A 各列正交且模长为 1，求 A⁺−Aᴴ。另设 A、B 都是酉矩阵，求 diag(A,B)⁺。",
+        "a": "0，diag(Aᴴ,Bᴴ)",
+        "steps": [
+          "列标准正交时 AᴴA=I，列满秩公式给 A⁺=Aᴴ。",
+          "分块酉矩阵仍酉。",
+          "其伪逆等于共轭转置。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 4,
+        "page": "1",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "范数与谱半径",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span></span>，Tx=Ax，x=(1,1)ᵀ，y=(2,2)ᵀ。求 <span class=\"pnorm\">‖A‖<sub>2</sub></span>、Tx 与 Ty 的欧氏距离、ρ(A⁵)。",
+        "a": "1+√2，√10，1",
+        "steps": [
+          "AᵀA 的最大根为 3+2√2，开方即得。",
+          "A(x−y)=(−1,−3)ᵀ。",
+          "A 的对角元全为 1，五次幂仍全为 1。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "反对称阵的指数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-1</span><span>1</span><span>0</span></span>，求 (exp A)ᴴexp A。",
+        "a": "I",
+        "steps": [
+          "Aᴴ=−A。",
+          "指数与共轭转置可交换。",
+          "exp(−A)exp(A)=I。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "Penrose 方程",
+        "q": "依次写出定义 X=A⁺ 的四个 Moore–Penrose 方程。",
+        "a": "AXA=A，XAX=X，(AX)ᴴ=AX，(XA)ᴴ=XA。",
+        "steps": [
+          "第一式确保 AX 在 A 的像上恒等。",
+          "第二式为对应的反向条件。",
+          "后两式要求两种乘积都是 Hermite 阵，四式唯一确定伪逆。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "指数行列式",
+        "q": "三阶 A 的特征值为 0,1,−1，求 det(exp A)。",
+        "a": "1",
+        "steps": [
+          "指数特征值为 1,e,e⁻¹。",
+          "三者相乘即 1。",
+          "也可用 exp(tr A) 验算。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "相容性与通解",
+        "q": "填出 Ax=b 相容的充要条件及通解。",
+        "a": "AA⁺b=b，x=A⁺b+(I−A⁺A)y，y 任意。",
+        "steps": [
+          "AA⁺ 投影到列空间。",
+          "相容即 b 在此空间中。",
+          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 4,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "和与交的基",
+        "q": "W₁ 由 α₁=(1,2,1,0)ᵀ、α₂=(−1,1,1,1)ᵀ 张成，W₂ 由 β₁=(2,−1,0,1)ᵀ、β₂=(1,−1,3,7)ᵀ 张成。求和与交。",
+        "a": "和为 span{α₁,α₂,β₁}，交为 span{(−5,2,3,4)ᵀ}。",
+        "steps": [
+          "并列消元得 β₂=−α₁+4α₂+3β₁，前三列独立。",
+          "两空间各为二维，故交为一维。",
+          "取 −α₁+4α₂=β₂−3β₁ 即得公共基向量。"
+        ],
+        "sec": "二 计算题",
+        "label": "1",
+        "pts": 8,
+        "page": "2",
+        "type": "解答",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "值域正交补",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>1</span><span>-1</span><span>1</span><span>-3</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>1</span></span> ᵀ，求 R(A)⊥。",
+        "a": "span{(0,1,1,0,0)ᵀ,(−1,1,0,1,0)ᵀ,(4,−5,0,0,1)ᵀ}",
+        "steps": [
+          "求解 Aᵀx=0。",
+          "消去前两元得到 x₁=−x₄+4x₅，x₂=x₃+x₄−5x₅。",
+          "让三个自由变量依次取标准单位向量即可。"
+        ],
+        "sec": "二 计算题",
+        "label": "2",
+        "pts": 8,
+        "page": "3",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "6-10",
+        "summary": "先写题目规定的内积。求正交补要逐个令内积为零，正交化要先减投影再单位化。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "八阶 Smith 形",
+        "q": "复八阶 λI−A 等价于 diag(λ²+1,1,λ²−2,1,λ²,λ,λ+1,1)。求初等因子、不变因子、Smith 形、Jordan 形及最小多项式。",
+        "a": "J=diag(i,−i,√2,−√2,J₂(0),0,−1)。m=(λ²+1)(λ²−2)λ²(λ+1)。",
+        "steps": [
+          "分解得到 λ−i、λ+i、λ−√2、λ+√2、λ²、λ、λ+1。",
+          "仅根 0 有两个块，将 λ 留给倒数第二项。",
+          "Smith 形的对角线即不变因子，为六个 1、λ、m。"
+        ],
+        "sec": "二 计算题",
+        "label": "3",
+        "pts": 8,
+        "page": "3",
+        "type": "解答",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "盖尔圆隔离",
+        "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
+        "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
+        "steps": [
+          "原矩阵后几个圆盘相交。",
+          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
+          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+        ],
+        "sec": "二 计算题",
+        "label": "4",
+        "pts": 8,
+        "page": "4",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "满秩分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>3</span><span>2</span><span>1</span><span>1</span><span>-3</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span><span>5</span><span>4</span><span>3</span><span>3</span><span>-1</span></span> 的满秩分解。",
+        "a": "F 取前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>0</span><span>-1</span><span>-1</span><span>-5</span><span>0</span><span>1</span><span>2</span><span>2</span><span>6</span></span>。",
+        "steps": [
+          "前两列不成比例。",
+          "第三、四列为负首列加两倍第二列，末列为负五倍首列加六倍第二列。",
+          "故 FG=A，两因子秩均为 2。"
+        ],
+        "sec": "二 计算题",
+        "label": "5",
+        "pts": 8,
+        "page": "5",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "极小范数最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ，求最小范数最小二乘解。",
+        "a": "(3,9,3,−6)ᵀ/25",
+        "steps": [
+          "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>-1</span></span>。",
+          "求 F⁺b=(0,3/5)ᵀ。",
+          "再左乘 Gᵀ(GGᵀ)⁻¹ 得到与核垂直的最优解。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "5",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "基础解系",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b=e²ᵗ(−1,0,1)ᵀ。求 x′=Ax 的基础解系，并解 x′=Ax+b，x(0)=(0,1,0)ᵀ。",
+        "a": "取 I+(e²ᵗ−1)A/2 的三列，非齐次解为 e²ᵗ(−t,1,t)ᵀ。",
+        "steps": [
+          "由 A²=2A 得指数矩阵 Φ=I+(e²ᵗ−1)A/2，Φ(0)=I。",
+          "初值和外力方向均在根 2 的特征空间。",
+          "常数变易积分给 te²ᵗ(−1,0,1)ᵀ，再加齐次解。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "6",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "多项式空间",
+        "q": "W=span{1+t³,t+t²,1+t²,t+t³}。f=∑ⱼ₌₀³aⱼtʲ，Tf=(a₀+a₁−a₂−a₃)+a₁t+(a₂−a₃)t²+(a₀+2a₁−2a₂)t³。求 W 的基及 T 在该基下的矩阵。",
+        "a": "取前三个多项式为基，矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>1</span><span>0</span><span>-1</span><span>0</span><span>1</span></span>。",
+        "steps": [
+          "按顺序记为 f₁ 至 f₄，f₄=f₁+f₂−f₃。",
+          "比较系数得前三个独立。",
+          "逐个代入得 Tf₁=f₁−f₃，Tf₂=f₂，Tf₃=−f₁+f₃，按列写坐标。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 10,
+        "page": "7",
+        "type": "解答",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "21jan",
+    "title": "2021.01.11 · 矩阵理论 2 班",
+    "src": "V",
+    "note": "与压缩包同日答案合并。填空按共 39 分分配练习分。",
+    "items": [
+      {
+        "topic": "Schur 分解",
+        "q": "A=(aᵢⱼ) 的特征值为 λ₁,…,λₙ，则 ∑｜λₖ｜²≤∑ᵢⱼ｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "酉相似化为上三角矩阵。",
+          "F 范数不变，其平方包含全部对角元的模平方和。",
+          "其余项非负，得到不等式。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "1",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "单位阵范数",
+        "q": "对某种矩阵范数，可能有 ‖I‖&lt;1。",
+        "a": "错",
+        "steps": [
+          "I²=I。",
+          "由次乘性 ‖I‖≤‖I‖²。",
+          "除以正数 ‖I‖ 得 ‖I‖≥1。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "2",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "幂等阵",
+        "q": "A²=A，则 tr(A)=r(A)。",
+        "a": "对",
+        "steps": [
+          "零化式 λ(λ−1) 无重根。",
+          "A 相似于对角元为 0 或 1 的对角阵。",
+          "迹和秩都等于 1 的个数。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "3",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "正定性",
+        "q": "复矩阵 A 的齐次方程 Ax=0 有唯一解，则 AᴴA 正定。",
+        "a": "对",
+        "steps": [
+          "对每个非零 x，Ax≠0。",
+          "二次型 xᴴAᴴAx=<span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²&gt;0。",
+          "又 AᴴA 自共轭，满足正定定义。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "4",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "1-9",
+        "summary": "正定 Hermite 矩阵的特征值全为正。对其酉对角化后，把对角元逐个取正平方根再变换回去，即得唯一正定平方根。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 9 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a</span><span>1</span><span>0</span><span>b</span></span>，B=diag(2,3)，则 A⊗B 的全部特征值是 2a、3b。",
+        "a": "错",
+        "steps": [
+          "展开为分块上三角阵。",
+          "对角块 aB 和 bB 各给两个根。",
+          "还缺少 3a 与 2b。"
+        ],
+        "review": 2,
+        "sec": "一 判断与选择",
+        "label": "5",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "正交投影",
+        "q": "若 A 是 Hermite 幂等矩阵，则 A⁺=A。",
+        "a": "对",
+        "steps": [
+          "A 可酉对角化。",
+          "对角元仅为 0、1。",
+          "伪逆保持零并把 1 取倒数，矩阵不变。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "6",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "若 AᴴAX=0，则有可能 AX≠0。",
+        "a": "错",
+        "steps": [
+          "左乘 Xᴴ 得 (AX)ᴴAX=0。",
+          "取迹得到 ‖AX‖²_F=0。",
+          "故 AX 必为零。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "7",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "单侧逆",
+        "q": "B 列满秩，C 行满秩，则 B⁺=(BᴴB)⁻¹Bᴴ 且 C⁺=Cᴴ(CCᴴ)⁻¹。",
+        "a": "对",
+        "steps": [
+          "两个 Gram 阵均可逆。",
+          "前式给左逆，后式给右逆。",
+          "另一方向相乘均为正交投影，符合四个条件。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "8",
+        "pts": 1,
+        "page": "74",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "张量积的共轭转置",
+        "q": "选择正确公式。<br>A. (A⊗B)ᴴ=Aᴴ⊗Bᴴ<br>B. (A⊗B)ᴴ=Bᴴ⊗Aᴴ",
+        "a": "A",
+        "steps": [
+          "原第 (i,j) 块为 aᵢⱼB。",
+          "转置后换到 (j,i) 块并变成 aᵢⱼ 的共轭乘 Bᴴ。",
+          "因此张量积的两个因子次序保留。"
+        ],
+        "review": 2,
+        "sec": "一 判断与选择",
+        "label": "9",
+        "pts": 1,
+        "page": "74",
+        "type": "选择",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "齐次通解",
+        "q": "A⁻ 为减号逆。请选择 AX=0 的通解，Y 任意。<br>A. X=(I−A⁻A)Y<br>B. X=(I−AA⁻)Y",
+        "a": "A",
+        "steps": [
+          "左乘 A 得 A−AA⁻A=0。",
+          "反之若 AX=0，取 Y=X 就有 (I−A⁻A)X=X。",
+          "B 的维数一般都不匹配。"
+        ],
+        "sec": "一 判断与选择",
+        "label": "10",
+        "pts": 1,
+        "page": "74",
+        "type": "选择",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "满秩分解",
+        "q": "若 A=BC 是满秩分解，求 (BC)⁺−C⁺B⁺。",
+        "a": "0",
+        "steps": [
+          "B⁺B=I，CC⁺=I。",
+          "令 X=C⁺B⁺，则 AX=BB⁺，XA=C⁺C。",
+          "均为正交投影且 AXA=A、XAX=X，故 X=A⁺。"
+        ],
+        "sec": "二 填空题",
+        "label": "1",
+        "pts": 4,
+        "page": "74",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "Cayley–Hamilton 定理",
+        "q": "A 的特征多项式为 x²+x+1，求 A²+A+I。",
+        "a": "零矩阵",
+        "steps": [
+          "方阵满足自己的特征方程。",
+          "代入 A 时常数 1 要换成单位阵。",
+          "故原式为 0。"
+        ],
+        "sec": "二 填空题",
+        "label": "2",
+        "pts": 4,
+        "page": "74",
+        "type": "填空",
+        "cat": "最小多项式",
+        "link": "3-15",
+        "summary": "最小多项式整除一切零化多项式。若其次数为 d，则 I 到 A 的 d−1 次幂线性无关，更高次幂均可降次。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 15 页"
+      },
+      {
+        "topic": "幂与级数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1/5</span><span>1/6</span><span>1/10</span><span>1/8</span><span>0</span><span>1/4</span><span>1/10</span><span>1/6</span><span>1/5</span></span>。求 Aᵏ 的极限，并判别 ∑ₖ₌₁^∞ Aᵏ。",
+        "a": "极限为 0，级数收敛。",
+        "steps": [
+          "最大行和为 7/15。",
+          "故 ρ(A)≤7/15&lt;1。",
+          "由矩阵幂判据和几何级数公式，极限为零，级数和为 (I−A)⁻¹−I。"
+        ],
+        "sec": "二 填空题",
+        "label": "3",
+        "pts": 6,
+        "page": "74",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "指数逆矩阵",
+        "q": "已知 det(exp A)=exp(tr A)，求 exp(−A)exp(A)。",
+        "a": "I",
+        "steps": [
+          "A 与 −A 交换。",
+          "指数可按指数的和合并。",
+          "exp(0)=I。"
+        ],
+        "sec": "二 填空题",
+        "label": "4",
+        "pts": 3,
+        "page": "74",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "旋转矩阵",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>1</span><span>-1</span><span>0</span></span>，已知 exp(tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos t</span><span>sin t</span><span>−sin t</span><span>cos t</span></span>，求 exp(2tA)。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos 2t</span><span>sin 2t</span><span>−sin 2t</span><span>cos 2t</span></span>",
+        "steps": [
+          "A²=−I。",
+          "奇偶幂分组给出 exp(sA)=cos s I+sin s A。",
+          "代 s=2t 即可。"
+        ],
+        "sec": "二 填空题",
+        "label": "5",
+        "pts": 4,
+        "page": "74",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "Neumann 级数",
+        "q": "若 <span class=\"pnorm\">‖A‖<sub>1</sub></span>&lt;1，求 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><msup><mi>A</mi><mi>k</mi></msup><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></math>。",
+        "a": "I",
+        "steps": [
+          "谱半径小于 1。",
+          "括号内为 (I−A)⁻¹。",
+          "逆矩阵与原矩阵可换，平方后相消。"
+        ],
+        "sec": "二 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "74",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "4-19",
+        "summary": "先检查 A 的谱半径，再用部分和乘以 I−A，化成 I−Aⁿ⁺¹。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 19 页"
+      },
+      {
+        "topic": "分块伪逆",
+        "q": "A 可逆，求 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>A</span><span>0</span><span>0</span></span> 的伪逆。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>A⁻¹</span><span>0</span></span>",
+        "steps": [
+          "该矩阵把第二个分量映入第一个。",
+          "对第一个分量作用 A⁻¹，输出到第二个。",
+          "正反乘积均为自伴幂等阵，满足伪逆条件。"
+        ],
+        "sec": "二 填空题",
+        "label": "7",
+        "pts": 4,
+        "page": "74",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "指数截断",
+        "q": "若 (A+I)²=0，求 exp(t(A+I))。",
+        "a": "I+t(A+I)",
+        "steps": [
+          "令 B=A+I。",
+          "B 的二次及更高次幂均为零。",
+          "幂级数只剩常数和一次项。"
+        ],
+        "sec": "二 填空题",
+        "label": "8",
+        "pts": 3,
+        "page": "74",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "随机矩阵",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1/4</span><span>1/4</span><span>1/4</span><span>1/4</span><span>1/5</span><span>2/5</span><span>1/5</span><span>1/5</span><span>1/6</span><span>1/6</span><span>3/6</span><span>1/6</span><span>1/7</span><span>1/7</span><span>1/7</span><span>4/7</span></span>，x=(1,1,1,1)ᵀ，求 <span class=\"pnorm\">‖A‖<sub>∞</sub></span>、<span class=\"pnorm\">‖Ax‖<sub>1</sub></span>、ρ(A)。",
+        "a": "1，4，1",
+        "steps": [
+          "所有元素非负且每行和为 1。",
+          "Ax=x，故 1 是特征值且 <span class=\"pnorm\">‖Ax‖<sub>1</sub></span>=4。",
+          "用最大行和给谱半径上界 1，得到等号。"
+        ],
+        "sec": "二 填空题",
+        "label": "9",
+        "pts": 6,
+        "page": "74",
+        "type": "填空",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "盖尔圆盘",
+        "q": "写出 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>6i</span><span>0</span><span>-1</span><span>1</span><span>6</span><span>0</span><span>i</span><span>1</span><span>10</span></span> 的行盖尔圆盘。",
+        "a": "D(6i,1)，D(6,1)，D(10,2)",
+        "steps": [
+          "取对角元为圆心。",
+          "同一行的其他元素按模相加。",
+          "三行半径为 1、1、2，取闭圆盘。"
+        ],
+        "sec": "二 填空题",
+        "label": "10",
+        "pts": 2,
+        "page": "75",
+        "type": "填空",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "简化 SVD",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>-1</span></span> 的奇异值分解或简化奇异值分解。",
+        "a": "U=A/√2，Σ=√2 I₂，V=I₂。",
+        "steps": [
+          "两列互相正交，长度均为 √2。",
+          "AᵀA=2I，右奇异向量可直接选标准基。",
+          "左奇异向量是原列单位化，乘回 UΣVᵀ=A。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "75",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "谱阵",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>7</span><span>4</span><span>-1</span><span>4</span><span>7</span><span>-1</span><span>-4</span><span>-4</span><span>4</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>4</span><span>-1</span><span>4</span><span>4</span><span>-1</span><span>-4</span><span>-4</span><span>1</span></span>。求 B 的特征值，证明 A 相似于对角阵并求谱分解。",
+        "a": "B 的根为 9,0,0。令 P=B/9，则 A=12P+3(I−P)。",
+        "steps": [
+          "B 的行成比例且迹为 9，写为秩一外积得 B²=9B。",
+          "故 P²=P，特征值 1 的重数为 1。",
+          "A=3I+B 在像和核上分别等于 12I 和 3I，因而可对角化。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "75",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "满秩分解及最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>2</span><span>1</span><span>-1</span><span>2</span><span>1</span><span>0</span><span>3</span><span>2</span></span>，b=(−1,1,1)ᵀ。用满秩分解求 A⁺，判断相容性并求最优解。",
+        "a": "A⁺= <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-13</span><span>-13</span><span>16</span><span>2</span><span>2</span><span>4</span><span>-3</span><span>-3</span><span>8</span></span> /28，不相容，最优解 (4,1,2)ᵀ/7。",
+        "steps": [
+          "取 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span>，G 为 A 的第一、三行，A=FG。",
+          "用 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 得伪逆。",
+          "前两行相同但 b 的前两项相反，无精确解。",
+          "计算 A⁺b 得最小范数最小二乘解。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "75",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "重根插值",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>-1</span><span>1</span><span>2</span><span>-1</span><span>2</span><span>1</span><span>0</span></span>。求不变因子、初等因子、Jordan 形、sin A。",
+        "a": "1,1,(λ−1)(λ−2)²。初等因子 λ−1、(λ−2)²。J=diag(1,J₂(2))。",
+        "steps": [
+          "展开特征式得 (λ−1)(λ−2)²，A−2I 秩为 2，故根 2 只有一个块。",
+          "最大不变因子为三次最小多项式，其余为 1。",
+          "令 B=A−2I，在 2 处匹配函数值和导数，在 1 处匹配值。",
+          "于是 sin A=sin 2 I+cos 2 B+(sin 1−sin 2+cos 2)B²。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 11,
+        "page": "76",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "Hermite 谱与广义逆",
+        "q": "证明 Hermite 阵的特征值全实。若 A 列满秩，证明其 {1,3} 逆唯一且等于 A⁺。",
+        "a": "两命题均成立。",
+        "steps": [
+          "对 Hermite 阵取特征向量，λ=xᴴAx/(xᴴx)，分子等于自身共轭，故为实数。",
+          "设 X 满足 AXA=A 和 (AX)ᴴ=AX，从列满秩得 XA=I。",
+          "于是 AᴴAX=AᴴXᴴAᴴ=(XA)ᴴAᴴ=Aᴴ。",
+          "解得 X=(AᴴA)⁻¹Aᴴ=A⁺。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 10,
+        "page": "77",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "20d",
+    "title": "2020–2021 · 矩阵论",
+    "src": "往年题.zip · 2020年试题及答案",
+    "note": "沿用原稿跳号。部分答案有印刷冲突，解析以题干为准。",
+    "items": [
+      {
+        "topic": "Jordan 块和因子",
+        "q": "B 与 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>2</span></span> 相似，求最小多项式、不变因子和初等因子。",
+        "a": "m=(λ−1)²(λ−2)，不变因子 1,1,m，初等因子 (λ−1)²、λ−2。",
+        "steps": [
+          "前两维为二阶 Jordan 块。",
+          "右下角是正 2，对应因子为 λ−2，原解误写成 λ+2。",
+          "两因子互素，其乘积是最小多项式。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "幂零指数",
+        "q": "三阶 A≠2I，A²−4A+4I=0，求 Jordan 形。",
+        "a": "diag(2,J₂(2))",
+        "steps": [
+          "N=A−2I 非零。",
+          "N²=0，故最大块恰为二阶。",
+          "总阶数为 3，余下一个一阶块。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "幂零指数是让 Nᵏ=0 成立的最小正整数 k，等于零特征值对应的最大 Jordan 块阶数。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "正交列与伪逆",
+        "q": "若 A 各列正交且模长为 1，求 A⁺−Aᴴ。另设 A、B 都是酉矩阵，求 diag(A,B)⁺。",
+        "a": "0，diag(Aᴴ,Bᴴ)",
+        "steps": [
+          "列标准正交时 AᴴA=I，列满秩公式给 A⁺=Aᴴ。",
+          "分块酉矩阵仍酉。",
+          "其伪逆等于共轭转置。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 4,
+        "page": "1",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "子空间的交",
+        "q": "V₁ 由 (1,0,0,1)、(0,1,0,1) 张成，V₂ 由 (1,1,1,0)、(0,0,0,1) 张成。求交的维数。",
+        "a": "0",
+        "steps": [
+          "令 (a,b,0,a+b)=(c,c,c,d)。",
+          "第三项给出 c=0，从而 a=b=0。",
+          "最后 d=0，交只有零向量。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "谱范数与距离",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span></span>，Tx=Ax，x=(1,1)ᵀ，y=(2,2)ᵀ，求 <span class=\"pnorm\">‖A‖<sub>2</sub></span> 和 Tx、Ty 的欧氏距离。",
+        "a": "1+√2，√10",
+        "steps": [
+          "AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span>。",
+          "最大根为 3+2√2，开方即谱范数。",
+          "Tx=(1,3)ᵀ，Ty=(2,6)ᵀ，距离为 √10。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 4,
+        "page": "1",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "反对称阵的指数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-1</span><span>1</span><span>0</span></span>，求 (exp A)ᴴexp A。",
+        "a": "I",
+        "steps": [
+          "Aᴴ=−A。",
+          "指数与共轭转置可交换。",
+          "exp(−A)exp(A)=I。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "奇异值",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span></span>，求奇异值。",
+        "a": "√3，1，0",
+        "steps": [
+          "AAᵀ 的左上块为 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>2</span></span>，其余为零。",
+          "根为 3,1,0。",
+          "分别开非负平方根即可。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "分块满秩分解",
+        "q": "设 B 可逆，原稿写 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>B</span><span>0</span><span>0</span></span> ⁺。求 A 的满秩分解与 A⁺，并考虑右上角 ⁺ 为排印误差时的结果。",
+        "a": "按题面 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>0</span><span>B⁻¹</span></span> (I　0)，A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>B</span><span>0</span><span>0</span></span>。",
+        "steps": [
+          "令 M 为原分块矩阵，M⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>0</span><span>B⁻¹</span><span>0</span></span>，可由两投影验证。",
+          "伪逆再取伪逆还原 M。",
+          "原答案实际按 A=M 作答，此时 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>B</span><span>0</span></span> (0　I)，A⁺=M⁺。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 4,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "相容性与通解",
+        "q": "填出 Ax=b 相容的充要条件及通解。",
+        "a": "AA⁺b=b，x=A⁺b+(I−A⁺A)y，y 任意。",
+        "steps": [
+          "AA⁺ 投影到列空间。",
+          "相容即 b 在此空间中。",
+          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 4,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "积分内积",
+        "q": "次数小于 3 的实多项式空间，内积为 <math><mrow><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mi>f</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><mi>d</mi><mi>x</mi></mrow></math>，求一组标准正交基。",
+        "a": "1/√2，√(3/2)x，√(5/8)(3x²−1)。",
+        "steps": [
+          "从 1,x,x² 出发，奇函数积分为零。",
+          "x² 减常数方向投影得 x²−1/3。",
+          "三个正交向量范数平方为 2、2/3、8/45，依次单位化，常数项也要归一。"
+        ],
+        "sec": "二 计算题",
+        "label": "1",
+        "pts": 8,
+        "page": "2",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "6-10",
+        "summary": "先写题目规定的内积。求正交补要逐个令内积为零，正交化要先减投影再单位化。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "多项式矩阵",
+        "q": "四阶 A 的 λI−A 等价于 diag(λ−1,λ−2,(λ−2)²,1)（原行公式重叠，按答案等价复原）。求各类因子、最小多项式及 Jordan 形。",
+        "a": "初等因子 λ−1、λ−2、(λ−2)²。J=diag(1,2,J₂(2))。",
+        "steps": [
+          "特征根 1 占一维，根 2 占三维。",
+          "按同根因子靠右排列。",
+          "不变因子 1,1,λ−2,(λ−1)(λ−2)²，最后一个即最小多项式。"
+        ],
+        "sec": "二 计算题",
+        "label": "2",
+        "pts": 8,
+        "page": "3",
+        "type": "解答",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "加权正交补",
+        "q": "内积为 ∑ⱼ₌₁⁴ j xⱼyⱼ，求 (1,1,1,1)ᵀ 和 (−1,−1,1,1)ᵀ 张成空间的正交补。",
+        "a": "span{(−2,1,0,0)ᵀ,(0,0,−4,3)ᵀ}",
+        "steps": [
+          "分别令两内积为零。",
+          "相加给出 3x₃+4x₄=0，相减给出 x₁+2x₂=0。",
+          "两组自由量各给一个基向量。"
+        ],
+        "sec": "二 计算题",
+        "label": "3",
+        "pts": 8,
+        "page": "4",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "6-10",
+        "summary": "先写题目规定的内积。求正交补要逐个令内积为零，正交化要先减投影再单位化。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "盖尔圆隔离",
+        "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
+        "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
+        "steps": [
+          "原矩阵后几个圆盘相交。",
+          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
+          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+        ],
+        "sec": "二 计算题",
+        "label": "4",
+        "pts": 8,
+        "page": "4",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "线性变换的像和核",
+        "q": "V 的基为 x₁,x₂,x₃,x₄。T 将前三个都映到 x₁，将 x₄ 映到 x₂。求像和核各一组基。",
+        "a": "像的基 x₁,x₂，核的基 x₂−x₁,x₃−x₁。",
+        "steps": [
+          "任意向量的像为 (c₁+c₂+c₃)x₁+c₄x₂。",
+          "两项系数可独立变化。",
+          "令其均为零，取 c₂,c₃ 自由即得核的基。"
+        ],
+        "sec": "二 计算题",
+        "label": "5",
+        "pts": 8,
+        "page": "5",
+        "type": "解答",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "核由齐次方程得到，像由变换矩阵的主元列张成。核的维数加秩等于定义域维数。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
+      },
+      {
+        "topic": "指数的谱分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>2</span><span>1</span><span>4</span></span>，求 exp A 的谱分解与谱半径。",
+        "a": "exp A=e²(5I−A)/3+e⁵(A−2I)/3，谱半径 e⁵。",
+        "steps": [
+          "特征方程 (λ−2)(λ−5)=0。",
+          "插值得 E₂=(5I−A)/3，E₅=(A−2I)/3。",
+          "对两个根取指数，保留谱阵，较大模为 e⁵。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "6",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "满秩分解与方程",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>2</span><span>-4</span><span>0</span><span>2</span><span>0</span><span>0</span><span>6</span><span>0</span><span>-3</span><span>6</span><span>0</span></span>，b=(1,2,2,−3)ᵀ。求满秩分解、伪逆，判断 Ax=b 是否相容并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>13</span><span>0</span><span>26</span><span>0</span><span>0</span><span>20</span><span>0</span><span>-30</span><span>0</span><span>-40</span><span>0</span><span>60</span><span>39</span><span>0</span><span>78</span><span>0</span></span> /650。相容，最短解 (1,2,−4,3)ᵀ/10。",
+        "steps": [
+          "取前两列为 F，第三列为第二列的 −2 倍，末列为首列的 3 倍。",
+          "得 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>3</span><span>0</span><span>1</span><span>-2</span><span>0</span></span>。",
+          "FᵀF=diag(5,13)，GGᵀ=diag(10,5)，用 G⁺F⁺ 求逆。",
+          "代入 A⁺b 得解并验算 AA⁺b=b。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "8",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "常系数系统",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b(t)=e²ᵗ(−1,0,1)ᵀ，初值 (0,1,0)ᵀ。求 exp(At) 及 x′=Ax+b(t) 的解。",
+        "a": "exp(At)=I+(e²ᵗ−1)A/2，x=e²ᵗ(−t,1,t)ᵀ。",
+        "steps": [
+          "验算 A²=2A，指数级数归并。",
+          "初值和外力方向都是特征值 2 的向量。",
+          "用常数变易法，积分项为 te²ᵗ(−1,0,1)ᵀ，加齐次项即可。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 10,
+        "page": "9",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "20jan",
+    "title": "2020.01.08 · 第一学期 B 卷",
+    "src": "V",
+    "note": "合并 B试题2020.1.8.pdf。填空按每空 3 分。",
+    "items": [
+      {
+        "topic": "子空间的和与交",
+        "q": "V₁ 由 (1,2,1,0)ᵀ、(−1,1,1,1)ᵀ 张成，V₂ 由 (2,−1,0,1)ᵀ、(1,−1,3,7)ᵀ 张成。求和、交的维数。",
+        "a": "3，1",
+        "steps": [
+          "两组各自线性无关。",
+          "将四个向量并列，行化简得到三个主元，故和为 3 维。",
+          "交的维数为 2+2−3=1。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 6,
+        "page": "52",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "Smith 标准形",
+        "q": "求 diag(λ²+λ,λ,(λ+1)²) 的 Smith 形。",
+        "a": "diag(1,λ(λ+1),λ(λ+1)²)",
+        "steps": [
+          "一阶最大公因式为 1。",
+          "两两乘积的最大公因式为 λ(λ+1)。",
+          "行列式为 λ²(λ+1)³，相邻行列式因子相除即得。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "级数边界",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>0</span><span>-1</span></span>，判断 ∑ₖ₌₁^∞ Aᵏ/k² 收敛还是发散。",
+        "a": "收敛但不绝对收敛",
+        "steps": [
+          "对角项的模为 1/k²。",
+          "(2,3) 项为 (−1)ᵏ⁻¹/k，交错收敛。",
+          "逐元素判定收敛，调和级数发散排除绝对收敛。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>2</span><span>0</span><span>0</span><span>3</span></span> 的 Jordan 形。",
+        "a": "diag(J₂(1),3)",
+        "steps": [
+          "分块三角阵的根为 1,1,3。",
+          "A−I 有两个独立列。",
+          "根 1 只有一个独立特征向量，所以对应二阶块。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "相容方程",
+        "q": "A∈ℂᵐˣⁿ，Ax=b 相容。写出通解及解唯一的充要条件。",
+        "a": "x=A⁺b+(I−A⁺A)y，y∈ℂⁿ。A 列满秩时且仅此时唯一。",
+        "steps": [
+          "相容说明 AA⁺b=b。",
+          "I−A⁺A 是到核的正交投影，生成全部齐次解。",
+          "核为零等价于列满秩。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 6,
+        "page": "52",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "内积公理",
+        "q": "对 ℝ² 中向量 x,y，f(x,y)=x₁y₁−x₂y₂ 能否构成内积？",
+        "a": "否",
+        "steps": [
+          "取 x=(0,1)ᵀ。",
+          "代入得 f(x,x)=−1。",
+          "它不满足正定性。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "内积与正交化",
+        "link": "1-8",
+        "summary": "内积必须正定且满足共轭对称和线性。欧氏距离由差向量的 2 范数给出。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 8 页"
+      },
+      {
+        "topic": "重复分块的伪逆",
+        "q": "A 可逆，求 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>A</span><span>A</span><span>A</span><span>A</span></span> 的伪逆。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>A⁻¹</span><span>A⁻¹</span><span>A⁻¹</span><span>A⁻¹</span></span> /4",
+        "steps": [
+          "全 1 二阶矩阵为 2P，P 是到 (1,1)ᵀ 的正交投影。",
+          "因此其伪逆为 P/2。",
+          "与 A⁻¹ 作张量积，得到系数 1/4。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "谱分解反求矩阵",
+        "q": "三阶实对称阵秩为 2，根 1、2 对应向量分别为 (1,−1,1)ᵀ、(2,b,−1)ᵀ，求 A。",
+        "a": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>1</span><span>-1</span><span>1</span><span>2</span><span>-2</span><span>-1</span><span>-2</span><span>2</span></span> /3",
+        "steps": [
+          "不同根的特征向量正交得 2−b−1=0，故 b=1。",
+          "两向量 u,v 的模平方为 3 和 6。",
+          "第三根为零，故 A=uuᵀ/3+2vvᵀ/6。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 3,
+        "page": "52",
+        "type": "填空",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "三种范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>-2</span><span>0</span><span>0</span><span>2</span><span>-2</span><span>0</span><span>0</span><span>3</span><span>-5</span><span>3</span><span>8</span><span>4</span><span>-6</span><span>7</span><span>4</span></span>，x=(1,−1,1,−1)ᵀ，求 <span class=\"pnorm\">‖A‖<sub>1</sub></span>、<span class=\"pnorm\">‖A‖<sub>F</sub></span>、<span class=\"pnorm\">‖Ax‖<sub>∞</sub></span>。",
+        "a": "15，√237，13",
+        "steps": [
+          "列绝对和为 10,15,10,12。",
+          "各行平方和为 5,8,107,117。",
+          "Ax=(3,4,3,13)ᵀ，取最大模。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 9,
+        "page": "53",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "酉矩阵",
+        "q": "若 A 为 Hermite 矩阵，则 exp(iA) 是酉矩阵。",
+        "a": "对",
+        "steps": [
+          "取共轭转置得 exp(−iAᴴ)。",
+          "用 Aᴴ=A 化为 exp(−iA)。",
+          "它和原矩阵相乘为 I。"
+        ],
+        "sec": "一 填空题",
+        "label": "10",
+        "pts": 3,
+        "page": "53",
+        "type": "判断",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "复矩阵 SVD",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>0</span><span>0</span><span>0</span></span> 的奇异值分解。",
+        "a": "U=I₃，Σ 仅 (1,1) 元为 √5，V=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>-i</span><span>-i</span><span>2</span></span> /√5。",
+        "steps": [
+          "AᴴA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>2i</span><span>-2i</span><span>1</span></span> 的根为 5 和 0。",
+          "第一列取原行共轭转置后单位化，第二列取核中单位向量。",
+          "两列正交，代回 UΣVᴴ 得 A。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 15,
+        "page": "53",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "盖尔圆隔离",
+        "q": "实矩阵 A 的 aᵢᵢ=i，上三角 i&lt;j 时 aᵢⱼ=1/3ʲ⁻¹，下三角 i&gt;j 时 aᵢⱼ=−1/3ʲ。证明它可对角化且特征值全实。",
+        "a": "有 n 个互异实特征值。",
+        "steps": [
+          "每行半径都等于 1/3+…+1/3ⁿ⁻¹，严格小于 1/2。",
+          "圆心为相邻整数，圆盘两两分离，每盘一根。",
+          "若有非实根，它与共轭根同盘，矛盾。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "54",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "满秩分解与伪逆",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，b=(1,0,2,−1)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>3</span><span>1</span><span>5</span><span>-2</span><span>1</span><span>2</span><span>0</span><span>1</span><span>-2</span><span>1</span><span>-5</span><span>3</span><span>1</span><span>2</span><span>0</span><span>1</span></span> /15，相容，最短解 (1,0,−1,0)ᵀ。",
+        "steps": [
+          "取前两列作 F，其余两列分别为第二列减第一列、第二列。",
+          "故 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，A=FG。",
+          "计算 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 得伪逆。",
+          "代入 x=A⁺b 验算 Ax=b。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 18,
+        "page": "54",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "谱上一致多项式",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>3</span></span>，用谱上一致多项式求 sin A。",
+        "a": "sin 2 I+cos 2 (A−2I)",
+        "steps": [
+          "N=A−2I 非零且 N²=0。",
+          "因此最小多项式为 (λ−2)²。",
+          "一次插值只需在 2 处取值 sin 2、斜率 cos 2，代回即可。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "55",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "19d",
+    "title": "2019.12.27 · 矩阵论",
+    "src": "往年题.zip · 2019试题及答案",
+    "note": "按原稿题号和小空计分。",
+    "items": [
+      {
+        "topic": "Jordan 块",
+        "q": "三阶方阵 A 的三重根为 4，且只有一个线性无关的特征向量，写出 Jordan 形。",
+        "a": "J₃(4)",
+        "steps": [
+          "重数为 3，块阶数之和为 3。",
+          "几何重数为 1，只有一块。",
+          "因此主对角全为 4，第一条上副对角全为 1。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "相似不变量",
+        "q": "B=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>4</span><span>6</span><span>0</span><span>-3</span><span>-5</span><span>0</span><span>-3</span><span>-6</span><span>1</span></span> 与 diag(1,1,−2) 相似。求最小多项式、不变因子及初等因子。",
+        "a": "最小多项式 (λ−1)(λ+2)。不变因子 1,λ−1,(λ−1)(λ+2)。",
+        "steps": [
+          "可对角化，故所有初等因子均为一次。",
+          "读出 λ−1 两次，λ+2 一次。",
+          "右对齐相乘得不变因子，最后一项即最小多项式。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "对角阵函数",
+        "q": "A=diag(1/2,2/5,1/4)，f(x)=1/(1−x)，｜x｜&lt;1。求 <span class=\"pnorm\">‖A‖<sub>1</sub></span> 与 f(A)。",
+        "a": "1/2，diag(2,5/3,4/3)",
+        "steps": [
+          "最大列和是 1/2。",
+          "所有特征值模小于 1。",
+          "对角元逐个代入 f 即可。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 4,
+        "page": "1",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "逐项求导",
+        "q": "A(t)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>t cos t</span><span>eᵗ sin t</span><span>t²+1</span><span>ln(1+t)</span></span>，求 A′(t)。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos t−t sin t</span><span>eᵗ(sin t+cos t)</span><span>2t</span><span>1/(1+t)</span></span>",
+        "steps": [
+          "矩阵求导逐元素进行。",
+          "首行两项都用乘积法则。",
+          "末项用对数求导，实定义域 t&gt;−1。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "矩阵求导",
+        "link": "7-15",
+        "summary": "逐元素求导时先明确自变量是标量还是矩阵。对矩阵变量可先把迹展开到各元素，再按约定排列偏导数。",
+        "ref": "期末复习考点清单 · 第 15 页"
+      },
+      {
+        "topic": "Penrose 方程",
+        "q": "依次写出定义 X=A⁺ 的四个 Moore–Penrose 方程。",
+        "a": "AXA=A，XAX=X，(AX)ᴴ=AX，(XA)ᴴ=XA。",
+        "steps": [
+          "第一式确保 AX 在 A 的像上恒等。",
+          "第二式为对应的反向条件。",
+          "后两式要求两种乘积都是 Hermite 阵，四式唯一确定伪逆。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "秩一外积",
+        "q": "A=(a₁,…,aₙ)，B=(b₁,…,bₙ)，ABᵀ=10。求 BᵀA 的特征多项式和行列式。",
+        "a": "λⁿ⁻¹(λ−10)，n&gt;1 时行列式为 0，n=1 时为 10。",
+        "steps": [
+          "外积秩为 1。",
+          "Bᵀ 是对应 10 的特征向量，核为 n−1 维。",
+          "全部特征值相乘得行列式。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 4,
+        "page": "2",
+        "type": "填空",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "范数辨析",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>1</span><span>2</span></span>，x=(1,0,1)ᵀ，求 <span class=\"pnorm\">‖x‖<sub>1</sub></span>、<span class=\"pnorm\">‖Ax‖<sub>∞</sub></span>、<span class=\"pnorm\">‖A‖<sub>∞</sub></span>。",
+        "a": "2，3，4",
+        "steps": [
+          "x 有两个 1。",
+          "Ax=(3,2,3)ᵀ，最大绝对分量为 3。",
+          "A 三行绝对和都为 4。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 6,
+        "page": "2",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "奇异值",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span></span>，已知 AᵀA 特征值为 3,1,0，求 A 的奇异值。",
+        "a": "√3，1，0",
+        "steps": [
+          "奇异值平方是 Gram 阵的根。",
+          "取非负平方根。",
+          "降序排列并保留零。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "谱值",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>2</span><span>2</span><span>1</span><span>2</span><span>2</span><span>2</span><span>1</span></span>，求谱分解中的谱值。",
+        "a": "5 和 −1",
+        "steps": [
+          "令 u=(1,1,1)ᵀ，写 A=2uuᵀ−I。",
+          "u 方向的根是 2×3−1。",
+          "与 u 垂直的平面上根为 −1。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "八阶 Smith 形",
+        "q": "复八阶 λI−A 等价于 diag(λ²+1,1,λ²−2,1,λ²,λ,λ+1,1)。求初等因子、不变因子、Smith 形、Jordan 形及最小多项式。",
+        "a": "J=diag(i,−i,√2,−√2,J₂(0),0,−1)。m=(λ²+1)(λ²−2)λ²(λ+1)。",
+        "steps": [
+          "分解得到 λ−i、λ+i、λ−√2、λ+√2、λ²、λ、λ+1。",
+          "仅根 0 有两个块，将 λ 留给倒数第二项。",
+          "Smith 形的对角线即不变因子，为六个 1、λ、m。"
+        ],
+        "sec": "二 计算题",
+        "label": "1",
+        "pts": 8,
+        "page": "3",
+        "type": "解答",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "线性变换的像和核",
+        "q": "V 的基为 x₁,x₂,x₃,x₄。T 将前三个都映到 x₁，将 x₄ 映到 x₂。求像和核各一组基。",
+        "a": "像的基 x₁,x₂，核的基 x₂−x₁,x₃−x₁。",
+        "steps": [
+          "任意向量的像为 (c₁+c₂+c₃)x₁+c₄x₂。",
+          "两项系数可独立变化。",
+          "令其均为零，取 c₂,c₃ 自由即得核的基。"
+        ],
+        "sec": "二 计算题",
+        "label": "2",
+        "pts": 8,
+        "page": "4",
+        "type": "解答",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "核由齐次方程得到，像由变换矩阵的主元列张成。核的维数加秩等于定义域维数。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
+      },
+      {
+        "topic": "隔离实特征值",
+        "q": "画盖尔圆隔离 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>9</span><span>1</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>4</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></span> 的根，并利用实矩阵性质改进。",
+        "a": "可分别限定在 [5.4,12.6]、[13,17]、[4−10/9,4+10/9]、[1−10/9,1+10/9]。",
+        "steps": [
+          "原行圆盘中圆心 9 和 4 的两盘相切。",
+          "取 D=diag(0.9,1,1,1)，对 DBD⁻¹ 画圆，半径依次为 3.6,2,10/9,10/9。",
+          "四盘各含一根，非实根必成共轭对且同盘，故四根全实。<svg viewBox=\"0 0 600 242\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 121 H583 M33.31 6 V237\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"116\">Re</text><text x=\"38.31\" y=\"18\">Im</text></g><circle cx=\"63.12\" cy=\"121\" r=\"33.117\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"63.12\" cy=\"121\" r=\"3\" fill=\"#037566\"/><text x=\"63.12\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"152.53\" cy=\"121\" r=\"33.117\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"152.53\" cy=\"121\" r=\"3\" fill=\"#af6410\"/><text x=\"152.53\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"301.56\" cy=\"121\" r=\"107.299\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"301.56\" cy=\"121\" r=\"3\" fill=\"#3565aa\"/><text x=\"301.56\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"480.39\" cy=\"121\" r=\"59.610\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"480.39\" cy=\"121\" r=\"3\" fill=\"#8555a2\"/><text x=\"480.39\" y=\"113\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+        ],
+        "sec": "二 计算题",
+        "label": "3",
+        "pts": 8,
+        "page": "5",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "由伪逆反求矩阵",
+        "q": "已知 A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>3</span><span>-2</span><span>-3/2</span><span>-3</span><span>5/2</span><span>1</span><span>1</span><span>-1</span></span>，求 A。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>2</span><span>2</span><span>1</span><span>3</span><span>4</span><span>3</span></span>",
+        "steps": [
+          "先对 A⁺ 行消元，三列均有主元。",
+          "可逆时伪逆即普通逆。",
+          "将 (A⁺,I) 消为 (I,A)，相乘检查两侧均为 I。"
+        ],
+        "sec": "二 计算题",
+        "label": "4",
+        "pts": 8,
+        "page": "7",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "齐次微分系统",
+        "q": "求 x′=Ax 的通解，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>1</span><span>-3</span><span>-6</span><span>-2</span><span>9</span><span>-2</span><span>-1</span><span>4</span></span>。",
+        "a": "x=eᵗ[c₁(−1,2,0)ᵀ+c₂(3,0,2)ᵀ]+c₃e³ᵗ(−1,3,1)ᵀ。",
+        "steps": [
+          "展开特征式得 (λ−1)²(λ−3)。",
+          "解 (A−I)x=0 得两个独立向量，解 (A−3I)x=0 得第三个。",
+          "各特征向量配以相应指数再线性组合。"
+        ],
+        "sec": "二 计算题",
+        "label": "5",
+        "pts": 8,
+        "page": "8",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>2</span><span>1</span><span>1</span><span>1</span></span>，b=(1,0,0)ᵀ，判断相容性，若不相容列出正规方程并求最小范数最小二乘解。",
+        "a": "不相容，x=(−4,7)ᵀ/11。",
+        "steps": [
+          "前两行之和为第三行三倍，但右端不满足。",
+          "正规方程 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>5</span><span>6</span></span> x=(1,2)ᵀ。",
+          "行列式为 11，求逆得到唯一解。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "10",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "范数定义和计算",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span></span>，Tx=Ax。写向量、矩阵范数定义；在 2 范数下求 x=(1,1)ᵀ 与 y=(2,2)ᵀ 以及 Tx 与 Ty 的距离，并求 <span class=\"pnorm\">‖A‖<sub>2</sub></span>。",
+        "a": "两距离 √2、√10，谱范数 1+√2。",
+        "steps": [
+          "向量范数非负且仅零向量取零，满足绝对齐次性 ‖cx‖=｜c｜‖x‖ 和三角不等式。",
+          "矩阵范数还要求 ‖AB‖≤‖A‖‖B‖。",
+          "两差为 (−1,−1)ᵀ、(−1,−3)ᵀ。",
+          "AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>1</span></span> 的最大根为 3+2√2，开方即得。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "11",
+        "type": "解答",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "标准正交基",
+        "q": "W 为 <span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>1</span><span>-1</span><span>1</span><span>-3</span><span>1</span><span>1</span><span>-1</span><span>0</span><span>1</span></span> x=0 的解空间。求 W、一组标准正交基与 W⊥。",
+        "a": "W 的标准正交基为 (0,1,1,0,0)ᵀ/√2、(−2,1,−1,2,0)ᵀ/√10、(7,−6,6,13,5)ᵀ/√315。",
+        "steps": [
+          "消元得 x₁=−x₄+4x₅，x₂=x₃+x₄−5x₅。",
+          "取三个自由变量逐个为 1，依次减去前面各向量上的投影再单位化。",
+          "W 为所得三向量的张成空间。",
+          "W⊥ 由原系数矩阵的两个行向量转置张成。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "12",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "6-10",
+        "summary": "先写题目规定的内积。求正交补要逐个令内积为零，正交化要先减投影再单位化。",
+        "ref": "历年卷分析 · 第 10 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "19b",
+    "title": "2019.06.18 · 第二学期 B 卷",
+    "src": "V",
+    "note": "2018–2019 学年。第 1 题第 9 小题按原式给出必要结果并标注矛盾。",
+    "items": [
+      {
+        "topic": "线性无关",
+        "q": "α₁,α₂,α₃ 线性无关。若 α₁+α₂，α₂+α₃，α₃+kα₁ 也线性无关，k 满足什么条件？",
+        "a": "k≠−1",
+        "steps": [
+          "按原基写出坐标列。",
+          "所得矩阵 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>k</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span></span> 的行列式是 1+k。",
+          "令其非零即可。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "非普通运算",
+        "q": "在正实数集上定义 a⊕b=ab、k∘a=aᵏ，求零向量及 a 的负向量。",
+        "a": "1 和 1/a",
+        "steps": [
+          "零向量 e 满足 ae=a。",
+          "故 e=1。",
+          "负向量 b 满足 ab=e，解得 b=1/a。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 6,
+        "page": "34",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "直和",
+        "q": "若 V=V₁+V₂+V₃，且不同两个子空间交均为零空间，是否必为直和？",
+        "a": "错",
+        "steps": [
+          "取平面中由 e₁、e₂、e₁+e₂ 分别张成的三条直线。",
+          "两两交为零且和是全平面。",
+          "但 e₁+e₂ 有不同分解，故非直和。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "34",
+        "type": "判断",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "盖尔圆与实根",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1/2</span><span>0</span><span>3</span><span>1</span><span>2</span><span>0</span><span>-7</span></span>，写全部行盖尔圆及实特征值个数。",
+        "a": "D(1,1/2)、D(3,1)、D(−7,2)，3 个实根。",
+        "steps": [
+          "半径为非对角元模之和。",
+          "三盘两两分离，每盘恰一根。",
+          "非实共轭根会在同一盘出现，故全实。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 6,
+        "page": "34",
+        "type": "填空",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "换基",
+        "q": "T 在基 α₁,α₂,α₃ 下矩阵为 A=(aᵢⱼ)，求在 α₃,α₁+α₂,2α₁ 下的矩阵。",
+        "a": "P⁻¹AP，其中 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>2</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span></span>。",
+        "steps": [
+          "新基向量的旧坐标依次作 P 的列。",
+          "P 把输入新坐标转到旧坐标，A 作变换。",
+          "输出再左乘 P⁻¹=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1/2</span><span>-1/2</span><span>0</span></span>。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "级数必要条件",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span></span>，判断 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>k</mi></msup><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><mn>6</mn></mrow></math> 的敛散性。",
+        "a": "发散",
+        "steps": [
+          "Aᵏ 的对角元恒为 1。",
+          "题面分母是常数 6。",
+          "对角项模恒为 1/6，通项不趋零。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>3</span><span>2</span></span>，求 Jordan 形。",
+        "a": "diag(J₂(1),2)",
+        "steps": [
+          "三角阵给根 1,1,2。",
+          "A−I 有两个独立行，核维数为 1。",
+          "根 1 只对应一个二阶块。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "秩一伪逆",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>i</span><span>i</span><span>i</span><span>1</span><span>1</span><span>1</span></span> 的伪逆。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-i</span><span>1</span><span>-i</span><span>1</span><span>-i</span><span>1</span></span> /6",
+        "steps": [
+          "各列相同，秩为 1。",
+          "写 A=(i,1)ᵀ(1,1,1)。",
+          "两个模平方相乘为 6，故 A⁺=Aᴴ/6。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "正弦零点求导",
+        "q": "原式 sin(At)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>s+r</span><span>2s+r</span><span>3s+r</span><span>s+2r</span><span>2s+2r</span><span>3s+2r</span><span>s+3r</span><span>2s+3r</span><span>3s+3r</span></span>，其中 s=sin(2t)，r=sin t。求 A。",
+        "a": "按零点求导得候选 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>5</span><span>7</span><span>4</span><span>6</span><span>8</span><span>5</span><span>7</span><span>9</span></span>。若要求对所有 t 成立，原式无解。",
+        "steps": [
+          "左侧在 0 处的导数为 A。",
+          "右侧代 s′=2、r′=1 得候选。",
+          "再比三阶导数，右侧 (1,1) 元为 −9，而左侧为 −(A³)₁₁，绝对值至少 27。",
+          "原题系数存在矛盾。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 3,
+        "page": "34",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页",
+        "more": [
+          "4-26"
+        ]
+      },
+      {
+        "topic": "Hermite 阵范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>i</span><span>0</span><span>1</span><span>2</span><span>-i</span><span>2</span><span>5</span></span>，求 <span class=\"pnorm\">‖A‖<sub>1</sub></span>、<span class=\"pnorm\">‖A‖<sub>2</sub></span>、<span class=\"pnorm\">‖A‖<sub>F</sub></span>。",
+        "a": "8，6，√37",
+        "steps": [
+          "按列取模求和得最大值 8，所有元素模平方和为 37。",
+          "展开特征式得到 λ(λ−1)(λ−6)。",
+          "自伴阵的谱范数取根的最大模。"
+        ],
+        "sec": "一 填空题",
+        "label": "10",
+        "pts": 9,
+        "page": "35",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "正规矩阵谱分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-2</span><span>0</span><span>0</span><span>0</span><span>-2</span><span>0</span><span>4</span></span>，证明正规并求谱分解。",
+        "a": "A=5P+0(I−P)，P=A/5",
+        "steps": [
+          "令 u=(1,0,−2)ᵀ，则 A=uuᵀ 是实对称阵，故正规。",
+          "uᵀu=5，u 为根 5 的向量。",
+          "正交补被映为零，因此 P=uuᵀ/5。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 15,
+        "page": "35",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "秩一幂零矩阵",
+        "q": "非零实列向量 a,b 正交，A=abᵀ。求 A²、特征值与特征向量。",
+        "a": "A²=0，唯一特征值 0，特征向量是 b⊥ 内全部非零向量。",
+        "steps": [
+          "由正交性 bᵀa=0。",
+          "故 A²=a(bᵀa)bᵀ=0，根的平方必为 0。",
+          "Ax=a(bᵀx)=0 等价于 bᵀx=0。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "36",
+        "type": "解答",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "最小范数最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>2</span><span>2</span><span>2</span><span>-1</span><span>4</span><span>5</span><span>3</span></span>，b=(4,2,−2)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>2</span><span>-1</span><span>1</span><span>1</span><span>1</span><span>-4</span><span>-1</span><span>2</span><span>6</span><span>3</span><span>0</span></span> /18。不相容，最优解 (13,2,−11,15)ᵀ/9。",
+        "steps": [
+          "F 取前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。",
+          "代入 G⁺F⁺，左乘 b 得解。",
+          "验证 AA⁺b=(13,4,−5)ᵀ/3≠b，故为最小二乘而非精确解。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 18,
+        "page": "37",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "幂零截断",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>-2</span><span>6</span><span>-1</span><span>0</span><span>3</span><span>-1</span><span>-1</span><span>4</span></span>，求 exp(At)。",
+        "a": "eᵗ[I+t(A−I)]",
+        "steps": [
+          "令 N=A−I，各行都是 (−1,−1,3) 的倍数。",
+          "验算 N²=0。",
+          "利用 I 与 N 对易，展开 exp(tN) 后仅余前两项。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "38",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "18d",
+    "title": "2018.12.27 · 矩阵论",
+    "src": "往年题.zip · 2018试题及答案",
+    "note": "原稿从第二题跳到第四题，沿用原题号。",
+    "items": [
+      {
+        "topic": "幂等阵",
+        "q": "四阶幂等阵 A 的迹为 2，A 相似于何矩阵？",
+        "a": "diag(1,1,0,0)",
+        "steps": [
+          "λ(λ−1) 为无重根零化式。",
+          "A 可对角化，根只可能是 0 和 1。",
+          "迹为 2 表明有两个 1。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "不变因子",
+        "q": "七阶 λI−A 等价于 diag(λ−2,λ+1,λ²−1,λ−2,(λ−2)²,1,1)。求初等因子、不变因子、最小多项式和 Jordan 形。",
+        "a": "J=diag(2,2,J₂(2),−1,−1,1)。最小多项式 (λ−2)²(λ²−1)。",
+        "steps": [
+          "初等因子为两个 λ−2、一个 (λ−2)²、两个 λ+1 和一个 λ−1。",
+          "按同根幂次升序右对齐。",
+          "前四个不变因子为 1，后三个为 λ−2、(λ−2)(λ+1)、(λ−2)²(λ²−1)。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 8,
+        "page": "1",
+        "type": "填空",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "向量范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>1</span><span>2</span></span>，x=(1,0,1)ᵀ，求 Ax 的 1、2、∞ 范数。",
+        "a": "8，√22，3",
+        "steps": [
+          "Ax=(3,2,3)ᵀ。",
+          "绝对值之和为 8，平方和为 22。",
+          "最大分量为 3。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "向量范数",
+        "link": "4-3",
+        "summary": "先取各分量的模，1 范数求和，2 范数求平方和再开根，∞ 范数取最大模。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 3 页"
+      },
+      {
+        "topic": "谱半径与矩阵幂",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>0</span><span>3</span></span>，求从属于向量 1 范数的矩阵范数、ρ(A)、ρ(A⁵)。",
+        "a": "4，3，243",
+        "steps": [
+          "最大绝对列和为 4。",
+          "三角阵的根为 2、3。",
+          "取五次幂后根为 2⁵、3⁵，故应为 243，旧稿的 15 将乘方误作数乘。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "Penrose 方程",
+        "q": "依次写出定义 X=A⁺ 的四个 Moore–Penrose 方程。",
+        "a": "AXA=A，XAX=X，(AX)ᴴ=AX，(XA)ᴴ=XA。",
+        "steps": [
+          "第一式确保 AX 在 A 的像上恒等。",
+          "第二式为对应的反向条件。",
+          "后两式要求两种乘积都是 Hermite 阵，四式唯一确定伪逆。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "列满秩伪逆",
+        "q": "A 是 n 阶可逆矩阵，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>A</span><span>A</span></span>，求 B⁺。",
+        "a": "(A⁻¹　A⁻¹)/2",
+        "steps": [
+          "B 列满秩，故 B⁺=(BᴴB)⁻¹Bᴴ。",
+          "代入 BᴴB=2AᴴA 并化简。",
+          "旧稿给出的 (I　I)/2 左乘 B 得 A，一般不等于 I。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "矩阵函数求导",
+        "q": "已知 sin(At)=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>6sin2t</span><span>4sin2t−2sin t</span><span>2sin2t−4sin t</span><span>0</span><span>0</span><span>6sin t</span><span>0</span><span>6sin t</span><span>0</span></span> /6，求 A。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></span>",
+        "steps": [
+          "由幂级数，一次项的系数恰为 A。",
+          "在零点对每一项求导。",
+          "首行得 (12,6,0)/6，其余非零导数均为 1。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页",
+        "more": [
+          "4-26"
+        ]
+      },
+      {
+        "topic": "级数收敛",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.5</span><span>0.2</span><span>0.3</span><span>1</span></span>，判断 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mi>k</mi><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0002F;</mo><msup><mn>2</mn><mi>k</mi></msup></mrow></math> 的敛散性。",
+        "a": "收敛",
+        "steps": [
+          "<span class=\"pnorm\">‖A‖<sub>∞</sub></span>=1.3。",
+          "各项范数不超过 k(0.65)ᵏ。",
+          "右侧标量级数收敛，故绝对收敛。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 2,
+        "page": "2",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "欧氏距离",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>2</span><span>1</span></span>，Tx=Ax，x=(1,1)ᵀ，y=(2,2)ᵀ。求变换前后的 2 范数距离。",
+        "a": "√2，√10",
+        "steps": [
+          "x−y=(−1,−1)ᵀ。",
+          "T(x−y)=(−1,−3)ᵀ。",
+          "取两向量的模即得。"
+        ],
+        "sec": "二 计算题",
+        "label": "1",
+        "pts": 10,
+        "page": "3",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "1-8",
+        "summary": "内积必须正定且满足共轭对称和线性。欧氏距离由差向量的 2 范数给出。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 8 页"
+      },
+      {
+        "topic": "加权正交补",
+        "q": "内积为 ∑ⱼ₌₁⁴ j xⱼyⱼ，求 (1,1,1,1)ᵀ 和 (−1,−1,1,1)ᵀ 张成空间的正交补。",
+        "a": "span{(−2,1,0,0)ᵀ,(0,0,−4,3)ᵀ}",
+        "steps": [
+          "分别令两内积为零。",
+          "相加给出 3x₃+4x₄=0，相减给出 x₁+2x₂=0。",
+          "两组自由量各给一个基向量。"
+        ],
+        "sec": "二 计算题",
+        "label": "2",
+        "pts": 10,
+        "page": "4",
+        "type": "解答",
+        "cat": "内积与正交化",
+        "link": "6-10",
+        "summary": "先写题目规定的内积。求正交补要逐个令内积为零，正交化要先减投影再单位化。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "盖尔圆隔离",
+        "q": "用盖尔圆隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>9</span><span>1.3</span><span>-2</span><span>1</span><span>0</span><span>15</span><span>1.4</span><span>0</span><span>-1</span><span>0</span><span>4</span></span> 的特征值，画图表示。",
+        "a": "D=diag(1.8,1,1,1)，画 DAD⁻¹ 对应圆，圆心 1,9,15,4，半径 1.8,3.3+5/9,1.4+5/9,1。",
+        "steps": [
+          "原矩阵后几个圆盘相交。",
+          "用 D 将第一行非对角元乘 1.8，第一列其余元素除以 1.8。",
+          "按圆心 1,4,9,15 排序，半径和依次小于 3,5,6，故一盘一根。<svg viewBox=\"0 0 600 250\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 125 H583 M52.98 6 V245\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"120\">Re</text><text x=\"57.98\" y=\"18\">Im</text></g><circle cx=\"81.7\" cy=\"125\" r=\"51.702\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"81.7\" cy=\"125\" r=\"3\" fill=\"#037566\"/><text x=\"81.7\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">1</text><circle cx=\"167.87\" cy=\"125\" r=\"28.723\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"167.87\" cy=\"125\" r=\"3\" fill=\"#af6410\"/><text x=\"167.87\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">4</text><circle cx=\"311.49\" cy=\"125\" r=\"110.745\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"311.49\" cy=\"125\" r=\"3\" fill=\"#3565aa\"/><text x=\"311.49\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">9</text><circle cx=\"483.83\" cy=\"125\" r=\"56.170\" stroke=\"#8555a2\" stroke-width=\"2\" fill=\"#8555a2\" fill-opacity=\"0.08\"/><circle cx=\"483.83\" cy=\"125\" r=\"3\" fill=\"#8555a2\"/><text x=\"483.83\" y=\"117\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">15</text></svg>"
+        ],
+        "sec": "二 计算题",
+        "label": "3",
+        "pts": 10,
+        "page": "5",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "谱分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>-1</span><span>4</span></span> 的谱分解。",
+        "a": "A=2E₂+3E₃，E₂=3I−A，E₃=A−2I。",
+        "steps": [
+          "特征多项式 λ²−5λ+6。",
+          "两个不同特征值为 2、3。",
+          "解 E₂+E₃=I 与 2E₂+3E₃=A 得谱阵。"
+        ],
+        "sec": "二 计算题",
+        "label": "4",
+        "pts": 10,
+        "page": "6",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ。判断相容性，若相容求最短解，否则列最小二乘的线性方程组并求最短最小二乘解。",
+        "a": "不相容，x=(3,9,3,−6)ᵀ/25。",
+        "steps": [
+          "第四行左侧为第二行的两倍，右端不满足。",
+          "正规方程为 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>25</span><span>10</span><span>25</span><span>15</span><span>10</span><span>5</span><span>10</span><span>5</span><span>25</span><span>10</span><span>25</span><span>15</span><span>15</span><span>5</span><span>15</span><span>10</span></span> x=(6,3,6,3)ᵀ。",
+          "再要求解与核正交，即 x₁=x₃，x₁=x₂+x₄，联立得唯一最短解。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 15,
+        "page": "7",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "常系数系统",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>-1</span><span>0</span><span>1</span></span>，b(t)=e²ᵗ(−1,0,1)ᵀ，初值 (0,1,0)ᵀ。求 exp(At) 及 x′=Ax+b(t) 的解。",
+        "a": "exp(At)=I+(e²ᵗ−1)A/2，x=e²ᵗ(−t,1,t)ᵀ。",
+        "steps": [
+          "验算 A²=2A，指数级数归并。",
+          "初值和外力方向都是特征值 2 的向量。",
+          "用常数变易法，积分项为 te²ᵗ(−1,0,1)ᵀ，加齐次项即可。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "8",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "18b",
+    "title": "2019.01.11 · 第一学期 B 卷",
+    "src": "V",
+    "note": "2018–2019 学年，汇编第 45–48 页有解答。",
+    "items": [
+      {
+        "topic": "正交基坐标",
+        "q": "在基 (1,1,1,1)ᵀ、(1,1,−1,−1)ᵀ、(1,−1,1,−1)ᵀ、(1,−1,−1,1)ᵀ 下，求 (1,2,1,1)ᵀ 的坐标。",
+        "a": "(5,1,−1,−1)ᵀ/4",
+        "steps": [
+          "四向量两两垂直，模平方都为 4。",
+          "分别与目标内积得 5,1,−1,−1。",
+          "除以各基向量模平方。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "坐标与换基",
+        "link": "1-12",
+        "summary": "正交基下第 j 个系数取内积后还要除以该基向量的模平方。只有单位向量才可略去分母。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 12 页"
+      },
+      {
+        "topic": "多项式空间维数",
+        "q": "求 1+4x−2x²+x³，−1+9x−3x²+2x³，−5+6x+x³，5+7x−5x²+2x³ 张成空间的维数。",
+        "a": "2",
+        "steps": [
+          "记为 f₁,…,f₄。",
+          "比较系数得 f₃=−3f₁+2f₂，f₄=4f₁−f₂。",
+          "前两个不成比例，故维数为 2。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "相似条件",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>0</span><span>2</span><span>4</span><span>0</span><span>0</span><span>1</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>5</span><span>2</span><span>0</span><span>6</span><span>a</span><span>1</span></span>，何时相似？",
+        "a": "a≠6/5",
+        "steps": [
+          "两阵均有二重根 1 和单根 2。",
+          "A−I 秩为 2，故 B−I 也须有秩 2。",
+          "其左下二阶子式为 5a−6，非零时两阵都有 J₂(1) 和单块 2。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "盖尔圆",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>0</span><span>2</span><span>0</span><span>3</span><span>1</span><span>2</span><span>1</span><span>-7</span></span>，写出行盖尔圆并判断可逆性。",
+        "a": "D(5,2)、D(3,1)、D(−7,3)，可逆。",
+        "steps": [
+          "取行对角元为圆心。",
+          "半径为其余元素绝对值之和。",
+          "无一圆盘包含原点，故可逆。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 6,
+        "page": "40",
+        "type": "填空",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "列满秩",
+        "q": "A 为秩 n 的 m×n 复矩阵，问正奇异值个数及是否存在 BA=Iₙ。",
+        "a": "n 个，存在。",
+        "steps": [
+          "正奇异值个数等于秩。",
+          "A 列满秩使 AᴴA 可逆。",
+          "取 B=(AᴴA)⁻¹Aᴴ。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 6,
+        "page": "40",
+        "type": "填空",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "几何级数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.2</span><span>0.5</span><span>0.7</span><span>0.4</span></span>，求从 k=0 开始的 ∑ Aᵏ。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>6</span><span>5</span><span>7</span><span>8</span></span> ×10/13",
+        "steps": [
+          "最大列和 0.9&lt;1，所以级数收敛。",
+          "和为 (I−A)⁻¹。",
+          "I−A 行列式为 0.13，求逆即得。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "4-19",
+        "summary": "先检查 A 的谱半径，再用部分和乘以 I−A，化成 I−Aⁿ⁺¹。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 19 页"
+      },
+      {
+        "topic": "Jordan 标准形",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>0</span><span>-4</span><span>3</span><span>0</span><span>1</span><span>0</span><span>2</span></span>，求 Jordan 形。",
+        "a": "diag(J₂(1),2)",
+        "steps": [
+          "左上块特征多项式为 (λ−1)²。",
+          "A−I 的秩为 2。",
+          "根 1 只有一个块，另一根为 2。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "复矩阵伪逆",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>0</span><span>0</span><span>2</span><span>2i</span></span> 的伪逆。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>2</span><span>-i</span><span>0</span><span>-2i</span></span> /10",
+        "steps": [
+          "A 为 (1,0,2)ᵀ 与 (1,i) 的外积。",
+          "两向量模平方为 5 和 2。",
+          "秩一伪逆取 Aᴴ/10。"
+        ],
+        "sec": "一 填空题",
+        "label": "8",
+        "pts": 3,
+        "page": "40",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "幂等阵函数",
+        "q": "四阶 A²=A，秩为 2，求 det(A−2I) 及 tr(sin A)。",
+        "a": "4，2sin 1",
+        "steps": [
+          "A 相似于 diag(1,1,0,0)。",
+          "减去 2I 后根为 −1,−1,−2,−2，相乘为 4。",
+          "对原根取正弦后求和。"
+        ],
+        "sec": "一 填空题",
+        "label": "9",
+        "pts": 6,
+        "page": "40",
+        "type": "填空",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "复矩阵范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>0</span><span>i</span><span>2</span><span>3</span><span>3</span><span>0</span><span>i</span><span>2</span><span>2</span><span>3</span><span>0</span><span>i</span></span>，求 <span class=\"pnorm\">‖A‖<sub>1</sub></span>、<span class=\"pnorm\">‖A‖<sub>F</sub></span>。",
+        "a": "6，√42",
+        "steps": [
+          "四列模之和为 5、4、3、6。",
+          "每行模平方和为 14。",
+          "共三行，平方和开根号。"
+        ],
+        "sec": "一 填空题",
+        "label": "10",
+        "pts": 6,
+        "page": "40",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "SVD",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>-1</span><span>3</span><span>-3</span><span>-3</span><span>3</span></span> 的奇异值分解。",
+        "a": "唯一正奇异值 √38。U 的列为 (1,3,−3)ᵀ/√19、(0,1,1)ᵀ/√2、(−6,1,−1)ᵀ/√38。V 的列为 (1,−1)ᵀ/√2、(1,1)ᵀ/√2。",
+        "steps": [
+          "A 是第一列与行向量 (1,−1) 的外积。",
+          "两向量模相乘得 √38。",
+          "分别单位化后补成正交基，在 3×2 的 Σ 中仅左上角填 √38。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 15,
+        "page": "41",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "正交阵的谱",
+        "q": "证明实正交矩阵 A 的每个特征值 λ 都满足 ｜λ｜=1。",
+        "a": "全部特征值在单位圆上。",
+        "steps": [
+          "即使特征向量为复向量也有 AᴴA=I。",
+          "故 <span class=\"pnorm\">‖Ax‖<sub>2</sub></span>²=xᴴAᴴAx=<span class=\"pnorm\">‖x‖<sub>2</sub></span>²。",
+          "代入 Ax=λx，约去非零模平方。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "42",
+        "type": "解答",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "伪逆和最优解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>-1</span><span>1</span><span>2</span><span>-2</span><span>2</span><span>1</span><span>-1</span><span>-2</span><span>0</span><span>1</span><span>1</span><span>-2</span></span>，b=(0,0,154)ᵀ。用满秩分解求 A⁺，判断 Ax=b 是否相容并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-18</span><span>33</span><span>-1</span><span>8</span><span>11</span><span>9</span><span>26</span><span>-22</span><span>10</span><span>-16</span><span>-22</span><span>-18</span></span> /154。不相容，最优解 (−1,9,10,−18)ᵀ。",
+        "steps": [
+          "前两列取作 F，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>-2</span></span>。",
+          "用 G⁺F⁺ 算伪逆。",
+          "AA⁺b=(66,33,55)ᵀ≠b，取 A⁺b 为最短最小二乘解。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 18,
+        "page": "43",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "矩阵指数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-2</span><span>1</span><span>0</span><span>-4</span><span>2</span><span>0</span><span>1</span><span>0</span><span>1</span></span>，另给 b(t)=(1,2,eᵗ−1)ᵀ，求 exp(At)。",
+        "a": "I+tA+(eᵗ−1−t)A²",
+        "steps": [
+          "特征多项式为 λ²(λ−1)。",
+          "二次插值在 0 处须匹配值 1 和导数 t，在 1 处取 eᵗ。",
+          "解得二次项系数 eᵗ−1−t，题给 b 不参与计算。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "44",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "18s",
+    "title": "2018.06.26 · 第二学期 B 卷",
+    "src": "V",
+    "note": "2017–2018 学年，120 分钟。汇编第 10–16 页附手写解答。",
+    "items": [
+      {
+        "topic": "Jordan 形",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>3</span><span>2</span></span>，求 Jordan 形。",
+        "a": "diag(J₂(1),2)",
+        "steps": [
+          "三角阵给根 1,1,2。",
+          "A−I 有两个独立行，核维数为 1。",
+          "根 1 只对应一个二阶块。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "秩一伪逆",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>i</span><span>0</span><span>3i</span><span>1</span><span>0</span><span>3</span></span>，求 A⁺。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-i</span><span>1</span><span>0</span><span>0</span><span>-3i</span><span>3</span></span> /20",
+        "steps": [
+          "写成 (i,1)ᵀ(1,0,3)。",
+          "两向量模平方为 2 与 10。",
+          "故 A⁺=Aᴴ/20。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "相容方程",
+        "q": "A 为 m×n 复矩阵，Ax=b 相容，求通解公式。",
+        "a": "x=A⁺b+(I−A⁺A)y，y∈ℂⁿ",
+        "steps": [
+          "A⁺b 为特解。",
+          "I−A⁺A 将任意 y 投影到零空间。",
+          "反之每个齐次解在此投影下保持不变，故无遗漏。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "复矩阵范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>i</span><span>0</span><span>1</span><span>2</span><span>-i</span><span>2</span><span>5</span></span>，求 <span class=\"pnorm\">‖A‖<sub>1</sub></span>、<span class=\"pnorm\">‖A‖<sub>∞</sub></span>、<span class=\"pnorm\">‖A‖<sub>F</sub></span>。",
+        "a": "8，8，√37",
+        "steps": [
+          "按模求列和为 2、3、8。",
+          "因为 A 自伴，行绝对和相同。",
+          "各行模平方和为 2、5、30。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "条件收敛",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>1</span><span>0</span><span>-1</span></span>，判断 ∑ₖ₌₁^∞ Aᵏ/k² 收敛还是发散。",
+        "a": "收敛",
+        "steps": [
+          "对角元为 (−1)ᵏ/k²。",
+          "上副对角元为 (−1)ᵏ⁻¹/k，交错收敛。",
+          "各项均收敛但后者不绝对收敛。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "零空间",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>-1</span><span>0</span><span>1</span><span>2</span></span>，求核空间维数。",
+        "a": "1",
+        "steps": [
+          "前两列组成行列式为 1 的子阵。",
+          "秩为 2。",
+          "核的维数为列数 3 减秩 2。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "2",
+        "type": "填空",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "核由齐次方程得到，像由变换矩阵的主元列张成。核的维数加秩等于定义域维数。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
+      },
+      {
+        "topic": "盖尔圆与可逆性",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>3</span><span>1</span><span>0</span><span>0</span><span>-2</span><span>-7</span><span>0</span><span>i</span><span>0</span><span>1</span><span>4</span><span>1</span><span>0</span><span>1</span><span>-i</span><span>10</span></span>。写出全部行盖尔圆并证明 A 可逆。",
+        "a": "D(3,1)，D(−7,3)，D(4,2)，D(10,2)。",
+        "steps": [
+          "各行非对角模之和为 1,3,2,2。",
+          "四个圆心到原点的距离都严格大于半径。",
+          "故 0 不在谱中，A 可逆。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 10,
+        "page": "3",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "矩阵几何级数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>c</span><span>c</span><span>c</span><span>0</span><span>c</span><span>c</span><span>c</span><span>0</span></span>。讨论 c 何时使 ∑ₖ₌₁^∞ Aᵏ 收敛。",
+        "a": "｜c｜&lt;1/2",
+        "steps": [
+          "全 1 向量方向特征值为 2c。",
+          "其正交补上特征值为 −c。",
+          "几何级数收敛当且仅当谱半径 2｜c｜&lt;1。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "4",
+        "type": "解答",
+        "cat": "矩阵幂与级数",
+        "link": "4-19",
+        "summary": "先检查 A 的谱半径，再用部分和乘以 I−A，化成 I−Aⁿ⁺¹。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 19 页"
+      },
+      {
+        "topic": "奇异值分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>0</span><span>1</span><span>1</span><span>2</span><span>0</span></span> 的奇异值分解。",
+        "a": "U 列为 (1,1)ᵀ/√2、(1,−1)ᵀ/√2。Σ 为 2×3，正对角元 √7、√3。V 列为 (3,2,1)ᵀ/√14、(1,−2,1)ᵀ/√6、(2,−1,−4)ᵀ/√21。",
+        "steps": [
+          "AAᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>5</span><span>2</span><span>2</span><span>5</span></span>。",
+          "根 7、3 的单位向量给出 U。",
+          "用 Aᵀu/σ 求 V，最后用 Ax=0 的单位解补列。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "5",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "正规阵谱分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>3</span><span>-1</span><span>0</span><span>-1</span><span>2</span><span>-1</span><span>0</span><span>-1</span><span>3</span></span>，证明正规，求谱分解及 A¹⁰⁰。",
+        "a": "A=P₁+3P₃+4P₄，A¹⁰⁰=P₁+3¹⁰⁰P₃+4¹⁰⁰P₄。",
+        "steps": [
+          "A 实对称，故正规。",
+          "分别对 1、3、4 可取向量 (1,2,1)ᵀ、(−1,0,1)ᵀ、(1,−1,1)ᵀ。",
+          "令 Pⱼ=vⱼvⱼᵀ/(vⱼᵀvⱼ)，三者两两乘积为零，幂只作用于系数。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "6",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "满秩分解与方程",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>-1</span><span>1</span><span>0</span><span>0</span><span>2</span><span>1</span><span>-1</span><span>1</span><span>0</span><span>0</span></span>，b=(1,−2,−3,−2)ᵀ。用满秩分解求 A⁺，判断 Ax=b 相容性并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>-2</span><span>2</span><span>2</span><span>2</span><span>3</span><span>-1</span><span>1</span><span>-1</span><span>-3</span><span>1</span><span>-1</span><span>1</span></span> /8，相容，最短解 (−2,1/2,−1/2)ᵀ。",
+        "steps": [
+          "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>-1</span></span>。",
+          "计算 G⁺F⁺ 得伪逆。",
+          "乘以 b 后验算 Ax=b，并且 x 与核向量 (0,1,1)ᵀ 正交。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 15,
+        "page": "7",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "Cayley 变换",
+        "q": "U 酉且 U−I 可逆，A=(U−I)⁻¹(U+I)，证明 A 为反 Hermite 矩阵。",
+        "a": "Aᴴ=−A",
+        "steps": [
+          "取共轭转置得 (U⁻¹+I)(U⁻¹−I)⁻¹。",
+          "分子分母同时消去 U⁻¹，得 (I+U)(I−U)⁻¹。",
+          "因 U 与 U−I 的逆可交换，结果为 −A。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 7,
+        "page": "8",
+        "type": "解答",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "矩阵正弦",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></span>，求 sin A。",
+        "a": "sin 1 A+(sin 2−2sin 1)(A²−I)/3",
+        "steps": [
+          "分块三角阵的根为 2、1、−1。",
+          "一次项 sin 1 z 已匹配 ±1 处的值。",
+          "添加 c(z²−1)，在 2 处代入得 c=(sin 2−2sin 1)/3。"
+        ],
+        "sec": "解答题",
+        "label": "八",
+        "pts": 15,
+        "page": "9",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "17d",
+    "title": "2017.12.26 · 矩阵论",
+    "src": "往年题.zip · 2017试题及答案",
+    "note": "末两道标有“作业”的题沿用原稿位置，第八题附另一道矩阵方程。",
+    "items": [
+      {
+        "topic": "无重根零化式",
+        "q": "若 A²−3A+2I=0，则 A 相似于什么矩阵？",
+        "a": "diag(Iᵣ,2Iₙ₋ᵣ)，允许某一块为空。",
+        "steps": [
+          "零化式 (λ−1)(λ−2) 无重根，故可对角化。",
+          "根只能为 1、2，但不要求两者同时出现。",
+          "旧稿列出的 diag(1,2) 是二阶且两根均出现的情形。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>1</span><span>0</span><span>3</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>a</span><span>1</span><span>2</span><span>0</span><span>b</span><span>1</span><span>0</span><span>0</span><span>c</span></span>，写出 A⊗B 及其特征值。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3B</span><span>B</span><span>0</span><span>3B</span></span>，3a、3b、3c 各列两次。",
+        "steps": [
+          "按 A 的每个元素乘 B 排块。",
+          "B 上三角，整个矩阵也上三角。",
+          "两块 3B 的对角元即全部六个根。"
+        ],
+        "review": 2,
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 4,
+        "page": "1",
+        "type": "填空",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "复向量范数",
+        "q": "X=(1,8,9,3−4i)，求 1、2、∞ 范数。",
+        "a": "23，√171，9",
+        "steps": [
+          "末项模为 5。",
+          "模之和 1+8+9+5=23。",
+          "平方和 1+64+81+25=171，最大模为 9。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "向量范数",
+        "link": "4-3",
+        "summary": "先取各分量的模，1 范数求和，2 范数求平方和再开根，∞ 范数取最大模。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 3 页"
+      },
+      {
+        "topic": "诱导范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>3</span></span>，求 1、2、∞ 范数。",
+        "a": "4，(5+√5)/2，4",
+        "steps": [
+          "最大列和、最大行和均为 4。",
+          "特征方程 λ²−5λ+5=0。",
+          "实对称阵的谱范数为特征值模最大者。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 6,
+        "page": "1",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "子空间之和",
+        "q": "V₁ 由 (1,0,0,1)、(0,1,0,1) 张成，V₂ 由 (1,1,1,0)、(0,0,0,1) 张成。求 dim(V₁+V₂)。",
+        "a": "4（旧稿误标 3）",
+        "steps": [
+          "第四向量为 e₄。",
+          "从前两向量分别减去 e₄ 得 e₁、e₂。",
+          "第三个向量再减这两个得到 e₃，四个标准基均在和空间中。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 2,
+        "page": "1",
+        "type": "填空",
+        "cat": "线性空间与子空间",
+        "link": "7-2",
+        "summary": "先核对运算和封闭性。并列各空间的基可求和的维数，两空间交的维数等于维数和减去和空间维数。",
+        "ref": "期末复习考点清单 · 第 2 页"
+      },
+      {
+        "topic": "初等因子",
+        "q": "五阶矩阵的 λI−A 等价于 diag(λ²−1,λ−2,(λ−2)²,1,1)。求初等因子、不变因子、最小多项式及 Jordan 形。",
+        "a": "初等因子 λ−1,λ+1,λ−2,(λ−2)²。J=diag(1,−1,2,J₂(2))。",
+        "steps": [
+          "将 λ²−1 分解为互素一次式。",
+          "每种因子的幂次升序靠右排列，逐列相乘。",
+          "不变因子为 1,1,1,λ−2,(λ²−1)(λ−2)²，末项即最小多项式。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 10,
+        "page": "2",
+        "type": "解答",
+        "cat": "Smith 形与初等因子",
+        "link": "6-4",
+        "summary": "不变因子按整除关系排列，同一根的初等因子按次数升序靠右对齐。末个不变因子就是最小多项式。",
+        "ref": "历年卷分析 · 第 4 页"
+      },
+      {
+        "topic": "盖尔圆隔离",
+        "q": "用盖尔定理隔离 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>-1</span><span>1</span><span>10</span><span>-1</span><span>8</span><span>2</span><span>20</span></span> 的特征值，画图表示。",
+        "a": "画实轴圆心 2、10、20，半径 6、3/2、6 的圆盘，各一根。",
+        "steps": [
+          "原半径为 3,2,10，后两盘相交。",
+          "取 D=diag(2,1,1)，对 DAD⁻¹ 逐行求半径。",
+          "相邻圆心距 8、10 都大于半径和 7.5，故每盘恰含一个实根。<svg viewBox=\"0 0 600 232\" role=\"img\" aria-label=\"盖尔圆盘在复平面上的位置\" style=\"display:block;width:100%;margin-top:10px\"><path d=\"M8 116 H583 M98.0 6 V227\" stroke=\"#8ca7af\"/><g fill=\"#38525b\" font-size=\"18\"><text x=\"574\" y=\"111\">Re</text><text x=\"103.0\" y=\"18\">Im</text></g><circle cx=\"132.0\" cy=\"116\" r=\"102.000\" stroke=\"#037566\" stroke-width=\"2\" fill=\"#037566\" fill-opacity=\"0.08\"/><circle cx=\"132.0\" cy=\"116\" r=\"3\" fill=\"#037566\"/><text x=\"132.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">2</text><circle cx=\"268.0\" cy=\"116\" r=\"25.500\" stroke=\"#af6410\" stroke-width=\"2\" fill=\"#af6410\" fill-opacity=\"0.08\"/><circle cx=\"268.0\" cy=\"116\" r=\"3\" fill=\"#af6410\"/><text x=\"268.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">10</text><circle cx=\"438.0\" cy=\"116\" r=\"102.000\" stroke=\"#3565aa\" stroke-width=\"2\" fill=\"#3565aa\" fill-opacity=\"0.08\"/><circle cx=\"438.0\" cy=\"116\" r=\"3\" fill=\"#3565aa\"/><text x=\"438.0\" y=\"108\" fill=\"#193d49\" text-anchor=\"middle\" font-size=\"19\">20</text></svg>"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "3",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "核与像",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>2</span><span>-1</span><span>-1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>-2</span><span>1</span><span>4</span><span>4</span><span>-6</span><span>2</span><span>-2</span><span>4</span><span>3</span><span>6</span><span>-9</span><span>7</span><span>9</span></span>，求值域维数及核。",
+        "a": "值域 3 维，核由 (1,1,1,0,0)ᵀ、(−4,−3,0,3,1)ᵀ 张成。",
+        "steps": [
+          "行化简后主元在第 1、2、4 列。",
+          "令 x₃=s，x₅=t，得到 x₁=s−4t，x₂=s−3t，x₄=3t。",
+          "分别取 (s,t)=(1,0),(0,1) 得基。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "4",
+        "type": "解答",
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "核由齐次方程得到，像由变换矩阵的主元列张成。核的维数加秩等于定义域维数。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
+      },
+      {
+        "topic": "QR 分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>1</span><span>0</span><span>2</span><span>2</span><span>2</span><span>1</span><span>2</span></span> 的 QR 分解。",
+        "a": "Q 的列依次为 (1,0,1)ᵀ/√2、(1,4,−1)ᵀ/(3√2)、(−2,1,2)ᵀ/3。R=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2√2</span><span>3/√2</span><span>3/√2</span><span>0</span><span>3/√2</span><span>7/(3√2)</span><span>0</span><span>0</span><span>4/3</span></span>。",
+        "steps": [
+          "第一列单位化得 q₁。",
+          "第二列减去在 q₁ 上的投影得 (1/2,2,−1/2)ᵀ。",
+          "第三列依次减前两投影后单位化，选择正对角，计算 R=QᵀA。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "5",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "不相容方程",
+        "q": "原稿标作业。A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>1</span><span>2</span><span>0</span><span>2</span><span>2</span><span>4</span><span>2</span><span>4</span><span>2</span></span>，b=(0,1,0,1)ᵀ。验证不相容并用 A⁺ 表示解。",
+        "a": "原方程无解，全部最小二乘解为 A⁺b+(I−A⁺A)y，其中 A⁺b=(3,9,3,−6)ᵀ/25。",
+        "steps": [
+          "左侧第 4 行是第 2 行的两倍，但右侧末项不等于 2。",
+          "最小二乘改解 AᵀAx=Aᵀb。",
+          "投影后前两行输出应为 0 和 3/5，令 x 与核向量 (−1,0,1,0)、(−1,1,0,1) 垂直，得最短解。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 15,
+        "page": "6",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "非齐次微分系统",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>5</span><span>4</span><span>2</span><span>4</span><span>5</span><span>-2</span><span>2</span><span>-2</span><span>8</span></span>，b(t)=e⁹ᵗ(1,1,0)ᵀ。计算 exp(At)，求 x′=Ax+b(t)，x(0)=(1,0,2)ᵀ。",
+        "a": "exp(At)=I+(e⁹ᵗ−1)A/9，x=e⁹ᵗ(1+t,t,2)ᵀ。",
+        "steps": [
+          "验算 A²=9A，合并指数级数。",
+          "初值和外力方向均为根 9 的特征向量。",
+          "令 x=e⁹ᵗy，得到 y′=(1,1,0)ᵀ，积分即得。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 15,
+        "page": "7",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "Sylvester 方程",
+        "q": "原稿标作业。① A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>-1</span><span>0</span><span>2</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-3</span><span>4</span><span>1</span><span>0</span></span>，C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>3</span><span>-2</span><span>2</span></span>，解 AX+XB=C。<br>② 附题 12：A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>-2</span><span>1</span><span>0</span></span>，C=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-2</span><span>4</span><span>-3</span><span>3</span></span>，解 AX−XB=C。",
+        "a": "① <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>2</span><span>1</span><span>-1</span></span>。② <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3/2−t/2</span><span>t</span><span>1</span><span>1</span></span>，t 任意。",
+        "steps": [
+          "设 X 的行是 (a,b),(c,d)。",
+          "① 第二行给 −c+d=−2，4c+2d=2，得 c=1,d=−1。",
+          "首行给 −2a+b=2，4a+b=2。",
+          "② 第二行给 −2c−d=−3，2c+d=3，结合首行消去 a,b 得 c=d=1，2a+b=3。"
+        ],
+        "sec": "解答题",
+        "label": "八",
+        "pts": 10,
+        "page": "8",
+        "type": "解答",
+        "cat": "矩阵方程",
+        "link": "6-3",
+        "summary": "把矩阵当作向量空间中的元素，按列写出坐标再解线性系统。拉直公式 vec(AXB)=(Bᵀ⊗A)vec X 属于补充推导。",
+        "ref": "历年卷分析 · 第 3 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "17b",
+    "title": "2018.01.23 · 第一学期 B 卷",
+    "src": "V",
+    "note": "2017–2018 学年，120 分钟。汇编第 26–32 页附手写解答。",
+    "items": [
+      {
+        "topic": "满秩分解",
+        "q": "求 <span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>-1</span><span>1</span><span>1</span><span>-1</span><span>1</span><span>-1</span><span>-1</span><span>-1</span><span>-1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>-1</span><span>-1</span></span> 的满秩分解。",
+        "a": "取 F 为前两列，G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>-1</span><span>-1</span></span>。",
+        "steps": [
+          "前两列不成比例。",
+          "第三、四列都是第二列取负。",
+          "按列写出坐标组成 G，则 FG 为原矩阵。"
+        ],
+        "sec": "一 填空题",
+        "label": "1",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "秩一伪逆",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2</span><span>0</span><span>0</span><span>i</span><span>2i</span></span> 的 A⁺。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>-i</span><span>2</span><span>0</span><span>-2i</span></span> /10",
+        "steps": [
+          "A=(1,0,i)ᵀ(1,2)。",
+          "两向量模平方为 2、5。",
+          "取共轭转置除以二者之积，虚数变号。"
+        ],
+        "sec": "一 填空题",
+        "label": "2",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>0</span><span>-1</span><span>2</span><span>0</span><span>-1</span><span>1</span><span>0</span></span> 的 Jordan 标准形。",
+        "a": "diag(0,J₂(1))",
+        "steps": [
+          "沿第三列展开得 λ(λ−1)²。",
+          "A−I 的秩为 2，故根 1 的几何重数为 1。",
+          "二重根只对应一个二阶块。"
+        ],
+        "sec": "一 填空题",
+        "label": "3",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "矩阵方程相容性",
+        "q": "A 为 m×n，B 为 p×q，D 为 m×q 复矩阵。求 AXB=D 相容的充要条件。",
+        "a": "AA⁺DB⁺B=D",
+        "steps": [
+          "若 D=AXB，则用 AA⁺A=A 和 BB⁺B=B 消项。",
+          "反过来取 X=A⁺DB⁺。",
+          "代回即得 D，充分性成立。"
+        ],
+        "sec": "一 填空题",
+        "label": "4",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "相容表示至少存在一个解。AX=B 有解当且仅当 AA⁺B=B，左右同时乘时 AXC=B 有解当且仅当 AA⁺BC⁺C=B。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "范数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>2</span><span>1</span><span>2</span><span>3</span><span>2</span><span>3</span><span>4</span></span>，求 <span class=\"pnorm\">‖A‖<sub>1</sub></span>、<span class=\"pnorm\">‖A‖<sub>∞</sub></span>、<span class=\"pnorm\">‖A‖<sub>F</sub></span>。",
+        "a": "9，9，√48",
+        "steps": [
+          "列和为 3、6、9。",
+          "对称矩阵的行和相同。",
+          "所有元素的平方和为 5+14+29=48。"
+        ],
+        "sec": "一 填空题",
+        "label": "5",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "Jordan 块幂",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>1</span><span>0</span><span>0</span><span>2</span><span>1</span><span>0</span><span>0</span><span>2</span></span>，k 为正整数，求 Aᵏ。",
+        "a": "令 N=A−2I，<math><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><msup><mn>2</mn><mi>k</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mi>k</mi><msup><mn>2</mn><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>N</mi><mo>&#x0002B;</mo><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo><msup><mn>2</mn><mrow><mi>k</mi><mo>&#x02212;</mo><mn>2</mn></mrow></msup><msup><mi>N</mi><mn>2</mn></msup></mrow></math>。",
+        "steps": [
+          "N 为上移位矩阵。",
+          "N² 只在右上角为 1，N³=0。",
+          "二项式展开只保留前三项。"
+        ],
+        "sec": "一 填空题",
+        "label": "6",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "矩阵指数的行列式",
+        "q": "A 是三阶矩阵，根为 −1,0,1，求 det(exp(sin A))。",
+        "a": "1",
+        "steps": [
+          "sin A 的根为 −sin 1,0,sin 1。",
+          "迹为零。",
+          "利用 det(exp B)=exp(tr B)。"
+        ],
+        "sec": "一 填空题",
+        "label": "7",
+        "pts": 3,
+        "page": "18",
+        "type": "填空",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "换基与核像",
+        "q": "T 在基 α₁,α₂,α₃ 下的矩阵为 <span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>3</span><span>-1</span><span>0</span><span>3</span><span>2</span><span>1</span><span>5</span></span>。求在 β₁=α₁，β₂=α₁+α₂，β₃=α₁+α₂+α₃ 下的矩阵，并求核与值域。",
+        "a": "<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>4</span><span>-3</span><span>-4</span><span>-6</span><span>2</span><span>3</span><span>8</span></span>，核为 {0}，值域为 ℝ³。",
+        "steps": [
+          "将 β 的 α 坐标按列排成 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span></span>。",
+          "先算 AP，再左乘 P⁻¹，即第一行减第二行、第二行减第三行。",
+          "det A=16≠0，变换既单射又满射。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 10,
+        "page": "19",
+        "type": "解答",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "幂级数求和",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0.2</span><span>0.6</span><span>0.6</span><span>0.2</span></span>，证明 <math><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mo>&#x0221E;</mo></msubsup><msup><mi>k</mi><mn>2</mn></msup><msup><mi>A</mi><mi>k</mi></msup></mrow></math> 收敛并求和。",
+        "a": "<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></msup></mrow></math>，亦即 180P−(30/343)(I−P)，P 为元素全为 1/2 的二阶阵。",
+        "steps": [
+          "沿 (1,1) 与 (1,−1) 两方向的根为 4/5 和 −2/5，均在单位圆内。",
+          "几何级数两次施加 x d/dx 得 x(1+x)/(1−x)³。",
+          "代入两根，按谱阵合并。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 10,
+        "page": "20",
+        "type": "解答",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "奇异值分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>-1</span></span> 的奇异值分解。",
+        "a": "U 的列为 (1,−1)ᵀ/√2、(1,1)ᵀ/√2。Σ 为 2×3，正对角元 √3、1。V 的列为 (1,−1,2)ᵀ/√6、(1,1,0)ᵀ/√2、(−1,1,1)ᵀ/√3。",
+        "steps": [
+          "AAᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>-1</span><span>-1</span><span>2</span></span>，根为 3 和 1。",
+          "将对应单位特征向量作为 U 的列。",
+          "右向量由 Aᵀu/σ 得到，最后一列取单位核向量。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 10,
+        "page": "21",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "重根与谱分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>-1</span><span>1</span><span>x</span><span>4</span><span>y</span><span>-3</span><span>-3</span><span>5</span></span> 的二重根 2 有两个独立特征向量。求 x,y，给出可逆矩阵 P 使 P⁻¹AP 对角化并写谱分解。",
+        "a": "x=2，y=−2，P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>-2</span><span>0</span><span>1</span><span>3</span></span>，A=2(I−E)+6E，E=(A−2I)/4。",
+        "steps": [
+          "A−2I 秩为 1，第二行是首行的 −2 倍。",
+          "由迹知剩余根为 10−4=6。",
+          "前两列取根 2 的基，末列取根 6 的向量，得 diag(2,2,6)。",
+          "插值给到根 6 的投影 E。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 15,
+        "page": "22",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "满秩分解与最短解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>1</span><span>-2</span><span>-3</span><span>-1</span><span>-1</span><span>4</span><span>5</span><span>3</span></span>，b=(3,3,−3)ᵀ。用满秩分解求 A⁺，判断 Ax=b 相容性并求最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>10</span><span>4</span><span>2</span><span>3</span><span>0</span><span>3</span><span>-7</span><span>-4</span><span>1</span><span>13</span><span>4</span><span>5</span></span> /36。相容，最短解 (1,0,−1,1)ᵀ。",
+        "steps": [
+          "取前两列为 F，则 G=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>1</span><span>0</span><span>-1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></span>。",
+          "用 Gᵀ(GGᵀ)⁻¹(FᵀF)⁻¹Fᵀ 计算。",
+          "A⁺b 代回等于精确解，且在 A 的行空间中，故范数最小。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 12,
+        "page": "23",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "正交对角化与像",
+        "q": "① 证实方阵 A 对称当且仅当根全实且存在正交 Q 使 QᵀAQ 为实对角阵。② A 为 m×n，B 为 n×k，证 R(A)=R(AB) 当且仅当存在 k×n 的 D 使 ABD=A。",
+        "a": "两项均成立。",
+        "steps": [
+          "实对称阵由谱定理可在每个特征空间选标准正交基，合并即 Q。",
+          "反向由 A=QΛQᵀ 取转置即得。",
+          "总有 R(AB)⊆R(A)，若相等就能将 A 各列表示为 AB 各列的组合，系数并成 D。",
+          "反向由 A=ABD 得另一个包含关系。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 12,
+        "page": "24",
+        "type": "解答",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "指数插值",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>2</span><span>0</span><span>-2</span><span>3</span><span>1</span><span>2</span><span>-2</span><span>-2</span></span>，求 exp(At)。",
+        "a": "I+sinh(t)A+(cosh(t)−1)A²",
+        "steps": [
+          "特征式为 λ(λ−1)(λ+1)，有三个不同根。",
+          "令 p(z)=1+bz+cz²，在 ±1 处令其值为 exp(±t)。",
+          "两式相加减得 b=sinh t，c=cosh t−1，代入 A。"
+        ],
+        "sec": "解答题",
+        "label": "八",
+        "pts": 10,
+        "page": "25",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "24memory",
+    "title": "2024 春 · 6 月 17 日（回忆版）",
+    "src": "V",
+    "note": "仅存五道回忆题，按每题 1 分练习，非原卷分值。",
+    "items": [
+      {
+        "topic": "Householder 变换",
+        "q": "用 Householder 变换将 α=(1,2,1)ᵀ 变到与 e₁ 共线。",
+        "a": "v=α+√6 e₁，H=I−2vvᵀ/(vᵀv)。",
+        "steps": [
+          "α 长度为 √6，取目标 −√6 e₁。",
+          "v 为两向量之差，vᵀv=12+2√6，vᵀα=6+√6。",
+          "代回得 Hα=α−v=−√6 e₁。"
+        ],
+        "sec": "回忆题",
+        "label": "1",
+        "pts": 1,
+        "page": "78",
+        "type": "解答",
+        "cat": "反射变换",
+        "link": "2-14",
+        "summary": "H=I−2vvᴴ/(vᴴv) 在 v 方向取负，在正交补上不变。反射保持长度，构造时先使目标向量等长。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 14 页"
+      },
+      {
+        "topic": "奇异值分解",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>-1</span></span> 的奇异值分解。",
+        "a": "取 V 的列为 (1,1)ᵀ/√2、(1,−1)ᵀ/√2，Σ 的正对角元为 √3、1。U 的列为 (1,2,−1)ᵀ/√6、(1,0,1)ᵀ/√2、(1,−1,−1)ᵀ/√3。",
+        "steps": [
+          "AᵀA=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>2</span></span> 的特征值是 3、1。",
+          "将相应单位特征向量排成 V。",
+          "按 uⱼ=Avⱼ/σⱼ 求前两列，用 N(Aᵀ) 的单位向量补最后一列，得到 A=UΣVᵀ。"
+        ],
+        "sec": "回忆题",
+        "label": "2",
+        "pts": 1,
+        "page": "78",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "矩阵指数",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>4</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></span> 的 <math><mrow><msup><mi>e</mi><mrow><mi>A</mi><mi>t</mi></mrow></msup></mrow></math>。",
+        "a": "<math><mrow><msup><mi>e</mi><mi>t</mi></msup><mi>I</mi><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>&#x02212;</mo><msup><mi>e</mi><mi>t</mi></msup><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>I</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>",
+        "steps": [
+          "令 P=A−I，直接得 P²=P。",
+          "利用 I 与 P 可交换，将指数拆成 eᵗ 与 exp(tP)。",
+          "P 的正整数次幂均为 P，合并系数得结果。"
+        ],
+        "sec": "回忆题",
+        "label": "3",
+        "pts": 1,
+        "page": "78",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "满秩分解与最优解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(5,auto)\"><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>2</span><span>1</span><span>1</span><span>1</span></span>，b=(3,1,4)ᵀ。求满秩分解，判断相容性并求最小范数解或最小二乘解。",
+        "a": "相容，最小范数解 (5,6,1,5,5)ᵀ/7。",
+        "steps": [
+          "取 F=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，G 为 A 的前两行。",
+          "F 列满秩，G 行满秩，FG=A。",
+          "b 的末项为前两项之和，故只须解 Gx=(3,1)ᵀ。",
+          "求 GGᵀ=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>4</span><span>1</span><span>1</span><span>2</span></span>，解 GGᵀy=(3,1)ᵀ 得 y=(5,1)ᵀ/7。",
+          "取 x=Gᵀy 即与核垂直的最短解。"
+        ],
+        "sec": "回忆题",
+        "label": "4",
+        "pts": 1,
+        "page": "78",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "减号逆与投影",
+        "q": "证明 (AAᴴ)(AAᴴ)⁻A=A，其中上标 − 表示任意减号逆。",
+        "a": "等式成立。",
+        "steps": [
+          "记 M=AAᴴ，N(M)=N(Aᴴ)，取正交补得 R(M)=R(A)。",
+          "因此存在 X 使 A=MX。",
+          "代入 MM⁻A=MM⁻MX=MX=A。"
+        ],
+        "sec": "回忆题",
+        "label": "5",
+        "pts": 1,
+        "page": "78",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "mock",
+    "title": "2023–2024 · 期末模拟 A 卷",
+    "src": "矩阵理论题目.zip · 期末模拟卷",
+    "note": "封面标总分 70，判断 22 题均分 33 分。含约定有歧义的命题，详见解析。",
+    "items": [
+      {
+        "topic": "幂等关系",
+        "q": "A、B 为非零 n 阶矩阵，λ(λ−1) 是 A、B、A−B 的共同零化式。<br>判断：AB 一定是幂等矩阵。",
+        "a": "对",
+        "steps": [
+          "展开 (A−B)²=A−B 得 AB+BA=2B。",
+          "分别左乘和右乘 A 得 ABA=AB=BA。",
+          "代回知 AB=B，故幂等。"
+        ],
+        "sec": "一 判断题",
+        "label": "1",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "投影定义",
+        "q": "A、B 为非零 n 阶矩阵，λ(λ−1) 是 A、B、A−B 的共同零化式。<br>判断：A 和 B 均为投影矩阵。",
+        "a": "对",
+        "steps": [
+          "按讲义的一般投影定义，A²=A、B²=B 即可。",
+          "任意 x=Ax+(I−A)x，第二项在核中。",
+          "若特指正交投影则还要自伴，例如 A=B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span></span> 就不是正交投影。"
+        ],
+        "sec": "一 判断题",
+        "label": "2",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "幂等矩阵的迹",
+        "q": "A、B 为非零 n 阶矩阵，λ(λ−1) 是 A、B、A−B 的共同零化式。<br>判断：tr(AB)=rank(B)。",
+        "a": "对",
+        "steps": [
+          "展开得 AB+BA=2B。",
+          "两边取迹并用 tr(AB)=tr(BA)。",
+          "于是 tr(AB)=tr B，幂等阵的迹等于秩。"
+        ],
+        "sec": "一 判断题",
+        "label": "3",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "幂等矩阵的对角化",
+        "q": "A、B 为非零 n 阶矩阵，λ(λ−1) 是 A、B、A−B 的共同零化式。<br>判断：BAB 一定是单纯矩阵。",
+        "a": "对",
+        "steps": [
+          "AB+BA=2B，左右分别乘 A 得 AB=ABA=BA。",
+          "因此 AB=B，BAB=B。",
+          "B 的最小多项式整除 λ(λ−1)，可对角化。"
+        ],
+        "sec": "一 判断题",
+        "label": "4",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "秩一矩阵",
+        "q": "A 为 n 阶秩一方阵，最小多项式必为 λ²−tr(A)λ。",
+        "a": "错",
+        "steps": [
+          "原题未限制 n&gt;1。",
+          "取一阶 A=[1]，最小多项式为 λ−1。",
+          "若 n&gt;1，秩一阵不可能是数量阵，由 A²=tr(A)A 可知此时命题成立。"
+        ],
+        "sec": "一 判断题",
+        "label": "5",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "秩一矩阵范数",
+        "q": "A 为 n 阶秩一方阵，则 <span class=\"pnorm\">‖A‖<sub>2</sub></span>=<span class=\"pnorm\">‖A‖<sub>F</sub></span>。",
+        "a": "对",
+        "steps": [
+          "正奇异值个数等于 1。",
+          "谱范数取该值。",
+          "F 范数为所有奇异值平方和开根，结果相同。"
+        ],
+        "sec": "一 判断题",
+        "label": "6",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "秩分解",
+        "q": "若 B 是秩 m 的单纯矩阵，则 B 可写成 m 个秩 1 矩阵之和。",
+        "a": "对",
+        "steps": [
+          "取满秩分解 B=FG。",
+          "按 F 的列和 G 的相应行展开。",
+          "每一个非零列与非零行的外积秩为 1。"
+        ],
+        "sec": "一 判断题",
+        "label": "7",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "秩一阵伪逆",
+        "q": "若矩阵 A 秩为 1，则 Aᴴ 和 A⁺ 必线性相关。",
+        "a": "对",
+        "steps": [
+          "取简化 SVD，A=σuvᴴ。",
+          "共轭转置为 σvuᴴ，伪逆为 vuᴴ/σ。",
+          "两者只差因子 σ²。"
+        ],
+        "sec": "一 判断题",
+        "label": "8",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "可逆算子",
+        "q": "T₁T₂=T₁+T₂，T₁ 的特征值可能为 0。",
+        "a": "对",
+        "steps": [
+          "取 T₁=T₂=0。",
+          "原等式两边均为零。",
+          "此时 T₁ 的特征值就是 0。"
+        ],
+        "sec": "一 判断题",
+        "label": "9",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "线性变换",
+        "link": "2-4",
+        "summary": "判线性可检验 T(sx+ty)=sT(x)+tT(y)。判断特征值 λ 能否出现，可改查 T−λI 是否有非零核。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 4 页"
+      },
+      {
+        "topic": "可逆算子",
+        "q": "T₁T₂=T₁+T₂，T₂ 的特征值可能为 1。",
+        "a": "错",
+        "steps": [
+          "整理为 (T₁−I)(T₂−I)=I。",
+          "因此 T₂−I 可逆。",
+          "故不存在非零向量满足 T₂x=x。"
+        ],
+        "sec": "一 判断题",
+        "label": "10",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "线性变换",
+        "link": "2-4",
+        "summary": "判线性可检验 T(sx+ty)=sT(x)+tT(y)。判断特征值 λ 能否出现，可改查 T−λI 是否有非零核。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 4 页"
+      },
+      {
+        "topic": "酉变换",
+        "q": "U 为 n 阶酉矩阵，x∈ℂⁿ，则 <span class=\"pnorm\">‖Ux‖<sub>2</sub></span>=<span class=\"pnorm\">‖x‖<sub>2</sub></span>。",
+        "a": "对",
+        "steps": [
+          "两边平方。",
+          "左边为 xᴴUᴴUx。",
+          "代入 UᴴU=I 即得。"
+        ],
+        "sec": "一 判断题",
+        "label": "11",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "谱半径",
+        "q": "若 A 所有列和都相等，则 ρ(A)=<span class=\"pnorm\">‖A‖<sub>∞</sub></span>。",
+        "a": "错",
+        "steps": [
+          "取 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span></span>，两列和均为 1。",
+          "三角阵的谱半径为 1。",
+          "最大绝对行和却是 2。"
+        ],
+        "sec": "一 判断题",
+        "label": "12",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "向量范数比较",
+        "q": "对复向量 x，总有 <span class=\"pnorm\">‖x‖<sub>1</sub></span>≤<span class=\"pnorm\">‖x‖<sub>2</sub></span>≤<span class=\"pnorm\">‖x‖<sub>∞</sub></span>。",
+        "a": "错",
+        "steps": [
+          "取 x=(1,1)ᵀ。",
+          "三种范数依次为 2,√2,1。",
+          "一般正确方向恰好反过来。"
+        ],
+        "sec": "一 判断题",
+        "label": "13",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "向量范数",
+        "link": "4-3",
+        "summary": "先取各分量的模，1 范数求和，2 范数求平方和再开根，∞ 范数取最大模。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 3 页"
+      },
+      {
+        "topic": "Hermite 特征向量",
+        "q": "α₁,…,α₄ 为四阶 AAᴴ 的独立特征向量。α₁ 与其余正交，α₂⊥α₃，α₂、α₃ 均不与 α₄ 正交。则恰有两个互异非负特征值。",
+        "a": "错",
+        "steps": [
+          "不正交能说明特征值相同，正交却不能保证特征值不同。",
+          "取 A=I，选 e₁,e₂,e₃,e₂+e₃+e₄。",
+          "条件满足，但只有一个根 1。"
+        ],
+        "sec": "一 判断题",
+        "label": "14",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "乘积的谱",
+        "q": "A,B 为同阶方阵，则 AB 和 BA 的特征多项式相同。",
+        "a": "对",
+        "steps": [
+          "用分块消元得 det(I−tAB)=det(I−tBA)。",
+          "取 t=1/λ，乘 λⁿ。",
+          "两多项式在所有非零 λ 上相同，故恒等。"
+        ],
+        "sec": "一 判断题",
+        "label": "15",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "正定与半正定乘积",
+        "q": "A Hermite 正定，B Hermite 半正定，则 AB 的特征值全非负。",
+        "a": "对",
+        "steps": [
+          "取 S=A 的正定平方根。",
+          "S⁻¹ABS=SBS。",
+          "其二次型为 (Sx)ᴴB(Sx)≥0，故与其相似的 AB 根非负。"
+        ],
+        "sec": "一 判断题",
+        "label": "16",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "1-9",
+        "summary": "正定 Hermite 矩阵的特征值全为正。对其酉对角化后，把对角元逐个取正平方根再变换回去，即得唯一正定平方根。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 9 页"
+      },
+      {
+        "topic": "同时三角化",
+        "q": "AB=BA，若 A,B 的根分别列为 λ₁,…,λₙ 和 μ₁,…,μₙ，则 A+B 的根必按给定顺序为 λⱼ+μⱼ。",
+        "a": "错",
+        "steps": [
+          "取 A=diag(1,2)，B=diag(2,1)，两根表都可列成 1,2。",
+          "直接按此顺序相加得 2,4，实际为 3,3。",
+          "若允许重新配对，则同时三角化保证存在正确配对。"
+        ],
+        "sec": "一 判断题",
+        "label": "17",
+        "pts": 1.5,
+        "page": "2",
+        "type": "判断",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "迹函数求导",
+        "q": "对待定方阵 X，有 d tr(AXB)/dX=AB。",
+        "a": "错",
+        "steps": [
+          "先循环置换为 tr(BAX)。",
+          "逐元素对 xᵢⱼ 求导得到 (BA)ⱼᵢ。",
+          "按同形梯度约定结果为 (BA)ᵀ，一般不等于 AB。"
+        ],
+        "sec": "一 判断题",
+        "label": "18",
+        "pts": 1.5,
+        "page": "3",
+        "type": "判断",
+        "cat": "矩阵求导",
+        "link": "7-15",
+        "summary": "逐元素求导时先明确自变量是标量还是矩阵。对矩阵变量可先把迹展开到各元素，再按约定排列偏导数。",
+        "ref": "期末复习考点清单 · 第 15 页"
+      },
+      {
+        "topic": "极分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>i</span><span>1</span><span>0</span><span>i</span><span>i</span><span>1</span></span>，x∈ℂ³。<br>判断：A 可唯一分解为酉矩阵与正定 Hermite 矩阵的乘积。",
+        "a": "对",
+        "steps": [
+          "下三角对角元均为 1，所以可逆。",
+          "正定因子 H=(AᴴA)¹ᐟ² 唯一。",
+          "令 U=AH⁻¹ 验算 UᴴU=I。"
+        ],
+        "sec": "一 判断题",
+        "label": "19",
+        "pts": 1.5,
+        "page": "3",
+        "type": "判断",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "可逆实矩阵 A 令 H=(AᵀA)¹ᐟ²，则 H 正定，Q=AH⁻¹ 满足 QᵀQ=I，所以 A=QH。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "行空间投影",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>i</span><span>1</span><span>0</span><span>i</span><span>i</span><span>1</span></span>，x∈ℂ³。<br>判断：x 在 R(Aᴴ) 上的正交投影是 A⁺Ax。",
+        "a": "对",
+        "steps": [
+          "A⁺A 自伴且幂等。",
+          "其像为 R(Aᴴ)。",
+          "本题 A 可逆，该投影就是 I。"
+        ],
+        "sec": "一 判断题",
+        "label": "20",
+        "pts": 1.5,
+        "page": "3",
+        "type": "判断",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "转置与盖尔圆",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>i</span><span>1</span><span>0</span><span>i</span><span>i</span><span>1</span></span>，x∈ℂ³。<br>判断：用 Aᵀ 的盖尔圆能改进直接使用 A 的估计。",
+        "a": "错",
+        "steps": [
+          "两者对角元均为 1。",
+          "行半径分别为 0,1,2 和 2,1,0。",
+          "圆盘并集完全一致，无法缩小区域。"
+        ],
+        "sec": "一 判断题",
+        "label": "21",
+        "pts": 1.5,
+        "page": "3",
+        "type": "判断",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "谱范数定义",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>0</span><span>0</span><span>i</span><span>1</span><span>0</span><span>i</span><span>i</span><span>1</span></span>，x∈ℂ³。<br>判断：定义 ‖x‖=√(xᴴx)，则在 ‖x‖=1 的向量上 max ‖Ax‖=<span class=\"pnorm\">‖A‖<sub>2</sub></span>。",
+        "a": "对",
+        "steps": [
+          "这是从属 2 范数定义。",
+          "用 SVD 将 x 写在右奇异向量基下，像的长度不超过最大奇异值。",
+          "取对应的单位右奇异向量达到等号。"
+        ],
+        "sec": "一 判断题",
+        "label": "22",
+        "pts": 1.5,
+        "page": "3",
+        "type": "判断",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "矩阵幂空间与级数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>0</span><span>0</span><span>1/2</span><span>-1</span><span>0</span><span>1/2</span><span>1/2</span><span>-1</span></span>，S 为所有从 k=−1 开始的实系数 ∑cₖAᵏ 的收敛和。证明 S 为实线性空间，求维数，判断 ∑ₖ₌₋₁^∞ Aᵏ/(k+2) 敛散性。",
+        "a": "S=span{I,N,N²}，N=A+I，维数 3。所问级数发散。",
+        "steps": [
+          "N³=0，N² 的 (3,1) 元为 1/4，三者线性无关。",
+          "A⁻¹=−I−N−N²，故有限和均在该闭子空间内，反向可由 I,A,A² 生成。",
+          "Aᵏ 的 (2,1) 元为 k(−1)ᵏ⁻¹/2，除以 k+2 后不趋零。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 9,
+        "page": "3",
+        "type": "解答",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "矩阵空间的线性变换",
+        "q": "f(X)=tr(X)<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>3</span><span>2</span><span>4</span></span>。证明线性，在基 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>0</span></span>、<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span></span>、<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>0</span></span>、<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>1</span></span> 下求矩阵与核。",
+        "a": "表示矩阵为列 (−2,1,−2,4)ᵀ 乘行 (1,1,1,2)，核为全部零迹矩阵。",
+        "steps": [
+          "迹满足线性，因此 f 线性。",
+          "把固定矩阵从右下到左上逐项作差得到坐标 (−2,1,−2,4)ᵀ。",
+          "各基的迹给出各列的倍数。",
+          "固定矩阵非零，故核为 tr X=0 的三维空间。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 12,
+        "page": "3",
+        "type": "解答",
+        "cat": "坐标与换基",
+        "link": "6-3",
+        "summary": "把新基在旧基下的坐标按列排成 P。变换矩阵从旧基换到新基用 P⁻¹AP，像向量也必须换到同一组基下。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "广义逆与实矩阵多项式",
+        "q": "① 对实 m×n 阵 A 求 AXA=A，XAX=X 的通解。② A 为 n 阶下三角阵，第 i 行前 i 项为 1,…,i。证明存在实 X 使 I+X+…+X²⁰²³=A。",
+        "a": "① 若 A=PJQ，J 为矩形标准形，则 X=Q⁻¹<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>I</span><span>U</span><span>V</span><span>VU</span></span> P⁻¹，U,V 任意相容实块。② 存在。",
+        "steps": [
+          "取可逆 P,Q 使 J 仅左上 r 阶块为 I。",
+          "令 Y=QXP，JYJ=J 固定左上块，YJY=Y 固定右下块为 VU。",
+          "第二问中 A 有 n 个互异实根 1,…,n，可实对角化。",
+          "标量多项式 1+x+…+x²⁰²³ 在非负半轴连续增至无穷。",
+          "逐个取原像后沿同一基还原 X。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 6,
+        "page": "3",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "Jordan 形与复平方根",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>-6</span><span>1</span><span>0</span><span>-3</span><span>1</span><span>1</span><span>-4</span></span>。求 J、使 P⁻¹AP=Jᵀ 的 P，及 √(sin A)。",
+        "a": "J=diag(J₂(−1),−1)，P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>-1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span></span>。令 c=i√(sin 1)，一种复平方根为 cI+cos 1 (A+I)/(2c)。",
+        "steps": [
+          "N=A+I 秩为 1 且 N²=0，因此有一个二阶和一个一阶块。",
+          "P 的列满足 Np₁=p₂，Np₂=Np₃=0。",
+          "sin A=−sin 1 I+cos 1 N，设根为 cI+dN，比较系数得 c²=−sin 1，2cd=cos 1。",
+          "原题未指定复平方根分支。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "3",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页",
+        "more": [
+          "3-30"
+        ]
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "project22",
+    "title": "2022 秋 · 大作业 A（补充）",
+    "src": "V",
+    "note": "按卷面年份。原文仅标判断 20 分，其他各题按 1 分自评，非正式总分。",
+    "items": [
+      {
+        "topic": "Gram 阵的秩",
+        "q": "rank(AᴴA)=rank(AAᴴ)=rank(A)。",
+        "a": "对",
+        "steps": [
+          "xᴴAᴴAx=‖Ax‖²，所以 AᴴA 与 A 同核同秩。",
+          "对 Aᴴ 再用一次。",
+          "共轭转置不改变秩。"
+        ],
+        "sec": "一 判断题",
+        "label": "1",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "谱半径",
+        "q": "方阵 A 的特征根 λ 和谱半径 ρ(A) 满足 ｜λ｜≤ρ(A)≤<span class=\"pnorm\">‖A‖<sub>1</sub></span>。",
+        "a": "对",
+        "steps": [
+          "谱半径是最大特征值模。",
+          "取特征向量 x，得 ｜λ｜<span class=\"pnorm\">‖x‖<sub>1</sub></span>=<span class=\"pnorm\">‖Ax‖<sub>1</sub></span>≤<span class=\"pnorm\">‖A‖<sub>1</sub></span><span class=\"pnorm\">‖x‖<sub>1</sub></span>。",
+          "约去非零范数再取最大值。"
+        ],
+        "sec": "一 判断题",
+        "label": "2",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "Frobenius 范数",
+        "q": "tr(AᴴA)=tr(AAᴴ)=∑ᵢⱼ｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "前者将各列模平方相加。",
+          "后者将各行模平方相加。",
+          "两者都遍历全部元素一次。"
+        ],
+        "sec": "一 判断题",
+        "label": "3",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "秩一伪逆",
+        "q": "rank(A)=1，则 A⁺=Aᴴ/tr(AᴴA)=Aᴴ/∑｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "设 A=σuvᴴ 为简化 SVD。",
+          "迹等于 σ²。",
+          "Aᴴ 除以 σ² 即 vuᴴ/σ。"
+        ],
+        "sec": "一 判断题",
+        "label": "4",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "乘积的非零谱",
+        "q": "A 为 n×p，B 为 p×n，则 AB、BA 非零特征根相同。",
+        "a": "对",
+        "steps": [
+          "由 det(I−tAB)=det(I−tBA)。",
+          "取非零特征值的倒数为 t。",
+          "两式同根且重数相同，阶数差只影响零根。"
+        ],
+        "sec": "一 判断题",
+        "label": "5",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "分块伪逆",
+        "q": "若 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>A₁</span><span>A₂</span><span>0</span></span>，则 A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>A₁⁺</span><span>A₂⁺</span><span>0</span></span>。",
+        "a": "错",
+        "steps": [
+          "逆向映射要交换两个块的位置。",
+          "正确的右上块为 A₂⁺，左下为 A₁⁺。",
+          "取 A₁=1,A₂=2 即可验算。"
+        ],
+        "sec": "一 判断题",
+        "label": "6",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "单侧逆",
+        "q": "B 列满秩，C 行满秩，则 B⁺=(BᴴB)⁻¹Bᴴ 且 C⁺=Cᴴ(CCᴴ)⁻¹。",
+        "a": "对",
+        "steps": [
+          "两个 Gram 阵均可逆。",
+          "前式给左逆，后式给右逆。",
+          "另一方向相乘均为正交投影，符合四个条件。"
+        ],
+        "sec": "一 判断题",
+        "label": "7",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "满秩分解",
+        "q": "若 A=BC 为满秩分解，则 A⁺=C⁺B⁺。",
+        "a": "对",
+        "steps": [
+          "令 X=C⁺B⁺。",
+          "由 CC⁺=B⁺B=I 得 AX=BB⁺，XA=C⁺C。",
+          "两者自伴且 AXA=A、XAX=X，故 X=A⁺。"
+        ],
+        "sec": "一 判断题",
+        "label": "8",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "QR 与伪逆",
+        "q": "A=QR，QᴴQ=I，R 为可逆上三角阵，则 A⁺=R⁻¹Qᴴ。",
+        "a": "对",
+        "steps": [
+          "Q 列满秩，R 行满秩。",
+          "因此可用满秩分解逆序公式。",
+          "Q⁺=Qᴴ、R⁺=R⁻¹。"
+        ],
+        "sec": "一 判断题",
+        "label": "9",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "酉矩阵",
+        "q": "若 A 酉，则 A⁺=A⁻¹=Aᴴ。",
+        "a": "对",
+        "steps": [
+          "AᴴA=AAᴴ=I。",
+          "故逆就是共轭转置。",
+          "可逆阵伪逆与逆相同。"
+        ],
+        "sec": "一 判断题",
+        "label": "10",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "半酉矩阵",
+        "q": "AᴴA=I，则 A⁺=Aᴴ，A⁺A=I。",
+        "a": "对",
+        "steps": [
+          "A 列满秩。",
+          "代入 (AᴴA)⁻¹Aᴴ。",
+          "得到共轭转置及左逆等式。"
+        ],
+        "sec": "一 判断题",
+        "label": "11",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "半酉矩阵",
+        "q": "AAᴴ=I，则 A⁺=Aᴴ，AA⁺=I。",
+        "a": "对",
+        "steps": [
+          "A 行满秩。",
+          "代入 Aᴴ(AAᴴ)⁻¹。",
+          "得到共轭转置及右逆等式。"
+        ],
+        "sec": "一 判断题",
+        "label": "12",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "若 x₀=A⁺b，则 AᴴAx₀=Aᴴb 一定成立。",
+        "a": "对",
+        "steps": [
+          "AA⁺ 为到列空间的正交投影。",
+          "残差 b−AA⁺b 与所有列正交。",
+          "左乘 Aᴴ 得零，移项即证。"
+        ],
+        "sec": "一 判断题",
+        "label": "13",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "任意矩阵满足 (A⊗B)ᴴ=Aᴴ⊗Bᴴ，(A⊗B)⁺=A⁺⊗B⁺。",
+        "a": "对",
+        "steps": [
+          "分块取共轭转置得第一式。",
+          "令 X=A⁺⊗B⁺。",
+          "按混合乘法公式逐因子验证四个 Penrose 方程。"
+        ],
+        "review": 2,
+        "sec": "一 判断题",
+        "label": "14",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "Hermite 矩阵",
+        "q": "n 阶 Hermite 矩阵 A 的特征根全为实数。",
+        "a": "对",
+        "steps": [
+          "设 Ax=λx，x≠0。",
+          "xᴴAx 的共轭为 xᴴAᴴx=xᴴAx。",
+          "于是 λ=xᴴAx/(xᴴx) 为实数。"
+        ],
+        "sec": "一 判断题",
+        "label": "15",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规矩阵谱定理",
+        "q": "若 A 正规，则存在酉 P 使 PᴴAP 为对角阵。",
+        "a": "对",
+        "steps": [
+          "用 Schur 分解得到酉相似上三角阵。",
+          "正规性保持，逐个比较行列模平方迫使非对角元为零。",
+          "因此可酉对角化。"
+        ],
+        "sec": "一 判断题",
+        "label": "16",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规阵奇异值",
+        "q": "正规矩阵的全部奇异值为各特征值的模。",
+        "a": "对",
+        "steps": [
+          "用酉相似把 A 化为 Λ。",
+          "AᴴA 对应 ΛᴴΛ，对角元是根的模平方。",
+          "开非负平方根。"
+        ],
+        "sec": "一 判断题",
+        "label": "17",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "Schur 定理",
+        "q": "复方阵 A 必存在酉矩阵 P 使 PᴴAP 为上三角形。",
+        "a": "对",
+        "steps": [
+          "先取单位特征向量，扩成正交基。",
+          "在此基下第一列对角线以下全为零。",
+          "对右下块重复构造，归纳得证。"
+        ],
+        "sec": "一 判断题",
+        "label": "18",
+        "pts": 1,
+        "page": "65",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "若 Ax=b 无解，则 AᴴAx=Aᴴb 也无解。",
+        "a": "错",
+        "steps": [
+          "取 A=0，b 非零。",
+          "原式无解，但正规方程化成 0=0。",
+          "一般 A⁺b 总是正规方程的解。"
+        ],
+        "sec": "一 判断题",
+        "label": "19",
+        "pts": 1,
+        "page": "66",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "单位阵范数",
+        "q": "对某种矩阵范数，可能有 ‖I‖&lt;1。",
+        "a": "错",
+        "steps": [
+          "I²=I。",
+          "由次乘性 ‖I‖≤‖I‖²。",
+          "除以正数 ‖I‖ 得 ‖I‖≥1。"
+        ],
+        "sec": "一 判断题",
+        "label": "20",
+        "pts": 1,
+        "page": "66",
+        "type": "判断",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "张量积的谱",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>1</span><span>2</span><span>2</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a</span><span>1</span><span>0</span><span>b</span></span>，求 A⊗B 的全部特征根。",
+        "a": "a,b,4a,4b",
+        "steps": [
+          "A 的特征式为 (λ−1)(λ−4)。",
+          "B 的根为 a,b。",
+          "两组根两两相乘，计入重数。"
+        ],
+        "review": 2,
+        "sec": "二 化简与计算",
+        "label": "1",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "幂等阵指数",
+        "q": "若 A²=A，化简 exp(tA)。",
+        "a": "I+(eᵗ−1)A",
+        "steps": [
+          "所有正整数次幂都是 A。",
+          "常数项保留 I。",
+          "其余各项的系数相加为 eᵗ−1。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "2",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "QR 分解",
+        "q": "若 A=QR 且 QᴴQ=I，求 QᴴA。",
+        "a": "R",
+        "steps": [
+          "将 A 代入。",
+          "结合律得 (QᴴQ)R。",
+          "代入单位阵即可。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "3",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "复矩阵 QR",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2i</span><span>i</span><span>1</span></span> 的 QR 分解。",
+        "a": "Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2，R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。",
+        "steps": [
+          "首列单位化得到 q₁。",
+          "q₁ᴴa₂=i/√2，减投影得 (3i,3)ᵀ/2。",
+          "其长度为 3/√2，单位化得到 q₂。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "4",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "盖尔圆与行列式",
+        "q": "A 的对角元为 2,4,6,9，除 a₁₂=1/2 外，其余非对角元为 1/4。估计谱半径，证 det A≥(13/4)(21/4)(33/4)，判断能否对角化。",
+        "a": "按原图首行后两项为 1/4，首行半径 1。33/4≤ρ(A)≤39/4，可对角化。",
+        "steps": [
+          "原图首行是 (2,1/2,1/4,1/4)，其余行半径均为 3/4。",
+          "各盘互不相交，每盘一实根，故可对角化。",
+          "四根下界分别为 1,13/4,21/4,33/4，乘起来即证。"
+        ],
+        "sec": "三 估计",
+        "label": "1",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "秩一最小二乘",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>2</span><span>4</span><span>2</span><span>2</span><span>4</span><span>1</span><span>1</span><span>2</span></span>，β=(1,1,2)ᵀ，求最优解。",
+        "a": "(1,1,2)ᵀ/9",
+        "steps": [
+          "A=uvᵀ，u=(2,2,1)ᵀ，v=β。",
+          "右侧不与 u 平行，无精确解。",
+          "A⁺β=v(uᵀβ)/(9×6)=v/9。"
+        ],
+        "sec": "四 计算",
+        "label": "1",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "最小二乘",
+        "link": "6-9",
+        "summary": "先看 AA⁺b 是否等于 b。A⁺b 始终满足正规方程，并在所有最小二乘解中长度最小。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "幂等阵指数",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>2</span><span>-1</span><span>-1</span></span>，化简 A²−A，求 exp(tA)。",
+        "a": "0，I+(eᵗ−1)A",
+        "steps": [
+          "相乘得到 A²=A。",
+          "归纳得到 Aᵏ=A，k≥1。",
+          "指数展开常数项以外合并得结果。"
+        ],
+        "sec": "四 计算",
+        "label": "2",
+        "pts": 1,
+        "page": "66",
+        "type": "解答",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "正定平方根",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>13</span><span>12</span><span>12</span><span>13</span></span>，求 Hermite 矩阵 B 使 B²=A。",
+        "a": "一种取法 B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>2</span><span>2</span><span>3</span></span>。",
+        "steps": [
+          "对角和反对角方向根为 25、1。",
+          "取正根 5、1 后按两投影还原。",
+          "直接平方核对对角为 13，非对角为 12。"
+        ],
+        "sec": "五 计算",
+        "label": "1",
+        "pts": 1,
+        "page": "67",
+        "type": "解答",
+        "cat": "正规矩阵与谱定理",
+        "link": "1-9",
+        "summary": "正定 Hermite 矩阵的特征值全为正。对其酉对角化后，把对角元逐个取正平方根再变换回去，即得唯一正定平方根。",
+        "ref": "第一章 · 线性空间与内积空间 · 第 9 页"
+      },
+      {
+        "topic": "SVD",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>2</span><span>-1</span></span>，求奇异值及奇异值分解。",
+        "a": "U=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>1</span><span>-1</span></span> /√2，Σ=diag(2√2,√2)，V=I。",
+        "steps": [
+          "两列正交。",
+          "两列长度分别为 2√2 和 √2。",
+          "按原顺序单位化得到左奇异向量。"
+        ],
+        "sec": "五 计算",
+        "label": "2",
+        "pts": 1,
+        "page": "67",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "实反对称阵",
+        "q": "Aᵀ=−A 为实矩阵。判断 A/i 是否 Hermite，证明 A 的根为纯虚数或零，并判断 ｜det(I+A)｜≥1 和 det(I+A)≥1 是否成立。",
+        "a": "A/i 是 Hermite，谱全实。两不等式均成立。",
+        "steps": [
+          "令 H=−iA，则 Hᴴ=iAᵀ=−iA。",
+          "A=iH 的根都为实数乘 i。",
+          "非零根成共轭对 ±it，给行列式因子 1+t²，零根贡献 1。",
+          "故行列式本身就不小于 1。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 1,
+        "page": "67",
+        "type": "解答",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "Hadamard 不等式",
+        "q": "A 的列为 α₁,…,αₙ，证明 ｜det A｜≤∏<span class=\"pnorm\">‖αⱼ‖<sub>2</sub></span>。",
+        "a": "成立，非奇异时等号等价于列两两正交。",
+        "steps": [
+          "奇异时左侧为零。",
+          "否则 QR 分解有 ｜det Q｜=1，故左侧为 ∏｜rⱼⱼ｜。",
+          "每个对角元模不超过所对应 R 列的模长，酉变换保持列长，逐项相乘即可。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 1,
+        "page": "67",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "project20",
+    "title": "2019–2020 春 · 大作业（补充）",
+    "src": "V",
+    "note": "按原稿各部分总分分配练习分。两处“二”按原顺序分开，判断复合小题分开作答。",
+    "items": [
+      {
+        "topic": "欧氏范数",
+        "q": "X 为列向量，XᴴX=<span class=\"pnorm\">‖X‖<sub>2</sub></span>²，且 XᴴAᴴAX=<span class=\"pnorm\">‖AX‖<sub>2</sub></span>²。",
+        "a": "对",
+        "steps": [
+          "向量与自身的内积等于模平方。",
+          "将 Y=AX 代入。",
+          "再用 Yᴴ=XᴴAᴴ。"
+        ],
+        "sec": "一 判断题",
+        "label": "1",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "向量范数",
+        "link": "4-3",
+        "summary": "向量的欧氏范数是分量模平方和的平方根，复向量需用 xᴴx。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 3 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "若 AᴴAX=0，则有可能 AX≠0。",
+        "a": "错",
+        "steps": [
+          "左乘 Xᴴ 得 (AX)ᴴAX=0。",
+          "取迹得到 ‖AX‖²_F=0。",
+          "故 AX 必为零。"
+        ],
+        "sec": "一 判断题",
+        "label": "2",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "Frobenius 范数",
+        "q": "tr(AᴴA)=tr(AAᴴ)=∑ᵢⱼ｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "前者将各列模平方相加。",
+          "后者将各行模平方相加。",
+          "两者都遍历全部元素一次。"
+        ],
+        "sec": "一 判断题",
+        "label": "3",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "迹与范数",
+        "q": "若 tr(AᴴA)=0，可能 A≠0。",
+        "a": "错",
+        "steps": [
+          "迹等于所有元素的模平方和。",
+          "每项都非负。",
+          "和为零时每个元素都为零。"
+        ],
+        "sec": "一 判断题",
+        "label": "4",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "范数与奇异值",
+        "link": "7-12",
+        "summary": "矩阵 1 范数取最大绝对列和，∞ 范数取最大绝对行和。2 范数取最大奇异值，F 范数取奇异值平方和的平方根。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "单侧逆",
+        "q": "B 列满秩，C 行满秩，则 B⁺=(BᴴB)⁻¹Bᴴ 且 C⁺=Cᴴ(CCᴴ)⁻¹。",
+        "a": "对",
+        "steps": [
+          "两个 Gram 阵均可逆。",
+          "前式给左逆，后式给右逆。",
+          "另一方向相乘均为正交投影，符合四个条件。"
+        ],
+        "sec": "一 判断题",
+        "label": "5",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "满秩分解",
+        "q": "若 A=BC 为满秩分解，则 A⁺=C⁺B⁺。",
+        "a": "对",
+        "steps": [
+          "令 X=C⁺B⁺。",
+          "由 CC⁺=B⁺B=I 得 AX=BB⁺，XA=C⁺C。",
+          "两者自伴且 AXA=A、XAX=X，故 X=A⁺。"
+        ],
+        "sec": "一 判断题",
+        "label": "6",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "3-5",
+        "summary": "先在原矩阵中选取 r 个线性无关列作为 B。再把每一列在这些基向量下的坐标依次排成 C，验算 BC=A。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 5 页"
+      },
+      {
+        "topic": "秩一伪逆",
+        "q": "rank(A)=1，则 A⁺=Aᴴ/tr(AᴴA)=Aᴴ/∑｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "设 A=σuvᴴ 为简化 SVD。",
+          "迹等于 σ²。",
+          "Aᴴ 除以 σ² 即 vuᴴ/σ。"
+        ],
+        "sec": "一 判断题",
+        "label": "7",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "Schur 分解",
+        "q": "A=(aᵢⱼ) 的特征值为 λ₁,…,λₙ，则 ∑｜λₖ｜²≤∑ᵢⱼ｜aᵢⱼ｜²。",
+        "a": "对",
+        "steps": [
+          "酉相似化为上三角矩阵。",
+          "F 范数不变，其平方包含全部对角元的模平方和。",
+          "其余项非负，得到不等式。"
+        ],
+        "sec": "一 判断题",
+        "label": "8",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "酉矩阵",
+        "q": "若 A 酉，则 A⁺=A⁻¹=Aᴴ。",
+        "a": "对",
+        "steps": [
+          "AᴴA=AAᴴ=I。",
+          "故逆就是共轭转置。",
+          "可逆阵伪逆与逆相同。"
+        ],
+        "sec": "一 判断题",
+        "label": "9",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "酉矩阵与正交矩阵",
+        "link": "2-13",
+        "summary": "酉矩阵满足 UᴴU=I，保持内积和长度，因而每个特征值的模都等于 1。实数情形将共轭转置改为转置。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 13 页"
+      },
+      {
+        "topic": "酉相似",
+        "q": "A 正规，P 为同阶酉矩阵，则 PᴴAP 正规。",
+        "a": "对",
+        "steps": [
+          "记 C=PᴴAP。",
+          "则 CCᴴ=PᴴAAᴴP。",
+          "由正规性可交换中间两项，得到 CᴴC。"
+        ],
+        "sec": "一 判断题",
+        "label": "10",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "正规矩阵谱定理",
+        "q": "若 A 正规，则存在酉 P 使 PᴴAP 为对角阵。",
+        "a": "对",
+        "steps": [
+          "用 Schur 分解得到酉相似上三角阵。",
+          "正规性保持，逐个比较行列模平方迫使非对角元为零。",
+          "因此可酉对角化。"
+        ],
+        "sec": "一 判断题",
+        "label": "11",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规阵奇异值",
+        "q": "正规矩阵的全部奇异值为各特征值的模。",
+        "a": "对",
+        "steps": [
+          "用酉相似把 A 化为 Λ。",
+          "AᴴA 对应 ΛᴴΛ，对角元是根的模平方。",
+          "开非负平方根。"
+        ],
+        "sec": "一 判断题",
+        "label": "12",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "指数基本性质",
+        "q": "方阵 A 有 det(exp A)=exp(tr A) 且 exp(−A)exp A=I。",
+        "a": "对",
+        "steps": [
+          "三角化后指数的对角元为原对角元的指数。",
+          "相乘得迹的指数。",
+          "A 与 −A 可交换，指数乘积为 I。"
+        ],
+        "sec": "一 判断题",
+        "label": "13",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "任意矩阵满足 (A⊗B)ᴴ=Aᴴ⊗Bᴴ，(A⊗B)⁺=A⁺⊗B⁺。",
+        "a": "对",
+        "steps": [
+          "分块取共轭转置得第一式。",
+          "令 X=A⁺⊗B⁺。",
+          "按混合乘法公式逐因子验证四个 Penrose 方程。"
+        ],
+        "review": 2,
+        "sec": "一 判断题",
+        "label": "14",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "谱半径",
+        "q": "若 λ 是 A 的根，则 ｜λ｜≤ρ(A)≤<span class=\"pnorm\">‖A‖<sub>1</sub></span> 且 ρ(A)³=ρ(A³)。",
+        "a": "对",
+        "steps": [
+          "由最大模定义得左端。",
+          "诱导范数控制特征值模。",
+          "立方后根逐个立方，最大模也随之立方。"
+        ],
+        "sec": "一 判断题",
+        "label": "15",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "谱半径",
+        "link": "4-12",
+        "summary": "谱半径等于特征值模的最大值，不超过任何次乘矩阵范数。对矩阵取 k 次幂，谱半径也取 k 次幂。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 12 页"
+      },
+      {
+        "topic": "乘积的特征值",
+        "q": "A 为 n×p，B 为 p×n，则 AB、BA 非零根相同且 tr(AB)=tr(BA)。",
+        "a": "对",
+        "steps": [
+          "分块消元可证 det(I−tAB)=det(I−tBA)。",
+          "比较非零根即可。",
+          "两迹均为 ∑ᵢⱼ aᵢⱼbⱼᵢ。"
+        ],
+        "sec": "一 判断题",
+        "label": "16",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "特征值与秩",
+        "link": "2-10",
+        "summary": "相似变换保持特征多项式。外积秩至多为 1，AB 和 BA 的非零根按重数一致，若同阶则特征多项式相同。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "单位阵范数",
+        "q": "对某种矩阵范数，可能有 ‖I‖&lt;1。",
+        "a": "错",
+        "steps": [
+          "I²=I。",
+          "由次乘性 ‖I‖≤‖I‖²。",
+          "除以正数 ‖I‖ 得 ‖I‖≥1。"
+        ],
+        "sec": "一 判断题",
+        "label": "17",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      },
+      {
+        "topic": "Schur 定理",
+        "q": "任意复方阵都能通过酉相似化为对角矩阵。",
+        "a": "错",
+        "steps": [
+          "Schur 只保证上三角。",
+          "取二阶非零幂零 Jordan 块。",
+          "它甚至不能普通对角化。"
+        ],
+        "sec": "一 判断题",
+        "label": "18",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "若 Ax=b 无解，则 AᴴAx=Aᴴb 也无解。",
+        "a": "错",
+        "steps": [
+          "取 A=0，b 非零。",
+          "原式无解，但正规方程化成 0=0。",
+          "一般 A⁺b 总是正规方程的解。"
+        ],
+        "sec": "一 判断题",
+        "label": "19",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>a</span><span>1</span><span>0</span><span>b</span></span>，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>1</span><span>0</span><span>2</span></span>。A⊗B 的全部特征根为 a 和 2b。",
+        "a": "错",
+        "steps": [
+          "块对角为 aB、bB。",
+          "各块分别贡献 a,2a 与 b,2b。",
+          "题干遗漏两项。"
+        ],
+        "review": 2,
+        "sec": "一 判断题",
+        "label": "20",
+        "pts": 0.5,
+        "page": "49",
+        "type": "判断",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "QR 分解",
+        "q": "A=QR，QᴴQ=I，化简 R−QᴴA。",
+        "a": "0",
+        "steps": [
+          "先代入 A。",
+          "QᴴQR=R。",
+          "两项相减为零。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "1",
+        "pts": 2,
+        "page": "50",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "幂等阵指数",
+        "q": "A²=A，化简 exp A。",
+        "a": "I+(e−1)A",
+        "steps": [
+          "正整数次幂均为 A。",
+          "指数常数项为 I。",
+          "正次项系数和为 e−1。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "2",
+        "pts": 2,
+        "page": "50",
+        "type": "解答",
+        "cat": "投影与幂等矩阵",
+        "link": "3-22",
+        "summary": "P²=P 表示沿核投影到像。若再有 Pᴴ=P，就是正交投影。特征值仅有 0、1，故秩等于迹。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 22 页"
+      },
+      {
+        "topic": "级数判别",
+        "q": "c 是非零复数，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>c</span><span>c</span><span>0</span></span>。求谱半径以及从 k=0 起 ∑Aᵏ 收敛的条件。",
+        "a": "ρ(A)=｜c｜，0&lt;｜c｜&lt;1",
+        "steps": [
+          "特征式为 λ²−c²。",
+          "取 ±c 的最大模。",
+          "几何级数收敛等价于谱半径小于 1。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "3",
+        "pts": 2,
+        "page": "50",
+        "type": "解答",
+        "cat": "矩阵幂与级数",
+        "link": "6-8",
+        "summary": "几何级数收敛等价于 ρ(A)<1。一般幂级数在收敛圆边界要考虑 Jordan 块带来的多项式因子，先检查通项。",
+        "ref": "历年卷分析 · 第 8 页"
+      },
+      {
+        "topic": "幂零截断",
+        "q": "已知 (A−I)²=0，求 exp(t(A−I)) 及 exp(tA)。",
+        "a": "I+t(A−I)，eᵗ[I+t(A−I)]",
+        "steps": [
+          "令 N=A−I，N²=0。",
+          "指数只保留前两项。",
+          "A=I+N 且两项交换，乘 eᵗ 即可。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "4",
+        "pts": 2,
+        "page": "50",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "幂零截断",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>3</span><span>-1</span><span>1</span><span>1</span></span>，求 (A−2I)²、exp(t(A−2I)) 和 exp(tA)。",
+        "a": "0，I+t(A−2I)，e²ᵗ[I+t(A−2I)]",
+        "steps": [
+          "N=A−2I 的两行均为 (1,−1)。",
+          "直接计算 N²=0。",
+          "将 A 分成数量阵与 N，分别取指数再相乘。"
+        ],
+        "sec": "二 化简与计算",
+        "label": "5",
+        "pts": 2,
+        "page": "50",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "完整和简化 SVD",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>1</span><span>1</span><span>-4</span><span>2</span><span>1</span></span>，求正 SVD 和完整 SVD。",
+        "a": "V 为交换两列的置换阵，Σ 正对角元为 3√2、3。U 列为 (1,−4,1)ᵀ/(3√2)、(2,1,2)ᵀ/3、(1,0,−1)ᵀ/√2。",
+        "steps": [
+          "两列正交，长度为 3、3√2。",
+          "降序排列，右向量按 e₂,e₁ 选取。",
+          "保留前两个左向量是正 SVD，补最后一列和 Σ 的零行即完整 SVD。"
+        ],
+        "sec": "二 分解计算",
+        "label": "1",
+        "pts": 8,
+        "page": "50",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "复矩阵 QR",
+        "q": "求 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>2i</span><span>i</span><span>1</span></span> 的 QR 分解。",
+        "a": "Q=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>i</span><span>i</span><span>1</span></span> /√2，R=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>2</span><span>i</span><span>0</span><span>3</span></span> /√2。",
+        "steps": [
+          "首列单位化得到 q₁。",
+          "q₁ᴴa₂=i/√2，减投影得 (3i,3)ᵀ/2。",
+          "其长度为 3/√2，单位化得到 q₂。"
+        ],
+        "sec": "二 分解计算",
+        "label": "2",
+        "pts": 7,
+        "page": "50",
+        "type": "解答",
+        "cat": "QR 分解",
+        "link": "3-10",
+        "summary": "对列做 Gram–Schmidt 正交化。若 Q 列标准正交，则 R=QᴴA，满列秩时 R 的对角元可以取正。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 10 页"
+      },
+      {
+        "topic": "指数求导",
+        "q": "exp(tA)=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>cos3t</span><span>-sin3t</span><span>sin3t</span><span>cos3t</span></span>，求 exp(−tA)、零点导数和 A。",
+        "a": "将 t 换为 −t。零点导数和 A 均为 <span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-3</span><span>3</span><span>0</span></span>。",
+        "steps": [
+          "余弦是偶函数，正弦是奇函数。",
+          "逐元素求导后代 t=0。",
+          "利用 exp(tA) 在零点的导数等于 A。"
+        ],
+        "sec": "三 计算题",
+        "label": "1",
+        "pts": 3,
+        "page": "50",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页",
+        "more": [
+          "4-26"
+        ]
+      },
+      {
+        "topic": "旋转微分系统",
+        "q": "求 x′=Ax，x(0)=(1,1)ᵀ，A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>0</span><span>-3</span><span>3</span><span>0</span></span>。",
+        "a": "(cos 3t−sin 3t,sin 3t+cos 3t)ᵀ",
+        "steps": [
+          "A²=−9I。",
+          "故 exp(tA)=cos 3t I+sin 3t A/3。",
+          "右乘初值。"
+        ],
+        "sec": "三 计算题",
+        "label": "2",
+        "pts": 4,
+        "page": "50",
+        "type": "解答",
+        "cat": "常系数微分方程",
+        "link": "6-10",
+        "summary": "齐次系统的基础解矩阵可取 exp(tA)。非齐次时再加从 0 到 t 的 exp((t−s)A)b(s) 积分。",
+        "ref": "历年卷分析 · 第 10 页"
+      },
+      {
+        "topic": "复矩阵 SVD",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>i</span><span>1</span><span>i</span><span>1</span></span>，求 A⁺、AᴴA 的特征根及 <span class=\"pnorm\">‖A‖<sub>2</sub></span>。",
+        "a": "A⁺=Aᴴ/4，根为 4,0，谱范数为 2。",
+        "steps": [
+          "两行相同故秩一。",
+          "AᴴA 迹为 4，唯一非零根为 4。",
+          "开方得谱范数，秩一逆用模平方和作分母。"
+        ],
+        "sec": "三 计算题",
+        "label": "3",
+        "pts": 4,
+        "page": "50",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "盖尔圆",
+        "q": "用盖尔圆盘定理估计 A=<span class=\"pmat\" style=\"grid-template-columns:repeat(4,auto)\"><span>2</span><span>1/9</span><span>1/9</span><span>1/9</span><span>1/9</span><span>4</span><span>1/9</span><span>1/9</span><span>1/4</span><span>1/16</span><span>6</span><span>1/16</span><span>1/10</span><span>1/10</span><span>1/10</span><span>8</span></span> 的谱半径范围。",
+        "a": "7.7≤ρ(A)≤8.3",
+        "steps": [
+          "第三行的非对角元模之和为 1/4+1/16+1/16=3/8，四盘半径依次为 1/3、1/3、3/8、3/10。",
+          "各盘分离且每盘一实根。",
+          "最后一盘的根最大，给出上下界。"
+        ],
+        "sec": "三 计算题",
+        "label": "4",
+        "pts": 4,
+        "page": "50",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "正规矩阵与谱阵",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>-1</span><span>1</span><span>-1</span><span>0</span></span> 是否正规？求 A 和 A⁻¹ 的谱分解及 A¹⁰⁰。",
+        "a": "正规。令 P=(I−A)/3，A=(I−P)−2P，A⁻¹=(I−P)−P/2，A¹⁰⁰=I−P+2¹⁰⁰P。",
+        "steps": [
+          "实对称故正规。",
+          "由 A²=2I−A 得根 1,−2。",
+          "P 为根 −2 的谱阵，另一个是 I−P。",
+          "取倒数或高次幂只改系数。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 15,
+        "page": "50",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "Householder 反射",
+        "q": "X 非零，P=I−2XXᴴ/(XᴴX)。求 Pᴴ−P、P²−I、P⁻¹−P、PX，判断酉性，求 XXᴴ 及 P 的根。取 α=(1,2,2)ᵀ，β=(3,0,0)ᵀ，X=α−β，写出 P 并验证互换。",
+        "a": "前三项均零，PX=−X，P 酉。例中 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>2</span><span>2</span><span>2</span><span>1</span><span>-2</span><span>2</span><span>-2</span><span>1</span></span> /3。",
+        "steps": [
+          "令 E=XXᴴ/(XᴴX)，E 自伴幂等，故 P 自伴且自逆。",
+          "XXᴴ 在 X 方向根为 ‖X‖²，其余为 0。",
+          "P 相应根为 −1 和 n−1 个 1。",
+          "代入 X=(−2,2,2)ᵀ 得 P，直接乘得 Pα=β，再用 P²=I 得 Pβ=α。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 10,
+        "page": "51",
+        "type": "解答",
+        "cat": "反射变换",
+        "link": "2-14",
+        "summary": "H=I−2vvᴴ/(vᴴv) 在 v 方向取负，在正交补上不变。反射保持长度，构造时先使目标向量等长。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 14 页"
+      },
+      {
+        "topic": "矩阵开方",
+        "q": "A=J₃(1)，求 B 使 B¹⁰=A。",
+        "a": "令 N=A−I，B=I+N/10−9N²/200。",
+        "steps": [
+          "N³=0。",
+          "将 (1+z) 的 1/10 次幂展开到二次，系数 1/10、−9/200。",
+          "代入 N 后高次项全为零，十次方即 I+N。"
+        ],
+        "sec": "六 计算与证明",
+        "label": "1",
+        "pts": 5,
+        "page": "51",
+        "type": "解答",
+        "cat": "矩阵函数",
+        "link": "7-14",
+        "summary": "特征值 λ 经过 f 后变成 f(λ)。若有 s 阶 Jordan 块，计算时要匹配到 s−1 阶导数，幂零部分让展开在有限项截断。",
+        "ref": "期末复习考点清单 · 第 14 页"
+      },
+      {
+        "topic": "Hermite 阵高次幂",
+        "q": "Hermite 矩阵 A 的互异特征值只有 1 和 −1，求 A²⁰²⁰、A²⁰²¹。",
+        "a": "I，A",
+        "steps": [
+          "Hermite 阵可酉对角化。",
+          "两根平方均为 1，故 A²=I。",
+          "按奇偶次幂化简。"
+        ],
+        "sec": "六 计算与证明",
+        "label": "2",
+        "pts": 4,
+        "page": "51",
+        "type": "解答",
+        "cat": "正规矩阵与谱定理",
+        "link": "7-9",
+        "summary": "复方阵正规当且仅当它可酉对角化。Hermite 阵特征值全实，正定时严格为正。一般方阵只能保证酉相似到上三角形。",
+        "ref": "期末复习考点清单 · 第 9 页"
+      },
+      {
+        "topic": "正规方程",
+        "q": "证明 AᴴAx=AᴴAy 推出 Ax=Ay。",
+        "a": "成立。",
+        "steps": [
+          "令 z=x−y。",
+          "由 AᴴAz=0 得 zᴴAᴴAz=0。",
+          "即 <span class=\"pnorm\">‖Az‖<sub>2</sub></span>²=0，故 Ax=Ay。"
+        ],
+        "sec": "六 计算与证明",
+        "label": "3",
+        "pts": 4,
+        "page": "51",
+        "type": "解答",
+        "cat": "像与核",
+        "link": "4-28",
+        "summary": "AᴴA 与 A 的零空间相同，秩也相同。A 列满秩时，AᴴA 正定可逆。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 28 页"
+      },
+      {
+        "topic": "SVD 应用",
+        "q": "说明正 SVD 或 SVD 的含义，并举一个应用例子。",
+        "a": "A=UΣVᴴ，正 SVD 只保留正奇异值及对应列。可用于低秩近似。",
+        "steps": [
+          "Vᴴ 先换到右奇异向量基，Σ 分方向伸缩，U 变换输出基。",
+          "保留前 r 项得秩不超过 r 的近似。",
+          "例如 diag(5,2,0) 的最佳秩一近似为 diag(5,0,0)，谱范数误差为第二奇异值 2。"
+        ],
+        "sec": "七 简述题",
+        "label": "1",
+        "pts": 12,
+        "page": "51",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "olda",
+    "title": "早年研究生 A 卷 · 扫描整理",
+    "src": "V",
+    "note": "汇编第 56–57 页，年份被手写遮挡。按每题 1 分练习。",
+    "items": [
+      {
+        "topic": "谱分解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>1</span><span>0</span><span>0</span><span>-2</span><span>0</span><span>0</span><span>0</span><span>-3</span></span>，求 exp A、其行列式、谱半径及 A 的谱分解。",
+        "a": "令 P=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>，R=diag(0,0,1)，Q=I−P−R。A=−P−2Q−3R。",
+        "steps": [
+          "三角形给三个不同根。",
+          "直接验算 AP=−P、AQ=−2Q、AR=−3R。",
+          "exp A=e⁻¹P+e⁻²Q+e⁻³R。",
+          "行列式为 e⁻⁶，谱半径为 e⁻¹。"
+        ],
+        "sec": "解答题",
+        "label": "一",
+        "pts": 1,
+        "page": "56",
+        "type": "解答",
+        "cat": "谱分解",
+        "link": "6-5",
+        "summary": "可对角化时 A=∑λⱼEⱼ，谱阵两两相乘为零、和为 I。计算函数只需将系数换成 f(λⱼ)。",
+        "ref": "历年卷分析 · 第 5 页"
+      },
+      {
+        "topic": "Jordan 形",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>-1</span><span>-2</span><span>6</span><span>-1</span><span>0</span><span>3</span><span>-1</span><span>-1</span><span>4</span></span>，求最小多项式、Jordan 形并判断能否对角化。",
+        "a": "m=(λ−1)²，J=diag(J₂(1),1)，不能对角化。",
+        "steps": [
+          "A−I 非零且平方为零。",
+          "其秩为 1，故有两个 Jordan 块。",
+          "存在二阶块排除对角化。"
+        ],
+        "sec": "解答题",
+        "label": "二",
+        "pts": 1,
+        "page": "56",
+        "type": "解答",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "相容条件",
+        "q": "证明 Ax=b 有解当且仅当 AA⁺b=b。",
+        "a": "等价成立。",
+        "steps": [
+          "若 b=Ax，则 AA⁺b=AA⁺Ax。",
+          "用 AA⁺A=A 得到 b。",
+          "反过来取 x=A⁺b 就是解。"
+        ],
+        "sec": "解答题",
+        "label": "三",
+        "pts": 1,
+        "page": "56",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "SVD 与最优解",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span></span>，b=(2,3,4)ᵀ，求 SVD、广义逆 A⁺ 和最优解。",
+        "a": "V=I，Σ 正对角元 √2,1。A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>1/2</span><span>0</span><span>1/2</span><span>0</span><span>1</span><span>0</span></span>，最小二乘解 (3,3)ᵀ。",
+        "steps": [
+          "两列正交，单位化后作为 U 的前两列。",
+          "补 (1,0,−1)ᵀ/√2 即完整分解。",
+          "首末方程矛盾，第一项取 2 和 4 的平均，第二项取 3。"
+        ],
+        "sec": "解答题",
+        "label": "四",
+        "pts": 1,
+        "page": "56",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "SVD 与方程",
+        "q": "A=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span></span>，b=(1,1,2)ᵀ，求 SVD、A⁺ 及最优解。",
+        "a": "A⁺=<span class=\"pmat\" style=\"grid-template-columns:repeat(3,auto)\"><span>2</span><span>-1</span><span>1</span><span>-1</span><span>2</span><span>1</span></span> /3，唯一解 (1,1)ᵀ。",
+        "steps": [
+          "AᵀA 的根为 3,1，V 取 (1,1)ᵀ/√2、(1,−1)ᵀ/√2。",
+          "Σ 正对角元 √3、1，U 依次取 (1,1,2)ᵀ/√6、(1,−1,0)ᵀ/√2、(1,1,−1)ᵀ/√3。",
+          "列满秩公式给伪逆，代回满足方程。"
+        ],
+        "sec": "解答题",
+        "label": "五",
+        "pts": 1,
+        "page": "57",
+        "type": "解答",
+        "cat": "奇异值分解",
+        "link": "7-10",
+        "summary": "这里采用 A=UΣVᴴ。先对 AᴴA 求单位特征向量 v，再取 σ=√λ、u=Av/σ。只对正奇异值作除法，零空间另补基。",
+        "ref": "期末复习考点清单 · 第 10 页"
+      },
+      {
+        "topic": "竖直堆叠的伪逆",
+        "q": "B=<span class=\"pmat\" style=\"grid-template-columns:repeat(1,auto)\"><span>A</span><span>A</span></span>，证明 B⁺=(A⁺　A⁺)/2。",
+        "a": "对任意方阵 A 成立。",
+        "steps": [
+          "记右边为 X。",
+          "XB=A⁺A，BX 的四块均为 AA⁺/2，两者均自伴。",
+          "再用 AA⁺A=A 及 A⁺AA⁺=A⁺ 验得 BXB=B、XBX=X。"
+        ],
+        "sec": "解答题",
+        "label": "六",
+        "pts": 1,
+        "page": "57",
+        "type": "解答",
+        "cat": "广义逆与满秩分解",
+        "link": "6-9",
+        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
+        "ref": "历年卷分析 · 第 9 页"
+      },
+      {
+        "topic": "相容矩阵范数",
+        "q": "A 为 n 阶实矩阵。证明 n maxᵢⱼ｜aᵢⱼ｜ 是与向量 2 范数相容的矩阵范数。",
+        "a": "满足范数公理、次乘性及相容性。",
+        "steps": [
+          "令 m(A) 为最大绝对元素，非负性、齐次性和三角不等式逐元素成立。",
+          "m(AB)≤n m(A)m(B)，乘 n 得次乘性。",
+          "用 <span class=\"pnorm\">‖A‖<sub>2</sub></span>≤<span class=\"pnorm\">‖A‖<sub>F</sub></span>≤n m(A) 得相容性。"
+        ],
+        "sec": "解答题",
+        "label": "七",
+        "pts": 1,
+        "page": "57",
+        "type": "解答",
+        "cat": "相容范数",
+        "link": "7-12",
+        "summary": "相容性给出 ‖Ax‖≤‖A‖‖x‖，从属范数是单位向量上 ‖Ax‖ 的最大值。矩阵范数还须满足次乘性。",
+        "ref": "期末复习考点清单 · 第 12 页"
+      }
+    ],
+    "course": "矩阵理论"
+  },
+  {
+    "id": "oldfrag",
+    "title": "早年试卷残页 · 可辨题",
+    "src": "V",
+    "note": "汇编第 57–58 页，前后题号不连续，仅录可辨内容，按每题 1 分。",
+    "items": [
+      {
+        "topic": "单纯矩阵",
+        "q": "证明复矩阵 A 若 Aᵏ=I 则可对角化。若 A≠0 且某 k≥2 使 Aᵏ=0，则不能对角化。",
+        "a": "两项均成立。",
+        "steps": [
+          "λᵏ−1 与导数 kλᵏ⁻¹ 无公共根。",
+          "故前者的最小多项式没有重根。",
+          "后者根全为 0，若能对角化，矩阵只能为零。"
+        ],
+        "sec": "残页题",
+        "label": "1",
+        "pts": 1,
+        "page": "57",
+        "type": "解答",
+        "cat": "Jordan 形与相似",
+        "link": "3-29",
+        "summary": "同一根的代数重数看块阶数之和，几何重数看块数，最小多项式看最大块。全部块都为一阶才可对角化。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 29 页"
+      },
+      {
+        "topic": "盖尔圆与实根",
+        "q": "矩阵对角元为 2,4,6,8。第 i 行其余元素从左到右为 i/(i+1)、i/(i+1)²、i/(i+1)³。求实根个数并说明可对角化。",
+        "a": "四个不同实根，可对角化。",
+        "steps": [
+          "四个半径为 7/8、26/27、63/64、124/125。",
+          "都小于 1，相邻圆心距为 2。",
+          "各盘孤立且关于实轴对称，非实共轭根不可能单独出现。"
+        ],
+        "sec": "残页题",
+        "label": "2",
+        "pts": 1,
+        "page": "57",
+        "type": "解答",
+        "cat": "盖尔圆盘",
+        "link": "4-14",
+        "summary": "先以对角元为圆心，其余行元素的模之和为半径。孤立圆盘恰有一个根。对实矩阵，非实根与共轭根总在同一行圆盘内，因此孤立盘中的根必为实数。",
+        "ref": "第四章 · 矩阵范数与矩阵函数 · 第 14 页"
+      },
+      {
+        "topic": "张量积",
+        "q": "证明方阵张量积的迹是两迹之积，伪逆为两伪逆的张量积，秩为两秩之积。",
+        "a": "tr(A⊗B)=tr A tr B，(A⊗B)⁺=A⁺⊗B⁺，r(A⊗B)=r(A)r(B)。",
+        "steps": [
+          "块对角元素为 aᵢᵢB，逐块求迹。",
+          "混合乘积法则把四个 Penrose 方程分别拆开，得到伪逆公式。",
+          "两阵各作 SVD，非零奇异值逐对相乘，数量为秩的乘积。"
+        ],
+        "review": 2,
+        "sec": "残页题",
+        "label": "3",
+        "pts": 1,
+        "page": "58",
+        "type": "解答",
+        "cat": "张量积",
+        "link": "2-10",
+        "summary": "把 A⊗B 看成第 (i,j) 块为 aᵢⱼB 的矩阵。三角化后，特征值按两组根两两相乘。讲义页用于复习分块行列式，张量积另作推导。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 10 页"
+      },
+      {
+        "topic": "矩阵方程",
+        "q": "A=diag(−2,3)，B=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>1</span><span>-1</span><span>0</span><span>1</span></span>，C=I₂，用拉直法求 AY+YB=C。",
+        "a": "Y=<span class=\"pmat\" style=\"grid-template-columns:repeat(2,auto)\"><span>-1</span><span>1</span><span>0</span><span>1/4</span></span>",
+        "steps": [
+          "按列拉直得 (I⊗A+Bᵀ⊗I)vec Y=vec I。",
+          "前两式给首列 (−1,0)ᵀ。",
+          "后两式等价于 (A+I)y₂=e₂+y₁，解得 (1,1/4)ᵀ。"
+        ],
+        "sec": "残页题",
+        "label": "4",
+        "pts": 1,
+        "page": "58",
+        "type": "解答",
+        "cat": "矩阵方程",
+        "link": "6-3",
+        "summary": "把矩阵当作向量空间中的元素，按列写出坐标再解线性系统。拉直公式 vec(AXB)=(Bᵀ⊗A)vec X 属于补充推导。",
+        "ref": "历年卷分析 · 第 3 页"
+      },
+      {
+        "topic": "同时酉对角化",
+        "q": "若 A,B 是可交换的正规复矩阵，证明存在同一个酉矩阵 V 使 V⁻¹AV、V⁻¹BV 都为对角阵。",
+        "a": "可同时酉对角化。",
+        "steps": [
+          "按 A 的互相正交的特征子空间分解全空间。",
+          "由 A(Bx)=B(Ax) 知 B 在每个子空间内作用，故为分块对角阵。",
+          "各块正规，在块内分别酉对角化 B，不影响 A 的数量块。",
+          "合并各基即得 V。"
+        ],
+        "sec": "残页题",
+        "label": "5",
+        "pts": 1,
+        "page": "58",
+        "type": "解答",
+        "cat": "可交换与正规矩阵",
+        "link": "3-18",
+        "summary": "两个复方阵能同时酉对角化，当且仅当两者都正规且可交换。",
+        "ref": "第三章 · 矩阵分解与标准形 · 第 18 页"
+      }
+    ],
+    "course": "矩阵理论"
+  }
+];

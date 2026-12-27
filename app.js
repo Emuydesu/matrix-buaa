@@ -157,11 +157,8 @@ function explain(){
   box.append(make('div',note+'　参考答案 '+cur.a,'result '+(reading?'':ok?'ok':'bad')));
   const lesson=make('div','','lesson');
   const summary=make('p',''); summary.append(fmt(cur.summary));
-  lesson.append(make('b',cur.topic),summary);
-  for(const ref of cur.refs){
-    const [title,page,topic]=sources[ref];
-    lesson.append(make('div',title+' · 第 '+page+' 页 · '+topic,'ref'));
-  }
+  lesson.append(make('b','知识点 · '+cur.topic),summary);
+  knowledge.attach(lesson,cur.refs);
   const steps=make('ol','');
   for(const step of cur.steps){
     const item=make('li','');item.append(fmt(step));steps.append(item);
