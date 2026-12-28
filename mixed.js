@@ -79,7 +79,8 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   }
   const topics=new Set(pool.flatMap(x=>[...x.tags]));
   for(const name of [...topics].sort((a,b)=>a.localeCompare(b,'zh-CN')))el('topic').add(new Option(name));
-  const fields=['from','type','topic','state','search'];
+  courseFit.picker('mx-fit',el('topic'));
+  const fields=['from','type','topic','state','search','fit'];
   let records={},last='',fav=false,order=[],queue=[],idx=0,peek=false;
   try{
     const s=JSON.parse(localStorage.getItem(storage));
@@ -123,7 +124,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   }
   function refresh(target){
     const needle=el('search').value.trim().toLowerCase(),s=el('state').selectedIndex;
-    queue=pool.filter(x=>(!fav||marked(x))&&(!el('topic').value||x.tags.has(el('topic').value))&&
+    queue=pool.filter(x=>courseFit.accepts(x.id,el('fit').value)&&(!fav||marked(x))&&(!el('topic').value||x.tags.has(el('topic').value))&&
       (!el('from').value||x.from===el('from').value)&&(!el('type').value||x.type===el('type').value)&&
       (!s||result(x)===[null,undefined,false,true][s])&&x.search.includes(needle));
     if(order.length){
@@ -134,7 +135,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     el('empty').textContent=fav&&!pool.some(marked)?'还没有收藏。点击日常练习、历年试卷或综合刷题中的 ☆ 即可加入。':'没有匹配的题目，请调整条件或重置筛选。';
     el('grid').replaceChildren(...queue.map((x,i)=>{
       const b=document.createElement('button');b.textContent=i+1;b.title=x.label;
-      b.setAttribute('aria-label',(i+1)+' · '+x.label);b.onclick=()=>go(i);return b;
+      b.setAttribute('aria-label',(i+1)+' · '+x.label);courseFit.tile(b,x.id);b.onclick=()=>go(i);return b;
     }));
     go(Math.max(0,queue.findIndex(x=>x.id===target)),false);
   }
@@ -158,6 +159,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     const work=el('work'),submit=el('submit'),solution=el('solution');
     el('kind').textContent=from+' · '+type;el('pos').textContent=(idx+1)+' / '+queue.length;
     el('source').textContent=label+(q.n?' · '+q.n:'')+(type==='多选'?' · 全部选对才计分':'');
+    courseFit.show(el('question'),id,q);
     append(el('question'),q.q);
     el('prev').disabled=idx===0;el('next').disabled=idx===queue.length-1;
     el('read').hidden=!!open;el('redo').hidden=!open;

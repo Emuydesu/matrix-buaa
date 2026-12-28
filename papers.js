@@ -53,10 +53,11 @@
   if(latest)formal.prepend(latest);
   for(const cat of ['全部知识点',...Array.from(new Set(all.map(x=>x.q.cat))).sort((a,b)=>a.localeCompare(b,'zh-CN'))])
     el('concept').add(new Option(cat,cat==='全部知识点'?'':cat));
-  function filtered(){return el('scope').selectedIndex!==0 || !!el('concept').value}
+  const fitPicker=courseFit.picker('paper-fit',el('concept'));
+  function filtered(){return el('scope').selectedIndex!==0 || !!el('concept').value || !!fitPicker.value}
   function refreshList(){
     const s=el('scope').selectedIndex,cat=el('concept').value;
-    matches=all.filter(x=>(s>=2||x.n===paperIndex)&&(!(s%2)||bookmarks.has(x.id))&&(!cat||cat===x.q.cat));
+    matches=all.filter(x=>courseFit.accepts(x.id,fitPicker.value)&&(s>=2||x.n===paperIndex)&&(!(s%2)||bookmarks.has(x.id))&&(!cat||cat===x.q.cat));
     el('found').textContent=matches.length+' 题 · 已收藏 '+bookmarks.size+' 题';
     el('all').hidden=!filtered();el('jump').hidden=!filtered()||!matches.length;
     el('jump').replaceChildren();
@@ -72,8 +73,8 @@
     const current=matches.find(x=>x.id===itemKey(pos));
     if(current)draw();else visit(matches[0],false);
   }
-  function whole(){el('scope').selectedIndex=0;el('concept').value='';refreshList()}
-  el('scope').onchange=el('concept').onchange=applyFilter;
+  function whole(){el('scope').selectedIndex=0;el('concept').value='';fitPicker.value='';refreshList()}
+  el('scope').onchange=el('concept').onchange=fitPicker.onchange=applyFilter;
   el('jump').onchange=()=>visit(matches[el('jump').selectedIndex],false);
   el('all').onclick=()=>{whole();draw()};
   el('star').onclick=()=>{
@@ -107,6 +108,7 @@
         if(q.sec!==g)return;
         const b=document.createElement('button');b.id='paper-q'+i;b.textContent=q.label;
         b.setAttribute('aria-label',display(q));
+        courseFit.tile(b,itemKey(i));
         b.onclick=()=>{whole();go(i)};grid.append(b);
       });
       el('map').append(h,grid);
@@ -149,6 +151,7 @@
     el('star').setAttribute('aria-pressed',String(marked));
     el('jump').selectedIndex=active;
     el('value').textContent=q.pts+' 分';el('index').textContent=(active+1)+' / '+matches.length;
+    courseFit.show(el('prompt'),itemKey(pos),q);
     el('prompt').innerHTML=q.q;
     el('prev').disabled=active<=0;el('next').disabled=active>=matches.length-1;
     el('note').textContent=scored?'本题得分 '+a.score+' / '+q.pts:tf?'查看解析不计分':'草稿自动保存在本机';

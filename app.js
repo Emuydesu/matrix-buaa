@@ -44,7 +44,9 @@ function rebuild(){
 function filter(resume=false,target=null){
   const mode=$('mode').selectedIndex;
   const term=$('search').value.trim().toLowerCase();
+  const fit=$('fit-filter').value;
   list=practiceScope().filter(x=>{
+    if(!courseFit.accepts('daily/'+x.i,fit))return false;
     if(mode===1 && results.has(x.i))return false;
     if(mode===2 && results.get(x.i)!==false)return false;
     if(mode===3 && !state.favorites.includes(x.i))return false;
@@ -63,7 +65,7 @@ function filter(resume=false,target=null){
 }
 function jump(id,alternate=false){
   setChapter(0);
-  for(const name of ['mode','type','topic'])$(name).selectedIndex=0;
+  for(const name of ['mode','type','topic','fit-filter'])$(name).selectedIndex=0;
   $('search').value='';
   filter(false,id);
   if(alternate)show(pos,true);
@@ -89,6 +91,7 @@ function grid(){
     const b=button(questionNumber(x),()=>goTo(j),status+(j===pos?' here':''));
     b.title=x.q;
     b.setAttribute('aria-label','第 '+questionNumber(x)+' 题 '+({ok:'答对',bad:'答错'}[status]||'未做'));
+    courseFit.tile(b,'daily/'+x.i);
     if(j===pos)b.setAttribute('aria-current','true');
     return b;
   }));
@@ -113,6 +116,7 @@ function show(j,alternate=list[j]?.defaultAlt){
   $('opts').replaceChildren();
   $('fav').hidden=$('read').hidden=!cur;
   $('tag').textContent=$('note').textContent='';
+  courseFit.show($('stem'),'daily/'+cur?.i,cur);
   knowledge.sourceLabel(cur);
   if(!cur){$('stem').textContent='没有符合条件的题目，请调整筛选条件。';return}
   state.last=cur.i;
@@ -198,7 +202,7 @@ function records(){
   $('history').replaceChildren(...rows);
 }
 function bind(){
-  for(const id of ['mode','type','topic'])$(id).onchange=()=>filter();
+  for(const id of ['mode','type','topic','fit-filter'])$(id).onchange=()=>filter();
   $('search').oninput=()=>filter();
   $('mix').onclick=()=>{random=!random;$('mix').textContent=random?'恢复顺序':'随机练习';filter()};
   $('prev').onclick=()=>goTo(pos-1);
@@ -266,6 +270,7 @@ async function start(){
     const old=JSON.parse(localStorage.getItem(key));
     if(valid(old))state=old;
   }catch{warn('无法读取本地记录，请检查浏览器设置。')}
+  courseFit.picker('fit-filter',$('topic'));
   setupChapter(()=>filter());
   rebuild();bind();$('app').hidden=false;filter(!chapterOnly());
   window.dispatchEvent(new Event('practice-ready'));
