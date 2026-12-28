@@ -36,3 +36,13 @@
 #answerNotice{box-sizing:border-box;width:min(1024px,calc(100% - 36px));margin:14px auto 0;padding:8px 14px;background:#fff6df;border:1px solid #f1dfb7;border-radius:9px;color:#764810;font:500 14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
 #answerNotice+#paperModes{margin-top:6px}
 @media(max-width:800px){#answerNotice{width:calc(100% - 20px);margin-top:9px;padding:6px 12px;font-size:13px}}
+math.k-series{math-style:normal;font-family:"Cambria Math","STIX Two Math",math;font-weight:400;margin:.18em .12em;vertical-align:baseline}
+
+.stacked-ratio{display:inline-grid;grid-template-columns:minmax(0,auto);align-items:center;vertical-align:middle;text-align:center;line-height:1.24;max-width:100%;margin:.15em .09em;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-weight:400}
+.stacked-ratio>.ratio-top,.stacked-ratio>.ratio-bottom{display:block;min-width:0;padding:.06em .13em;white-space:nowrap;text-align:center}
+.stacked-ratio>.ratio-top{border-bottom:1px solid currentColor}
+.stacked-ratio .stacked-ratio{font-size:.85em}
+.stacked-ratio .matrix,.stacked-ratio .pmat{max-width:100%;box-sizing:border-box;overflow-x:auto}
+.ratio-exponent{display:inline-block;font-size:.68em;vertical-align:1em;line-height:1}
+.ratio-sum{display:inline-flex;align-items:center;max-width:100%;white-space:normal}
+.ratio-sum .pmat{flex:1 1 auto;min-width:0}
