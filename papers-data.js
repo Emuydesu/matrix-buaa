@@ -1041,10 +1041,10 @@ const matrixPapers = [
         "q": "A 可逆，若某矩阵范数满足 ‖B‖&lt;1/‖A⁻¹‖，证明 A+B 可逆。",
         "a": "A+B 可逆。",
         "steps": [
-          "把 A 提到左边，令 X=−A⁻¹B，则 A+B=A(I−X)。只需找出 I−X 的双侧逆。",
-          "次乘性给出 ‖X‖≤‖A⁻¹‖‖B‖&lt;1。对 k≥1，‖Xᵏ‖≤‖X‖ᵏ，故由标量几何级数比较，部分和 Sₘ=I+X+⋯+Xᵐ 收敛到某个 S。",
-          "左右两边分别乘 I−X，中间各项抵消，(I−X)Sₘ=Sₘ(I−X)=I−Xᵐ⁺¹。由于 ‖Xᵐ⁺¹‖≤‖X‖ᵐ⁺¹→0，取极限得 (I−X)S=S(I−X)=I。",
-          "于是 A+B 可逆，且 (A+B)⁻¹=S A⁻¹。注意求积的逆时要反序。"
+          "证明　反设 <math><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi></mrow></math> 不可逆。由于 <math><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi></mrow></math> 是方阵，齐次方程组 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 有非零解。取其中一个解 <math><mrow><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则<br><math><mrow><mi>A</mi><mi>x</mi><mo>&#x0002B;</mo><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。",
+          "由 <math><mrow><mi>A</mi></mrow></math> 可逆，在等式两边左乘 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>，得<br><math><mrow><mi>x</mi><mo>&#x0002B;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，即 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mi>x</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>x</mi></mrow></math>。<br>因为 <math><mrow><mi>x</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，所以 <math><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math> 是 <math><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi></mrow></math> 的一个特征值。由谱半径的定义，<br><math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02265;</mo><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x0007C;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。",
+          "另一方面，由谱半径不超过矩阵范数、矩阵范数的次乘性及已知条件，得<br><math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02264;</mo><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo></mrow></math><br><math><mrow><mspace width=\"2em\" /><mo>&#x02264;</mo><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><mspace width=\"0.167em\" /><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><mi>B</mi><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo></mrow></math><br><math><mrow><mspace width=\"2em\" /><mo>&#x0003C;</mo><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><mo>&#x000B7;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo fence=\"false\" stretchy=\"false\">&#x02016;</mo></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn></mrow></math>。",
+          "这与 <math><mrow><mi>&#x003C1;</mi><mo stretchy=\"false\">&#x00028;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02265;</mo><mn>1</mn></mrow></math> 矛盾。因此 <math><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi></mrow></math> 可逆。证毕。<details><summary>另一种证法 · 用 Neumann 级数构造逆矩阵</summary><p>把 A 提到左边，令 X=−A⁻¹B，则 A+B=A(I−X)。只需找出 I−X 的双侧逆。</p><p>次乘性给出 ‖X‖≤‖A⁻¹‖‖B‖&lt;1。对 k≥1，‖Xᵏ‖≤‖X‖ᵏ，故由标量几何级数比较，部分和 Sₘ=I+X+⋯+Xᵐ 收敛到某个 S。</p><p>左右两边分别乘 I−X，中间各项抵消，(I−X)Sₘ=Sₘ(I−X)=I−Xᵐ⁺¹。由于 ‖Xᵐ⁺¹‖≤‖X‖ᵐ⁺¹→0，取极限得 (I−X)S=S(I−X)=I。</p><p>于是 A+B 可逆，且 (A+B)⁻¹=S A⁻¹。注意求积的逆时要反序。</p></details>"
         ],
         "sec": "解答题",
         "label": "七",
@@ -1052,11 +1052,12 @@ const matrixPapers = [
         "page": "2",
         "type": "解答",
         "cat": "Neumann 级数",
-        "link": "6-5",
-        "summary": "若 ‖C‖<1 则 I−C 可逆。遇到 A+B 时可先提取可逆因子，再对剩余项估计。",
+        "link": "4-12",
+        "summary": "谱半径等于所有特征值的模的最大值。对任意满足次乘性的矩阵范数，都有 ρ(C) ≤ ‖C‖。若 ‖C‖ &lt; 1，则 −1 不可能是 C 的特征值，因而 I+C 可逆。",
         "ref": "历年卷分析 · 第 5 页",
         "more": [
-          "4-19"
+          "4-19",
+          "6-5"
         ]
       }
     ],

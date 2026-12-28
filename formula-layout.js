@@ -1,12 +1,12 @@
 // Keep each radical, fraction and norm intact when lines wrap.
 const formulaLayout=(()=>{
-  const pattern=/(?:\d+\/)?√(?:λₘₐₓ\([^()]+\)|tr\([^()]+\)|\([^()]+\)|\d+(?:\.\d+)?|[A-Za-zΛλα][₀-₉ₙⱼ]*)|‖[^‖\n，。]{1,16}‖[₁₂∞F]/gu;
+  const pattern=/(?:\d+\/)?√(?:λₘₐₓ\([^()]+\)|tr\([^()]+\)|\([^()]+\)|\d+(?:\.\d+)?|[A-Za-zΛλα][₀-₉ₙⱼ]*)|‖[^‖\n，。]{1,16}‖(?:[₁₂∞F]|_[αF])/gu;
   function span(cls,text){
     const x=document.createElement('span');x.className=cls;x.textContent=text||'';return x;
   }
   function atom(token){
     if(token.startsWith('‖')){
-      const norm=span('pnorm',token.slice(0,-1)),sub=document.createElement('sub');
+      const norm=span('pnorm',token.slice(0,token.lastIndexOf('‖')+1)),sub=document.createElement('sub');
       sub.textContent=({'₁':'1','₂':'2'})[token.at(-1)]||token.at(-1);
       norm.append(sub);return norm;
     }
