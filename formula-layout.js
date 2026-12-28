@@ -12,6 +12,7 @@ const formulaLayout=(()=>{
   const norm='‖[^‖，。\\n]{1,20}‖'+power;
   const symbol='[A-Za-zΑ-Ωα-ω∂]';
   const numerator='(?:'+[
+    '⟨x,uⱼ⟩','f⁽ˢ⁻¹⁾'+group+'Nˢ⁻¹',
     '(?:d )?(?:∂?det|adj|exp|tr|ρ)'+group,
     '(?:\\d+)?√(?:'+number+'|'+symbol+')',
     'adj X','d?'+norm,'∣'+group+'∣'+power,
@@ -20,6 +21,7 @@ const formulaLayout=(()=>{
     '(?:\\d+)?(?:'+symbol+power+')+'
   ].join('|')+')';
   const denominator='(?:'+[
+    '⟨uⱼ,uⱼ⟩',group+'!',
     '(?:ρ|tr|det)'+group,'det X','∑｜aᵢⱼ｜²',norm,group+power,
     '\\[[^\\[\\]，。\\n]+\\]','(?:\\d+)?√(?:'+number+'|'+symbol+')',
     number+power+'!?','(?:dt|dX|dA|∂'+symbol+'|'+symbol+')'+power+'!?'

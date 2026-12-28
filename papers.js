@@ -12,6 +12,50 @@
   const isAuto=q=>['判断','选择'].includes(q.type);
   const prefix='matrix-buaa.paper.v1.';
   const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(prefix+k))??fallback}catch{return fallback}};
+  // The compilation identifies the two previously mixed bundles by exam year.
+  const legacy={olda:['06a/0','06a/1','06a/2','06a/3','05a/5','05a/6','05a/7'],
+    oldfrag:['05a/8','05a/9','06a/4','06a/5','06a/6']};
+  const moved=id=>{
+    if(typeof id!=='string')return id;
+    const [k,n]=id.split('/');
+    return legacy[k]?.[n]??id;
+  };
+  const oldTarget=id=>Object.prototype.hasOwnProperty.call(legacy,id)?legacy[id][read(id,{})?.pos]||legacy[id][0]:null;
+  function migrateBundles(){
+    if(read('mapped-2005-06',false))return;
+    try{
+      const updates={};
+      for(const [k,ids] of Object.entries(legacy)){
+        const old=read(k,null);
+        if(!old?.answers)continue;
+        ids.forEach((id,i)=>{
+          const [dest,j]=id.split('/');
+          const store=updates[dest]??=read(dest,null)??{pos:0,answers:{}};
+          if(old.answers[i])store.answers[j]??=old.answers[i];
+          if(i===old.pos && (read('last','')===k||!store.pos))store.pos=Number(j);
+        });
+      }
+      const last=oldTarget(read('last',''));
+      if(last)updates.last=last.split('/')[0];
+      const stars=read('stars',[]);
+      if(stars.some(id=>id!==moved(id)))updates.stars=[...new Set(stars.map(moved))];
+      const key='matrix-buaa.mixed.v1';
+      const mixed=JSON.parse(localStorage.getItem(key));
+      if(mixed?.records){
+        for(const [id,a] of Object.entries(mixed.records)){
+          if(id===moved(id))continue;
+          mixed.records[moved(id)]??=a;
+          delete mixed.records[id];
+        }
+        mixed.last=moved(mixed.last);
+        if(Array.isArray(mixed.order))mixed.order=mixed.order.map(moved);
+        localStorage.setItem(key,JSON.stringify(mixed));
+      }
+      for(const [name,v] of Object.entries(updates))localStorage.setItem(prefix+name,JSON.stringify(v));
+      localStorage.setItem(prefix+'mapped-2005-06','true');
+    }catch(e){console.warn('早年卷记录迁移未完成，原记录已保留',e)}
+  }
+  migrateBundles();
   const bookmarks=new Set(read('stars',[]));
   const all=matrixPapers.flatMap((p,n)=>p.items.map((q,i)=>({q,n,i,id:p.id+'/'+i})));
   let matches=[],paperIndex=0,total=0,autoTotal=0;
@@ -47,10 +91,14 @@
       <div><button id="paper-clear" class="reset">清空本卷作答，保留收藏</button></div>
     </div></div>`;
   const section=label=>{const opt=document.createElement('optgroup');opt.label=label;el('choose').append(opt);return opt};
-  const formal=section('历年期末卷'),extra=section('补充练习 · 回忆、模拟与大作业'),arch=section('早年扫描资料');
-  matrixPapers.forEach((p,i)=>(p.id.startsWith('old')?arch:['mock','24memory','project22','project20'].includes(p.id)?extra:formal).append(new Option(p.title,i)));
-  const latest=formal.querySelector('option[value="'+matrixPapers.findIndex(p=>p.id==='25s')+'"]');
-  if(latest)formal.prepend(latest);
+  const formal=section('历年期末卷'),extra=section('补充练习 · 异题、回忆、模拟与大作业');
+  const ordered=['26jan','25s','2024-25-A','23comp','23s','21d','20d','21jan','20jan','19d','19b','18b','18d','18s','17b','17d','16b','13a','12a','11a','11b','10a','10b8','10b6','09b','08a','08b','07b','06a','05a'];
+  const extras=new Set(['compvar','mock','24memory','project22','project20']);
+  const orderedIds=[...new Set([...ordered,...extras,...matrixPapers.map(p=>p.id)])];
+  for(const id of orderedIds){
+    const i=matrixPapers.findIndex(p=>p.id===id);
+    if(i!==-1)(extras.has(id)?extra:formal).append(new Option(matrixPapers[i].title,i));
+  }
   for(const cat of ['全部知识点',...Array.from(new Set(all.map(x=>x.q.cat))).sort((a,b)=>a.localeCompare(b,'zh-CN'))])
     el('concept').add(new Option(cat,cat==='全部知识点'?'':cat));
   const fitPicker=courseFit.picker('paper-fit',el('concept'));
@@ -191,7 +239,7 @@
       const ref=(name,href)=>local?'<a target="_blank" rel="noopener" href="'+href+'">'+name+'</a>':name;
       const knowledgeIds=[q.link,...(q.more||[])];
       if(!paper.src && !q.link.startsWith('6-'))knowledgeIds.push('6-'+q.review);
-      const answer=paper.id==='25s'?'试题第 '+q.page+' 页 · 随卷解答第 '+q.key+' 页':paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
+      const answer=paper.src==='北航矩阵论历年真题汇编 2004–2026'?ref(paper.src+' · 第 '+q.page+' 页','历年卷/北航矩阵论历年真题汇编2004-2026.pdf#page='+q.page):paper.id==='25s'?'试题第 '+q.page+' 页 · 随卷解答第 '+q.key+' 页':paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
         paper.src?paper.src+' · 第 '+q.page+' 页':ref('本卷答案第 '+q.key+' 页','历年卷/2024-2025矩阵理论I期末考试答案 (1).pdf#page='+String(q.key)[0]);
       solution.innerHTML=`<div class="why"><div class="result ${cls}">${desc}<strong>参考答案</strong>　${q.a}</div>
         <div id="paper-rating" class="line"></div>
@@ -249,6 +297,8 @@
   }
   window.addEventListener('practice-ready',openMixed);
   function switchMode(){
+    const alias=oldTarget(location.hash.slice('#papers/'.length));
+    if(alias)try{history.replaceState(null,'','#papers/'+alias.split('/')[0])}catch{}
     const target=matrixPapers.findIndex(p=>'#papers/'+p.id===location.hash);
     const mix=location.hash==='#mixed',exam=location.hash==='#papers'||target>=0;
     document.body.classList.toggle('paperOpen',mix||exam);
@@ -260,7 +310,7 @@
     if(mix)openMixed();
     if(exam){
       if(target>=0&&(!paper||target!==paperIndex)){whole();init(target)}
-      else if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last',''))));
+      else if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last','26jan'))));
       else {applyFilter();fit()}
     }
     if(desk.hidden && cur){
