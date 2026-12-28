@@ -367,7 +367,7 @@ const knowledge = (() => {
         for(const bit of s.split(/(‖[^‖]{1,14}‖[F₂₁∞])/g)){
           if(!bit.startsWith('‖')||!/^‖[^‖]+‖[F₂₁∞]$/.test(bit)){row.append(bit);continue}
           const norm=add(row,'span','pnorm',bit.slice(0,-1));
-          add(norm,'sub','',({'₂':'2','₁':'1'})[bit.at(-1)]||bit.at(-1));
+          add(norm,'sub','',({'₂':'2','₁':'1'})[bit.slice(-1)]||bit.slice(-1));
         }
       }
       const source=localSources?.[id];

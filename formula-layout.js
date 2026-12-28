@@ -149,7 +149,7 @@ const formulaLayout=(()=>{
     }
     if(token.startsWith('‖')){
       const norm=span('pnorm',token.slice(0,token.lastIndexOf('‖')+1)),sub=document.createElement('sub');
-      sub.textContent=({'₁':'1','₂':'2','ₚ':'p'})[token.at(-1)]||token.at(-1);
+      sub.textContent=({'₁':'1','₂':'2','ₚ':'p'})[token.slice(-1)]||token.slice(-1);
       if(norm.textContent.includes('/'))format(norm);
       norm.append(sub);if(token.endsWith('²_F'))norm.append('²');return norm;
     }
@@ -160,6 +160,46 @@ const formulaLayout=(()=>{
     root.append(span('k-sign','√'),under);
     return root;
   }
+  // Some WebViews parse MathML but lay out every element as plain inline text.
+  // Measure real markup, including scripts, instead of trusting the user agent.
+  let needsFallback;
+  function useFallback(){
+    if(needsFallback!==undefined)return needsFallback;
+    const probe=document.createElement('div');
+    probe.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;white-space:nowrap;font-size:24px';
+    probe.setAttribute('aria-hidden','true');
+    probe.innerHTML='<math><mrow><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><msub><mi>x</mi><mn>1</mn></msub><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>';
+    document.body.append(probe);
+    try{
+      const [a,b,x,i,u,v]=Array.from(probe.querySelectorAll('mn,mi'),el=>el.getBoundingClientRect());
+      needsFallback=!(b.top>a.top+5 && Math.abs(b.left-a.left)<3 && i.top>x.top+1 && v.top>u.top+5);
+    }finally{probe.remove()}
+    return needsFallback;
+  }
+  function htmlMath(node){
+    if(node.nodeType===3)return document.createTextNode(node.data);
+    const name=node.localName, el=span('fm-'+name);
+    el.dataset.mml=name;
+    if(name==='math'){
+      el.setAttribute('role','math');
+      if(node.classList.contains('k-series'))el.classList.add('k-series');
+    }
+    if(name==='mspace')el.style.width=node.getAttribute('width')||'0.17em';
+    if(name==='mo'){
+      if(node.getAttribute('largeop')==='true')el.classList.add('fm-op');
+      if(/^[=+−≤≥≠→]$/.test(node.textContent))el.classList.add('fm-sign');
+      if(node.nextElementSibling?.localName==='mtable'||node.previousElementSibling?.localName==='mtable')el.classList.add('fm-fence');
+    }
+    if(name==='mtable'&&node.previousElementSibling?.textContent==='(')el.classList.add('fm-round');
+    if(name==='mi'&&node.getAttribute('mathvariant')==='normal')el.classList.add('fm-upright');
+    for(const child of node.childNodes){
+      if(child.nodeType===1||child.nodeType===3)el.append(htmlMath(child));
+    }
+    return el;
+  }
+  const tag=el=>el.dataset?.mml||el.localName;
+
+
   function format(...containers){
     for(const box of containers){
       stackMathML(box);
@@ -168,7 +208,7 @@ const formulaLayout=(()=>{
       const nodes=[];
       while(walk.nextNode()){
         const node=walk.currentNode;
-        if(/[√‖∑∏∫^_\/]|lim|max|min/.test(node.data)&&!node.data.includes('://')&&!node.parentElement.closest('math,svg,.k-root,.k-frac,button.k-preview,textarea,code,pre'))nodes.push(node);
+        if(/[√‖∑∏∫^_\/]|lim|max|min/.test(node.data)&&!node.data.includes('://')&&!node.parentElement.closest('math,.fm-math,svg,.k-root,.k-frac,button.k-preview,textarea,code,pre'))nodes.push(node);
       }
       for(const node of nodes){
         const s=node.data,parts=[];
@@ -199,18 +239,19 @@ const formulaLayout=(()=>{
         }
         if(i)node.replaceWith(...parts,s.slice(i));
       }
+      if(useFallback())for(const m of box.querySelectorAll("math"))m.replaceWith(htmlMath(m));
     }
   }
   // Only split at the outermost level. Never split a tuple or a matrix.
   function chunks(m){
-    if(m.localName!=='math'||m.children.length!==1||m.firstElementChild.localName!=='mrow')return [];
+    if(tag(m)!=='math'||m.children.length!==1||tag(m.firstElementChild)!=='mrow')return [];
     let depth=0;
     const pieces=[[]];
     for(const item of m.firstElementChild.children){
       const c=item.textContent;
-      if(!depth&&item.localName==='mo'&&['=','+','≤','≥'].includes(c)&&pieces.at(-1).length>1)pieces.push([]);
-      pieces.at(-1).push(item);
-      if(item.localName==='mo'&&['(','[','{'].includes(c))depth++;
+      if(!depth&&tag(item)==='mo'&&['=','+','≤','≥'].includes(c)&&pieces[pieces.length-1].length>1)pieces.push([]);
+      pieces[pieces.length-1].push(item);
+      if(tag(item)==='mo'&&['(','[','{'].includes(c))depth++;
       if(/^[)\]}]/.test(c))depth=Math.max(0,depth-1);
     }
     if(pieces.length<2)return [];
@@ -223,7 +264,7 @@ const formulaLayout=(()=>{
   function fit(box){
     box.querySelectorAll('.longmath').forEach(w=>w.replaceWith(originals.get(w)));
     const large=[];
-    for(const m of box.querySelectorAll('math,.pmat')){
+    for(const m of box.querySelectorAll('math,.fm-math,.pmat')){
       const parent=m.parentElement,css=getComputedStyle(parent);
       const width=parent.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-10;
       const actual=Math.max(m.scrollWidth,m.getBoundingClientRect().width);
