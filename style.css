@@ -98,3 +98,26 @@ h1{font-size:19px}
 .alt{gap:4px}
 }
 @media(max-width:365px){.brand{display:none}.actions button{padding-inline:3px}}
+/* The same history control remains available in every practice mode. */
+body>header{position:sticky;top:0;z-index:15}
+html{scroll-padding-top:80px}
+#settings{border:1px solid var(--line);padding-inline:12px}
+#panel{padding:0 20px 20px;max-height:85dvh;overscroll-behavior:contain}
+.log-head{position:sticky;top:0;background:white;padding:12px 0;z-index:1}
+.log-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f1f6f5;border-radius:10px;padding:4px;gap:3px}
+.log-tabs button{min-height:36px;font-size:14px;border:none;background:transparent;padding:4px 0}
+.log-tabs [aria-pressed=true]{background:var(--teal);color:white}
+#logPaper,#logMore{width:100%;margin-top:10px}
+#panel #summary,.log-tools,.log-meta{font-size:13px;color:var(--muted)}
+.log-tools summary{cursor:pointer;color:var(--teal)}
+#history .log-entry{display:block;padding:10px 12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.log-line{display:flex;align-items:center;justify-content:space-between;color:var(--teal);font-size:13px}
+.log-line span{border-radius:6px;padding:2px 8px;font-weight:600}
+.log-line .pending{background:#f7f1df;color:#795621}
+.log-name,.log-meta{display:block;margin-top:3px}
+@media(max-width:600px){
+  html{scroll-padding-top:66px}
+  #panel{padding:0 12px 12px}
+  .log-tabs button{font-size:13px}
+  #settings{padding-inline:7px}
+}

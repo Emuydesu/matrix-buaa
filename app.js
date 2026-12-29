@@ -188,18 +188,7 @@ function explain(){
   if(box.getBoundingClientRect().top>innerHeight-175)box.scrollIntoView({block:'start'});
 }
 function records(){
-  $('summary').textContent='共提交 '+state.history.length+' 次 · 已收藏 '+state.favorites.length+' 题 · 显示最近 30 次';
-  const rows=[];
-  for(const r of state.history.slice(-30).reverse()){
-    const x=db.find(item=>item.i===r.id);
-    if(!x)continue;
-    const date=new Date(r.time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    const b=button(date+'　题 '+x.num+' · '+r.pick+'　'+(r.ok?'正确':'错误'),()=>{
-      $('panel').close();jump(r.id,r.alt);
-    },r.ok?'ok':'bad');
-    rows.push(b);
-  }
-  $('history').replaceChildren(...rows);
+  practiceLog.render(state,db);
 }
 function bind(){
   for(const id of ['mode','type','topic','fit-filter'])$(id).onchange=()=>filter();
@@ -225,10 +214,10 @@ function bind(){
     explain();
   };
   $('read').onclick=()=>{reading=true;pick='';paint();explain()};
-  $('settings').onclick=()=>{records();$('panel').showModal()};
+  $('settings').onclick=()=>{practiceLog.open(state,db)};
   $('close').onclick=()=>$('panel').close();
   $('clear').onclick=()=>{
-    if(!confirm('清空此浏览器的全部答题记录？收藏会保留。'))return;
+    if(!confirm('清空此浏览器的日常练习答题记录？收藏会保留。'))return;
     state.history=[];rebuild();save();records();filter(true);
   };
   $('backup').onclick=()=>{
@@ -244,7 +233,7 @@ function bind(){
     try{
       const data=JSON.parse(await file.text());
       if(!valid(data))throw Error();
-      if(!confirm('用备份中的练习记录和收藏替换本地记录？'))return;
+      if(!confirm('用备份替换本机的日常练习记录和日常收藏？'))return;
       state=data;rebuild();save();records();filter(true);
     }catch{alert('无法读取该备份，请选择从本站导出的记录。')}
   };

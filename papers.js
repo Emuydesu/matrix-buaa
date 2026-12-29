@@ -205,15 +205,15 @@
     el('note').textContent=scored?'本题得分 '+a.score+' / '+q.pts:tf?'查看解析不计分':'草稿自动保存在本机';
     grade.hidden=showSolution;grade.textContent=tf?'提交'+q.type:'对照答案自评';grade.disabled=!a.text?.trim();
     grade.onclick=()=>{
-      if(tf)a.score=a.text===q.a?q.pts:0;
-      a.opened=showSolution=true;save();draw();
+      if(tf){a.score=a.text===q.a?q.pts:0;a.time=Date.now()}
+      a.updated=Date.now();a.opened=showSolution=true;save();draw();
     };
     el('view').hidden=showSolution;
     el('view').onclick=()=>{showSolution=true;draw()};
     el('redo').hidden=!showSolution;
     el('redo').textContent=a.opened?'重做本题':'返回作答';
     el('redo').onclick=()=>{
-      if(a.opened){delete a.score;delete a.opened;if(tf)delete a.text}
+      if(a.opened){if(!local)practiceLog.archive(a);delete a.score;delete a.opened;if(tf)delete a.text}
       showSolution=false;save();draw();
     };
     if(tf){
@@ -222,14 +222,14 @@
         const v=b.textContent;b.disabled=showSolution;
         b.className=showSolution&&q.a===v?'good':a.text===v?(showSolution?'miss':'chosen'):'';
         b.setAttribute('aria-pressed',String(a.text===v));
-        b.onclick=()=>{a.text=v;save();draw()};
+        b.onclick=()=>{a.text=v;a.updated=Date.now();save();draw()};
       }
     }else{
       const t=document.createElement('textarea');
       t.rows=q.type==='填空'?3:7;t.setAttribute('aria-label','我的答案');
       t.placeholder=q.type==='填空'?'按空格顺序写出答案，可用分号分隔。':'写下推导过程或结论，也可以在纸上计算后直接看解析。';
       t.value=a.text||'';t.readOnly=showSolution;
-      t.oninput=()=>{a.text=t.value;grade.disabled=!t.value.trim();stats();save()};
+      t.oninput=()=>{a.text=t.value;a.updated=Date.now();grade.disabled=!t.value.trim();stats();save()};
       work.replaceChildren(t);
     }
     solution.replaceChildren();
@@ -257,7 +257,7 @@
         s.value=a.score??'';
         const b=document.createElement('button');b.className='solid';b.textContent=scored?'修改得分':'记录得分';
         b.disabled=true;s.onchange=()=>b.disabled=s.value==='';
-        b.onclick=()=>{a.score=Number(s.value);a.opened=true;save();draw()};
+        b.onclick=()=>{a.score=Number(s.value);a.time=Date.now();a.opened=true;save();draw()};
         r.append('自评',s,b);
       }
     }
@@ -319,11 +319,21 @@
     }
     window.scrollTo(0,0);
   }
+  if(!local)practiceLog.navigate=(mode,id,alt)=>{
+    const target=mode==='paper'?all.find(x=>x.id===id):null;
+    const hash=target?'#papers/'+matrixPapers[target.n].id:mode==='mixed'?'#mixed':'#practice';
+    if(location.hash!==hash)history.pushState(null,'',hash);
+    switchMode();
+    if(target){whole();visit(target)}
+    else if(mode==='mixed')session.resume(id);
+    else jump(id,alt);
+  };
   normal.onclick=()=>{location.hash=chapterOnly()?'chapter'+chapterOnly():'practice'};
   exams.onclick=()=>{if(examView.hidden)location.hash='papers'};
   mixed.onclick=()=>{location.hash='mixed'};
   window.addEventListener('hashchange',switchMode);
   document.addEventListener('keydown',e=>{
+    if(document.getElementById('panel')?.open)return;
     if(!desk.hidden||modes.contains(e.target)){
       if(!mixedView.hidden)session?.shortcut(e);
       e.stopImmediatePropagation();

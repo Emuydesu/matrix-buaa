@@ -2,7 +2,7 @@
 #paperModes{display:flex;align-items:center;gap:4px;border-bottom:1px solid #ccdcd9}
 #paperModes button{font-size:16px;font-weight:600;color:#60747b;min-height:45px;border:0;background:none;border-radius:0;padding:8px 16px;border-bottom:3px solid transparent}
 #paperModes button[aria-pressed=true]{color:#00695b;border-color:#007569}
-#paperDesk[hidden],body.paperOpen main,body.paperOpen #settings{display:none!important}
+#paperDesk[hidden],body.paperOpen main{display:none!important}
 #paperDesk{font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif;margin-bottom:42px;--green:#09695d;--muted:#576e77;--border:#d6e2e1}
 #paperDesk .line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 #paperDesk small{font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--muted)}

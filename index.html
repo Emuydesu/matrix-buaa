@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <title>矩阵理论 · 在线练习</title>
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="stylesheet" href="./style.css?v=7">
 <link rel="stylesheet" href="./knowledge.css?v=8">
 <link rel="stylesheet" href="./formula-layout.css?v=4">
 <script defer src="./formula-layout.js?v=6"></script>
@@ -15,11 +15,12 @@
 <link rel="stylesheet" href="./syllabus.css?v=1">
 <script defer src="./syllabus-data.js?v=2"></script>
 <script defer src="./syllabus.js?v=1"></script>
-<script defer src="./app.js?v=9"></script>
-<link rel="stylesheet" href="./papers.css?v=7">
+<script defer src="./practice-log.js?v=1"></script>
+<script defer src="./app.js?v=10"></script>
+<link rel="stylesheet" href="./papers.css?v=8">
 <script defer src="./papers-data.js?v=12"></script>
-<script defer src="./mixed.js?v=4"></script>
-<script defer src="./papers.js?v=12"></script>
+<script defer src="./mixed.js?v=5"></script>
+<script defer src="./papers.js?v=13"></script>
 <script defer src="./disc-scale.js?v=1"></script>
 </head>
 <body>
@@ -62,10 +63,16 @@
 <footer>记录仅保存在此浏览器 · A–D 或 1–4 选择，回车提交，方向键切题</footer>
 </div>
 </main>
-<dialog id="panel"><div class="row"><h2>练习记录</h2><button class="subtle push" id="close">关闭</button></div>
-<p>本页将每次作答、收藏和上次停留的题目保存在当前浏览器，不向服务器上传记录。共用同一个浏览器配置的人会看到同一份进度。清除网站数据或关闭隐私窗口可能丢失记录。</p>
-<p>答题卡按最近一次结果显示。直接看解析不计分。资料引用中的页码是讲义 PDF 页序。</p>
-<div class="row"><button id="backup">导出记录</button><button id="restore">导入记录</button><input id="restoreFile" type="file" accept=".json" hidden><button id="clear">清空答题记录</button></div>
-<p class="hint" id="summary"></p><div id="history"></div></dialog>
+<dialog id="panel" aria-labelledby="logTitle"><div class="row log-head"><h2 id="logTitle">练习记录</h2><button class="subtle push" id="close">关闭</button></div>
+<div class="log-tabs" role="group" aria-label="记录范围">
+<button data-log="all">全部</button><button data-log="daily">日常练习</button><button data-log="mixed">综合刷题</button><button data-log="paper">历年试卷</button>
+</div>
+<select id="logPaper" aria-label="筛选试卷" hidden></select>
+<p class="hint" id="summary" role="status"></p>
+<details class="log-tools"><summary>本机存储与日常练习备份</summary>
+<p>记录仅保存在当前浏览器。清理网站数据或关闭隐私窗口后可能丢失。直接看解析不计分。旧版试卷和综合记录只保留当时的作答状态，未记录的时间无法恢复。</p>
+<p>下列操作只影响日常练习，不包含综合刷题和历年试卷。</p>
+<div class="row"><button id="backup">导出记录</button><button id="restore">导入记录</button><input id="restoreFile" type="file" accept=".json" hidden><button id="clear">清空日常作答</button></div></details>
+<div id="history"></div><button hidden id="logMore">显示更多</button></dialog>
 </body>
 </html>

@@ -171,7 +171,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
       const t=document.createElement('textarea');t.rows=type==='填空'?3:6;
       t.setAttribute('aria-label','综合作答');t.placeholder='输入答案或推导过程，草稿自动保存。';
       t.value=a.text||'';t.readOnly=!!open;
-      t.oninput=()=>{const changed=!!a.text!==!!t.value;a.text=t.value;submit.disabled=!a.text.trim();persist();if(changed)status()};
+      t.oninput=()=>{const changed=!!a.text!==!!t.value;a.text=t.value;a.updated=Date.now();submit.disabled=!a.text.trim();persist();if(changed)status()};
       work.append(t);
     }else{
       const opts=document.createElement('div');opts.className='answers'+(!exam&&type!=='判断'?' mx-options':'');
@@ -184,16 +184,23 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
         b.className=open&&q.a.includes(v)?'good':on?(open?'miss':'chosen'):'';
         b.onclick=()=>{
           a.text=type==='多选'?(on?a.text.replace(v,''):[...(a.text||''),v].sort().join('')):v;
-          persist();draw();status();work.firstChild.children[j].focus({preventScroll:true});
+          a.updated=Date.now();persist();draw();status();work.firstChild.children[j].focus({preventScroll:true});
         };
         opts.append(b);
       }
       work.append(opts);
     }
-    submit.onclick=()=>{a.opened=true;if(!manual){a.ok=a.text===q.a;records[id]=a}persist();draw();status()};
+    function grade(ok){
+      if(saved.retry){
+        if(!local)practiceLog.archive(saved);
+        a.past=saved.past;
+      }
+      a.time=Date.now();a.ok=ok;a.opened=true;records[id]=a;
+    }
+    submit.onclick=()=>{a.updated=Date.now();a.opened=true;if(!manual)grade(a.text===q.a);persist();draw();status()};
     el('read').onclick=()=>{peek=true;draw()};
     el('redo').onclick=()=>{
-      if(!peek){delete a.ok;delete a.opened;if(!manual)delete a.text}
+      if(!peek){if(!local)practiceLog.archive(a);delete a.ok;delete a.opened;if(!manual)delete a.text}
       peek=false;persist();draw();status();
     };
     if(open){
@@ -217,7 +224,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
         for(const ok of [true,false]){
           const b=document.createElement('button');b.textContent=ok?'答对了':'加入错题';
           if(a.ok===ok)b.className='chosen';
-          b.onclick=()=>{peek=false;a.ok=ok;a.opened=true;records[id]=a;persist();draw();status()};
+          b.onclick=()=>{peek=false;grade(ok);persist();draw();status()};
           rate.append(b);
         }
       }
@@ -280,5 +287,12 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     }
     if(/^[a-d1-4]$/.test(k))el('work').querySelectorAll('button')['abcd1234'.indexOf(k)%4]?.click();
   }
-  return {open:()=>refresh(last),shortcut};
+  function resume(id){
+    if(!queue.some(x=>x.id===id)){
+      fields.forEach(k=>el(k).value='');fav=false;
+      refresh(id);
+    }
+    go(queue.findIndex(x=>x.id===id));
+  }
+  return {open:()=>refresh(last),shortcut,resume};
 }
