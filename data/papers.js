@@ -1231,23 +1231,24 @@ const matrixPapers = [
       {
         "topic": "相容性与通解",
         "q": "填出 Ax=b 相容的充要条件及通解。",
-        "a": "AA⁺b=b，x=A⁺b+(I−A⁺A)y，y 任意。",
+        "a": "相容的充要条件为 <math><mrow><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math>，等价于 <math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。<br>通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。<br>其中 <math><mrow><mi>n</mi></mrow></math> 是列数，<math><mrow><mi>r</mi><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是一个特解，<math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math> 是 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的一组基础解系，各 <math><mrow><msub><mi>k</mi><mi>j</mi></msub></mrow></math> 为任意常数。",
         "steps": [
-          "AA⁺ 投影到列空间。",
-          "相容即 b 在此空间中。",
-          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。",
-          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
-          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
+          "相容表示至少有一个解。把 <math><mrow><mi>A</mi></mrow></math> 的各列记为 <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>，则 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> 就是 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>x</mi><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>b</mi></mrow></math>。有解当且仅当 <math><mrow><mi>b</mi></mrow></math> 在列空间内，即把 <math><mrow><mi>b</mi></mrow></math> 添作最后一列不会增加秩。",
+          "对增广矩阵 <math><mrow><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math> 作初等行变换，化为阶梯形。若出现 <math><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x02223;</mo><mi>c</mi><mo stretchy=\"false\">]</mo></mrow></math> 且 <math><mrow><mi>c</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则要求 <math><mrow><mn>0</mn><mo>&#x0003D;</mo><mi>c</mi></mrow></math>，无解。相容时无矛盾行，将自由变量全取零，回代得到一个特解 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。",
+          "把右端改为零。主元有 <math><mrow><mi>r</mi></mrow></math> 个，自由变量有 <math><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></math> 个。依次令其中一个自由变量为 1、其余为 0，回代得到 <math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。它们的自由分量构成单位阵，因此线性无关，任意齐次解都能由它们线性表示。",
+          "若 <math><mrow><mi>x</mi></mrow></math> 是任意解，则 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故 <math><mrow><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是这些基础解向量的线性组合。反过来，<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003BE;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><mspace width=\"0.167em\" /><mn>0</mn><mo>&#x0003D;</mo><mi>b</mi></mrow></math>，所以这就是全部解。",
+          "若 <math><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math>，无自由变量，通解只剩 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。若 <math><mrow><mi>r</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math>，则 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 与 <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>1</mn></msub></mrow></math> 是两个不同的解。故在相容的前提下，解唯一当且仅当列满秩。",
+          "例如 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math>，令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得特解 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。在 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 中令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，得基础解向量 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。所以通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
         ],
         "sec": "一 填空题",
         "label": "9",
         "pts": 4,
         "page": "2",
         "type": "填空",
-        "cat": "广义逆与满秩分解",
-        "link": "6-9",
-        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
-        "ref": "历年卷分析 · 第 9 页"
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "相容就是有解，零解也算。<math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 决定是否有解。<math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 给出从一个特解出发还能沿哪些方向变化。通解就是一个特解加上齐次方程的全部解。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
       },
       {
         "topic": "和与交的基",
@@ -2116,23 +2117,24 @@ const matrixPapers = [
       {
         "topic": "相容性与通解",
         "q": "填出 Ax=b 相容的充要条件及通解。",
-        "a": "AA⁺b=b，x=A⁺b+(I−A⁺A)y，y 任意。",
+        "a": "相容的充要条件为 <math><mrow><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math>，等价于 <math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>。<br>通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。<br>其中 <math><mrow><mi>n</mi></mrow></math> 是列数，<math><mrow><mi>r</mi><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是一个特解，<math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math> 是 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的一组基础解系，各 <math><mrow><msub><mi>k</mi><mi>j</mi></msub></mrow></math> 为任意常数。",
         "steps": [
-          "AA⁺ 投影到列空间。",
-          "相容即 b 在此空间中。",
-          "特解 A⁺b 加上核投影生成的全部齐次解就是通解。",
-          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
-          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
+          "相容表示至少有一个解。把 <math><mrow><mi>A</mi></mrow></math> 的各列记为 <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>，则 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> 就是 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>x</mi><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>b</mi></mrow></math>。有解当且仅当 <math><mrow><mi>b</mi></mrow></math> 在列空间内，即把 <math><mrow><mi>b</mi></mrow></math> 添作最后一列不会增加秩。",
+          "对增广矩阵 <math><mrow><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math> 作初等行变换，化为阶梯形。若出现 <math><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x02223;</mo><mi>c</mi><mo stretchy=\"false\">]</mo></mrow></math> 且 <math><mrow><mi>c</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则要求 <math><mrow><mn>0</mn><mo>&#x0003D;</mo><mi>c</mi></mrow></math>，无解。相容时无矛盾行，将自由变量全取零，回代得到一个特解 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。",
+          "把右端改为零。主元有 <math><mrow><mi>r</mi></mrow></math> 个，自由变量有 <math><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></math> 个。依次令其中一个自由变量为 1、其余为 0，回代得到 <math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。它们的自由分量构成单位阵，因此线性无关，任意齐次解都能由它们线性表示。",
+          "若 <math><mrow><mi>x</mi></mrow></math> 是任意解，则 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故 <math><mrow><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是这些基础解向量的线性组合。反过来，<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003BE;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><mspace width=\"0.167em\" /><mn>0</mn><mo>&#x0003D;</mo><mi>b</mi></mrow></math>，所以这就是全部解。",
+          "若 <math><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math>，无自由变量，通解只剩 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。若 <math><mrow><mi>r</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math>，则 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 与 <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>1</mn></msub></mrow></math> 是两个不同的解。故在相容的前提下，解唯一当且仅当列满秩。",
+          "例如 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math>，令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得特解 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。在 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 中令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，得基础解向量 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。所以通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
         ],
         "sec": "一 填空题",
         "label": "9",
         "pts": 4,
         "page": "2",
         "type": "填空",
-        "cat": "广义逆与满秩分解",
-        "link": "6-9",
-        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
-        "ref": "历年卷分析 · 第 9 页"
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "相容就是有解，零解也算。<math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 决定是否有解。<math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 给出从一个特解出发还能沿哪些方向变化。通解就是一个特解加上齐次方程的全部解。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
       },
       {
         "topic": "积分内积",
@@ -2412,23 +2414,24 @@ const matrixPapers = [
       {
         "topic": "相容方程",
         "q": "A∈ℂᵐˣⁿ，Ax=b 相容。写出通解及解唯一的充要条件。",
-        "a": "x=A⁺b+(I−A⁺A)y，y∈ℂⁿ。A 列满秩时且仅此时唯一。",
+        "a": "通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。<br>其中 <math><mrow><mi>n</mi></mrow></math> 是列数，<math><mrow><mi>r</mi><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是一个特解，<math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math> 是 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的一组基础解系，各 <math><mrow><msub><mi>k</mi><mi>j</mi></msub></mrow></math> 为任意复数。<br>解唯一的充要条件为 <math><mrow><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi></mrow></math>，即 <math><mrow><mi>A</mi></mrow></math> 列满秩。",
         "steps": [
-          "相容说明 AA⁺b=b。",
-          "I−A⁺A 是到核的正交投影，生成全部齐次解。",
-          "核为零等价于列满秩。",
-          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
-          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
+          "相容表示至少有一个解。把 <math><mrow><mi>A</mi></mrow></math> 的各列记为 <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>，则 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> 就是 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>x</mi><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>b</mi></mrow></math>。有解当且仅当 <math><mrow><mi>b</mi></mrow></math> 在列空间内，即把 <math><mrow><mi>b</mi></mrow></math> 添作最后一列不会增加秩。",
+          "对增广矩阵 <math><mrow><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math> 作初等行变换，化为阶梯形。若出现 <math><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x02223;</mo><mi>c</mi><mo stretchy=\"false\">]</mo></mrow></math> 且 <math><mrow><mi>c</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则要求 <math><mrow><mn>0</mn><mo>&#x0003D;</mo><mi>c</mi></mrow></math>，无解。相容时无矛盾行，将自由变量全取零，回代得到一个特解 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。",
+          "把右端改为零。主元有 <math><mrow><mi>r</mi></mrow></math> 个，自由变量有 <math><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></math> 个。依次令其中一个自由变量为 1、其余为 0，回代得到 <math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。它们的自由分量构成单位阵，因此线性无关，任意齐次解都能由它们线性表示。",
+          "若 <math><mrow><mi>x</mi></mrow></math> 是任意解，则 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故 <math><mrow><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是这些基础解向量的线性组合。反过来，<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003BE;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><mspace width=\"0.167em\" /><mn>0</mn><mo>&#x0003D;</mo><mi>b</mi></mrow></math>，所以这就是全部解。",
+          "若 <math><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math>，无自由变量，通解只剩 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。若 <math><mrow><mi>r</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math>，则 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 与 <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>1</mn></msub></mrow></math> 是两个不同的解。故在相容的前提下，解唯一当且仅当列满秩。",
+          "例如 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math>，令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得特解 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。在 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 中令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，得基础解向量 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。所以通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
         ],
         "sec": "一 填空题",
         "label": "5",
         "pts": 6,
         "page": "52",
         "type": "填空",
-        "cat": "广义逆与满秩分解",
-        "link": "6-9",
-        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
-        "ref": "历年卷分析 · 第 9 页"
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "相容就是有解，零解也算。<math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 决定是否有解。<math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 给出从一个特解出发还能沿哪些方向变化。通解就是一个特解加上齐次方程的全部解。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
       },
       {
         "topic": "内积公理",
@@ -3960,23 +3963,24 @@ const matrixPapers = [
       {
         "topic": "相容方程",
         "q": "A 为 m×n 复矩阵，Ax=b 相容，求通解公式。",
-        "a": "x=A⁺b+(I−A⁺A)y，y∈ℂⁿ",
+        "a": "通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>k</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。<br>其中 <math><mrow><mi>n</mi></mrow></math> 是列数，<math><mrow><mi>r</mi><mo>&#x0003D;</mo><mo>rank</mo><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>，<math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是一个特解，<math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math> 是 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 的一组基础解系，各 <math><mrow><msub><mi>k</mi><mi>j</mi></msub></mrow></math> 为任意复数。",
         "steps": [
-          "A⁺b 为特解。",
-          "I−A⁺A 将任意 y 投影到零空间。",
-          "反之每个齐次解在此投影下保持不变，故无遗漏。",
-          "若 b=Ax₀，则 AA⁺b=AA⁺Ax₀=Ax₀=b。反之，若 AA⁺b=b，取 x₀=A⁺b 即得特解。",
-          "任意 y 满足 A(I−A⁺A)y=0。反过来对任意齐次解 h，有 (I−A⁺A)h=h，所以此形式正好给出全部齐次解。特解加上它们即为通解。"
+          "相容表示至少有一个解。把 <math><mrow><mi>A</mi></mrow></math> 的各列记为 <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>，则 <math><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> 就是 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msub><mi>x</mi><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>b</mi></mrow></math>。有解当且仅当 <math><mrow><mi>b</mi></mrow></math> 在列空间内，即把 <math><mrow><mi>b</mi></mrow></math> 添作最后一列不会增加秩。",
+          "对增广矩阵 <math><mrow><mo stretchy=\"false\">[</mo><mi>A</mi><mo>&#x02223;</mo><mi>b</mi><mo stretchy=\"false\">]</mo></mrow></math> 作初等行变换，化为阶梯形。若出现 <math><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x02223;</mo><mi>c</mi><mo stretchy=\"false\">]</mo></mrow></math> 且 <math><mrow><mi>c</mi><mo>&#x02260;</mo><mn>0</mn></mrow></math>，则要求 <math><mrow><mn>0</mn><mo>&#x0003D;</mo><mi>c</mi></mrow></math>，无解。相容时无矛盾行，将自由变量全取零，回代得到一个特解 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。",
+          "把右端改为零。主元有 <math><mrow><mi>r</mi></mrow></math> 个，自由变量有 <math><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></math> 个。依次令其中一个自由变量为 1、其余为 0，回代得到 <math><mrow><msub><mi>&#x003BE;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BE;</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msub></mrow></math>。它们的自由分量构成单位阵，因此线性无关，任意齐次解都能由它们线性表示。",
+          "若 <math><mrow><mi>x</mi></mrow></math> 是任意解，则 <math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x02212;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>，故 <math><mrow><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 是这些基础解向量的线性组合。反过来，<math><mrow><mi>A</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><msub><mi>&#x003BE;</mi><mi>j</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>r</mi></mrow></msubsup><msub><mi>k</mi><mi>j</mi></msub><mspace width=\"0.167em\" /><mn>0</mn><mo>&#x0003D;</mo><mi>b</mi></mrow></math>，所以这就是全部解。",
+          "若 <math><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math>，无自由变量，通解只剩 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。若 <math><mrow><mi>r</mi><mo>&#x0003C;</mo><mi>n</mi></mrow></math>，则 <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> 与 <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003BE;</mi><mn>1</mn></msub></mrow></math> 是两个不同的解。故在相容的前提下，解唯一当且仅当列满秩。",
+          "例如 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math>，令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 得特解 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。在 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> 中令 <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，得基础解向量 <math><mrow><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。所以通解为 <math><mrow><mi>x</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup><mo>&#x0002B;</mo><mi>k</mi><mo stretchy=\"false\">&#x00028;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mi>T</mi></msup></mrow></math>。"
         ],
         "sec": "一 填空题",
         "label": "3",
         "pts": 3,
         "page": "2",
         "type": "填空",
-        "cat": "广义逆与满秩分解",
-        "link": "6-9",
-        "summary": "满秩分解 A=FG 中 F 列满秩、G 行满秩，此时 A⁺=G⁺F⁺。可用四个 Penrose 方程检查，减号逆仅要求第一式。",
-        "ref": "历年卷分析 · 第 9 页"
+        "cat": "像与核",
+        "link": "2-6",
+        "summary": "相容就是有解，零解也算。<math><mrow><mi>b</mi><mo>&#x02208;</mo><mi>R</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 决定是否有解。<math><mrow><mi>N</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math> 给出从一个特解出发还能沿哪些方向变化。通解就是一个特解加上齐次方程的全部解。",
+        "ref": "第二章 · 线性映射与线性变换 · 第 6 页"
       },
       {
         "topic": "复矩阵范数",
