@@ -4,7 +4,7 @@
 // Read the existing per-mode stores. Only a new attempt archives the old grade.
 const practiceLog = (() => {
   const get=id=>document.getElementById(id);
-  const labels={daily:'日常练习',mixed:'综合刷题',paper:'历年试卷'};
+  const labels={daily:'日常练习',mixed:'综合刷题',paper:'历年试卷',mock:'模拟试卷'};
   const read=key=>{
     try{return JSON.parse(localStorage.getItem(key))||{}}
     catch{return {}}
@@ -58,7 +58,7 @@ const practiceLog = (() => {
         const id=exam.id+'/'+i;
         const item={exam,q};
         paperItems.set(id,item);
-        append('paper',id,item,answers[i]);
+        append(exam.mock?'mock':'paper',id,item,answers[i]);
       });
       if(rows.length>before)picker.add(new Option(exam.title,exam.id));
     }
@@ -73,7 +73,11 @@ const practiceLog = (() => {
     const list=get('history');
     function paint(){
       for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.log===mode));
-      picker.hidden=mode!=='paper'||picker.options.length===1;
+      for(const opt of picker.options){
+        opt.hidden=!!opt.value && !!matrixPapers.find(p=>p.id===opt.value)?.mock!==(mode==='mock');
+      }
+      if(picker.selectedOptions[0]?.hidden)picker.value='';
+      picker.hidden=!['paper','mock'].includes(mode)||![...picker.options].some(o=>o.value&&!o.hidden);
       const visible=rows.filter(r=>(mode==='all'||mode===r.source)&&(picker.hidden||!picker.value||r.paper===picker.value));
       const rated=visible.filter(r=>r.ok!=null);
       const pending=visible.length-rated.length;
@@ -388,7 +392,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     <div class="tools">
       <button id="mx-favs" aria-pressed="false">☆ 只看收藏</button>
       <select id="mx-topic" aria-label="综合知识点"><option value="">全部知识点</option></select>
-      <select id="mx-from" aria-label="题目来源"><option value="">全部来源</option><option>日常练习</option><option>历年试卷</option></select>
+      <select id="mx-from" aria-label="题目来源"><option value="">全部来源</option><option>日常练习</option><option>历年试卷</option><option>模拟试卷</option></select>
       <select id="mx-type" aria-label="综合题型"><option value="">全部题型</option><option>单选</option><option>多选</option><option>判断</option><option>填空</option><option>解答</option></select>
       <select id="mx-state" aria-label="综合作答状态"><option value="">全部状态</option><option>未完成</option><option>错题</option><option>已答对</option></select>
       <input type="search" id="mx-search" aria-label="搜索综合题库" placeholder="题干、知识点或年份">
@@ -439,7 +443,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   };
   function entry(q,p){
     const exam=p&&matrixPapers[p.n],cat=exam?q.cat:q.g,topic=cat+' '+q.topic;
-    const from=exam?'历年试卷':'日常练习';
+    const from=exam?.mock?'模拟试卷':exam?'历年试卷':'日常练习';
     const label=exam?exam.title+' · '+display(q):'雨X堂 · 日常第 '+q.num+' 题'+chapterLabel(q);
     const type=exam?(q.type==='选择'?'单选':q.type):q.t;
     const tags=new Set([cat==='线性空间与子空间'?'线性空间':cat]);
@@ -486,7 +490,8 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     el('shuffle').textContent=order.length?'恢复顺序':'随机练习';
     el('count').textContent='共 '+queue.length+' 题';
     const n=queue.filter(x=>!x.exam).length;
-    el('breakdown').textContent='日常 '+n+' 题　历年卷 '+(queue.length-n)+' 题';
+    const sims=queue.filter(x=>x.exam?.mock).length;
+    el('breakdown').textContent='日常 '+n+' 题　历年卷 '+(queue.length-n-sims)+' 题　模拟卷 '+sims+' 题';
     el('retry').hidden=!queue.some(x=>result(x)!=null&&!records[x.id].retry);
     if(!current())return;
     el('star').textContent=marked(current())?'★ 已收藏':'☆ 收藏';
@@ -513,7 +518,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
       queue.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
     }
     el('empty').hidden=!!queue.length;el('split').hidden=!queue.length;
-    el('empty').textContent=fav&&!pool.some(marked)?'还没有收藏。点击日常练习、历年试卷或综合刷题中的 ☆ 即可加入。':'没有匹配的题目，请调整条件或重置筛选。';
+    el('empty').textContent=fav&&!pool.some(marked)?'还没有收藏。点击日常练习、历年试卷、模拟试卷或综合刷题中的 ☆ 即可加入。':'没有匹配的题目，请调整条件或重置筛选。';
     el('grid').replaceChildren(...queue.map((x,i)=>{
       const b=document.createElement('button');b.textContent=i+1;b.title=x.label;
       b.setAttribute('aria-label',(i+1)+' · '+x.label);courseFit.tile(b,x.id);b.onclick=()=>go(i);return b;
@@ -609,7 +614,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
           rate.append(b);
         }
       }
-      if(exam&&local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),exam,exam.items.indexOf(q));
+      if(exam&&!exam.mock&&local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),exam,exam.items.indexOf(q));
       const next=document.createElement('button');
       next.textContent=idx+1<queue.length?'下一题 →':'返回首题';next.className='solid';
       next.onclick=()=>go((idx+1)%queue.length);solution.append(next);
@@ -685,8 +690,10 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   const modes=document.createElement('div'), desk=document.createElement('div');
   modes.id='paperModes'; desk.id='paperDesk'; desk.hidden=true;
   main.before(modes,desk);
-  modes.innerHTML='<button>日常练习</button><button>综合刷题</button><button>历年试卷</button>';
-  const [normal,mixed,exams]=modes.children;
+  modes.innerHTML='<button>日常练习</button><button>综合刷题</button><button>历年试卷</button><button>模拟试卷</button>';
+  const [normal,mixed,exams,mocks]=modes.children;
+  const route=p=>(p.mock?'#mocks/':'#papers/')+p.id;
+  let mockMode=false,group=[];
   const el=id=>desk.querySelector('#paper-'+id);
   const local=location.protocol==='file:';
   let paper,store,key,pos,showSolution=false;
@@ -772,22 +779,32 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
       <div><button id="paper-clear" class="reset">清空本卷作答，保留收藏</button></div>
     </div></div>`;
   const section=label=>{const opt=document.createElement('optgroup');opt.label=label;el('choose').append(opt);return opt};
-  const formal=section('历年期末卷'),extra=section('补充练习 · 异题、回忆、模拟与大作业');
   const ordered=['26jan','25s','2024-25-A','23comp','23s','21d','20d','21jan','20jan','19d','19b','18b','18d','18s','17b','17d','16b','13a','12a','11a','11b','10a','10b8','10b6','09b','08a','08b','07b','06a','05a'];
   const extras=new Set(['compvar','mock','24memory','project22','project20']);
   const orderedIds=[...new Set([...ordered,...extras,...matrixPapers.map(p=>p.id)])];
-  for(const id of orderedIds){
-    const i=matrixPapers.findIndex(p=>p.id===id);
-    if(i!==-1)(extras.has(id)?extra:formal).append(new Option(matrixPapers[i].title,i));
+  function chooseGroup(mock){
+    mockMode=mock;
+    group=all.filter(x=>!!matrixPapers[x.n].mock===mock);
+    el('choose').replaceChildren();
+    el('choose').setAttribute('aria-label',mock?'选择模拟试卷':'选择历年试卷');
+    const formal=section(mock?'原创模拟卷':'历年期末卷');
+    const extra=mock?null:section('补充练习 · 异题、回忆、模拟与大作业');
+    for(const id of orderedIds){
+      const i=matrixPapers.findIndex(p=>p.id===id);
+      if(i<0||!!matrixPapers[i].mock!==mock)continue;
+      (extras.has(id)?extra:formal).append(new Option(matrixPapers[i].title,i));
+    }
+    el('concept').replaceChildren(new Option('全部知识点',''));
+    for(const cat of [...new Set(group.map(x=>x.q.cat))].sort((a,b)=>a.localeCompare(b,'zh-CN')))
+      el('concept').add(new Option(cat));
+    whole();
   }
-  for(const cat of ['全部知识点',...Array.from(new Set(all.map(x=>x.q.cat))).sort((a,b)=>a.localeCompare(b,'zh-CN'))])
-    el('concept').add(new Option(cat,cat==='全部知识点'?'':cat));
   const fitPicker=courseFit.picker('paper-fit',el('concept'));
   function filtered(){return el('scope').selectedIndex!==0 || !!el('concept').value || !!fitPicker.value}
   function refreshList(){
     const s=el('scope').selectedIndex,cat=el('concept').value;
-    matches=all.filter(x=>courseFit.accepts(x.id,fitPicker.value)&&(s>=2||x.n===paperIndex)&&(!(s%2)||bookmarks.has(x.id))&&(!cat||cat===x.q.cat));
-    el('found').textContent=matches.length+' 题 · 已收藏 '+bookmarks.size+' 题';
+    matches=group.filter(x=>courseFit.accepts(x.id,fitPicker.value)&&(s>=2||x.n===paperIndex)&&(!(s%2)||bookmarks.has(x.id))&&(!cat||cat===x.q.cat));
+    el('found').textContent=matches.length+' 题 · 已收藏 '+group.filter(x=>bookmarks.has(x.id)).length+' 题';
     el('all').hidden=!filtered();el('jump').hidden=!filtered()||!matches.length;
     el('jump').replaceChildren();
     if(filtered())for(const x of matches)el('jump').add(new Option(matrixPapers[x.n].title+' / '+display(x.q)+' / '+x.q.topic,x.id));
@@ -812,21 +829,23 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     save();applyFilter();
   };
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(store));localStorage.setItem(prefix+'stars',JSON.stringify([...bookmarks]));localStorage.setItem(prefix+'last',JSON.stringify(paper.id));el('warning').textContent=''}
+    try{localStorage.setItem(key,JSON.stringify(store));localStorage.setItem(prefix+'stars',JSON.stringify([...bookmarks]));localStorage.setItem(prefix+(mockMode?'lastMock':'last'),JSON.stringify(paper.id));el('warning').textContent=''}
     catch{el('warning').textContent='浏览器无法保存试卷记录，关闭页面后可能丢失本次作答。'}
   }
   function init(n,at,scroll=false){
     paperIndex=n;el('choose').value=String(n);
     paper=matrixPapers[n];
+    try{history.replaceState(null,'',route(paper))}catch{}
     key='matrix-buaa.paper.v1.'+paper.id;
     try{store=JSON.parse(localStorage.getItem(key))}catch{store=null}
     if(!store?.answers || !Number.isInteger(store.pos) || !paper.items[store.pos])store={pos:0,answers:{}};
     total=paper.items.reduce((s,q)=>s+q.pts,0);
     autoTotal=paper.items.reduce((s,q)=>s+(isAuto(q)?q.pts:0),0);
     el('notice').textContent=paper.note;
+    const bonus=paper.items.reduce((s,q)=>s+(q.bonus?q.pts:0),0);
     el('max').textContent=' / '+total+' 分';
     el('progress').max=paper.items.length;
-    el('info').textContent=paper.items.length+' 题 · '+total+' 分';
+    el('info').textContent=paper.items.length+' 题 · '+(bonus?'正卷 '+(total-bonus)+' 分 ＋ 附加 '+bonus+' 分':total+' 分');
     refreshList();
     el('map').innerHTML='';
     for(const g of new Set(paper.items.map(q=>q.sec))){
@@ -845,10 +864,11 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     go(at??store.pos,scroll);
   }
   function stats(){
-    let sum=0,count=0,tf=0;
+    let sum=0,count=0,tf=0,bonusScore=0,bonusMax=0;
     paper.items.forEach((q,i)=>{
       const a=store.answers[i]||{},b=el('q'+i);
       const scored=Number.isFinite(a.score);
+      if(q.bonus){bonusMax+=q.pts;if(scored)bonusScore+=a.score}
       if(scored){sum+=a.score;count++;if(isAuto(q))tf+=a.score}
       b.className=scored?(a.score===q.pts?'good':'miss'):(a.text?.trim()?'draft':'');
       b.setAttribute('aria-current',String(pos===i));b.classList.toggle('starred',bookmarks.has(itemKey(i)));
@@ -857,7 +877,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     el('count').textContent='已评 '+count+' / '+paper.items.length;
     el('status').textContent=count===paper.items.length?'全卷已评 · '+sum+' 分':'进度仅保存在本浏览器';
     el('progress').value=count;
-    el('breakdown').textContent='自动 '+tf+' / '+autoTotal+'　自评 '+(sum-tf)+' / '+(total-autoTotal);
+    el('breakdown').textContent=bonusMax?'正卷 '+(sum-bonusScore)+' / '+(total-bonusMax)+'　附加 '+bonusScore+' / '+bonusMax:'自动 '+tf+' / '+autoTotal+'　自评 '+(sum-tf)+' / '+(total-autoTotal);
     el('gap').disabled=count===paper.items.length;
   }
   function go(i,scroll=true){
@@ -920,7 +940,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
       const ref=(name,href)=>local?'<a target="_blank" rel="noopener" href="'+href+'">'+name+'</a>':name;
       const knowledgeIds=[q.link,...(q.more||[])];
       if(!paper.src && !q.link.startsWith('6-'))knowledgeIds.push('6-'+q.review);
-      const answer=paper.src==='北航矩阵论历年真题汇编 2004–2026'?ref(paper.src+' · 第 '+q.page+' 页','历年卷/北航矩阵论历年真题汇编2004-2026.pdf#page='+q.page):paper.id==='25s'?'试题第 '+q.page+' 页 · 随卷解答第 '+q.key+' 页':paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
+      const answer=paper.mock?paper.title+" · 原创练习":paper.src==='北航矩阵论历年真题汇编 2004–2026'?ref(paper.src+' · 第 '+q.page+' 页','历年卷/北航矩阵论历年真题汇编2004-2026.pdf#page='+q.page):paper.id==='25s'?'试题第 '+q.page+' 页 · 随卷解答第 '+q.key+' 页':paper.src==='V'?ref('历年真题汇编 · 第 '+q.page+' 页','矩阵论历年真题（2017-2023）VIP.pdf#page='+q.page):
         paper.src?paper.src+' · 第 '+q.page+' 页':ref('本卷答案第 '+q.key+' 页','历年卷/2024-2025矩阵理论I期末考试答案 (1).pdf#page='+String(q.key)[0]);
       solution.innerHTML=`<div class="why"><div class="result ${cls}">${desc}<strong>参考答案</strong>　${q.a}</div>
         <div id="paper-rating" class="line"></div>
@@ -929,7 +949,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
         <small>题源 · ${answer}</small><button id="paper-related">跨卷练习 · ${q.cat}</button></div>`;
       knowledge.attach(solution.querySelector('.theory'),knowledgeIds,local?sources:null);
       el('related').onclick=()=>{el('scope').selectedIndex=2;el('concept').value=q.cat;applyFilter();window.scrollTo(0,0)};
-      if(local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),paper,pos);
+      if(!paper.mock&&local&&typeof attachOriginalPages==='function')attachOriginalPages(solution.querySelector('.why'),paper,pos);
       if(!tf){
         const r=el('rating');r.style.marginTop='16px';
         const s=document.createElement('select');s.setAttribute('aria-label','本题自评分');
@@ -947,7 +967,7 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   }
   el('choose').onchange=()=>{
     whole();init(Number(el('choose').value));
-    try{history.replaceState(null,'','#papers/'+paper.id)}catch{}
+
   };
   const move=delta=>visit(matches[matches.findIndex(x=>x.id===itemKey(pos))+delta]);
   el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
@@ -980,18 +1000,25 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
   function switchMode(){
     const alias=oldTarget(location.hash.slice('#papers/'.length));
     if(alias)try{history.replaceState(null,'','#papers/'+alias.split('/')[0])}catch{}
-    const target=matrixPapers.findIndex(p=>'#papers/'+p.id===location.hash);
-    const mix=location.hash==='#mixed',exam=location.hash==='#papers'||target>=0;
+    const target=matrixPapers.findIndex(p=>route(p)===location.hash);
+    const mock=location.hash==='#mocks'||!!matrixPapers[target]?.mock;
+    const mix=location.hash==='#mixed',exam=mock||location.hash==='#papers'||target>=0;
     document.body.classList.toggle('paperOpen',mix||exam);
     desk.hidden=!mix&&!exam;
     examView.hidden=!exam;mixedView.hidden=!mix;
     normal.setAttribute('aria-pressed',String(desk.hidden));
-    exams.setAttribute('aria-pressed',String(exam));
+    exams.setAttribute('aria-pressed',String(exam&&!mock));
+    mocks.setAttribute('aria-pressed',String(mock));
     mixed.setAttribute('aria-pressed',String(mix));
     if(mix)openMixed();
     if(exam){
-      if(target>=0&&(!paper||target!==paperIndex)){whole();init(target)}
-      else if(!paper)init(Math.max(0,matrixPapers.findIndex(p=>p.id===read('last','26jan'))));
+      if(!paper||mock!==mockMode){
+        chooseGroup(mock);
+        const last=read(mock?'lastMock':'last',mock?'sim-a':'26jan');
+        const saved=matrixPapers.findIndex(p=>p.id===last&&!!p.mock===mock);
+        init(target>=0?target:saved>=0?saved:group[0].n);
+      }
+      else if(target>=0&&target!==paperIndex){whole();init(target)}
       else {applyFilter();fit()}
     }
     if(desk.hidden && cur){
@@ -1001,8 +1028,8 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     window.scrollTo(0,0);
   }
   if(!local)practiceLog.navigate=(mode,id,alt)=>{
-    const target=mode==='paper'?all.find(x=>x.id===id):null;
-    const hash=target?'#papers/'+matrixPapers[target.n].id:mode==='mixed'?'#mixed':'#practice';
+    const target=(mode==='paper'||mode==='mock')?all.find(x=>x.id===id):null;
+    const hash=target?route(matrixPapers[target.n]):mode==='mixed'?'#mixed':'#practice';
     if(location.hash!==hash)history.pushState(null,'',hash);
     switchMode();
     if(target){whole();visit(target)}
@@ -1010,7 +1037,8 @@ function createMixed(view,{all,display,bookmarks,saveStars}){
     else jump(id,alt);
   };
   normal.onclick=()=>{location.hash=chapterOnly()?'chapter'+chapterOnly():'practice'};
-  exams.onclick=()=>{if(examView.hidden)location.hash='papers'};
+  exams.onclick=()=>{if(examView.hidden||mockMode)location.hash='papers'};
+  mocks.onclick=()=>{if(examView.hidden||!mockMode)location.hash='mocks'};
   mixed.onclick=()=>{location.hash='mixed'};
   window.addEventListener('hashchange',switchMode);
   document.addEventListener('keydown',e=>{

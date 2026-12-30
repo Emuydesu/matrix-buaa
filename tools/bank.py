@@ -82,6 +82,19 @@ def load_bank():
         if paper['id'] in paper_ids or not paper['items']:
             raise ValueError(paper['id'])
         paper_ids.add(paper['id'])
+        if paper.get('mock'):
+            items = paper['items']
+            bonus = [q for q in items if q.get('bonus')]
+            if not (1 <= len(bonus) <= 3 and sum(q['pts'] for q in bonus) == 20
+                    and sum(q['pts'] for q in items) == 120):
+                raise ValueError(f"{paper['id']} 须有 100 分正卷和 20 分附加题")
+            for q in items:
+                if not q.get('summary') or not q.get('link') or q['pts'] <= 0:
+                    raise ValueError(f"{paper['id']} 缺知识点或有效分值")
+                if q['type'] == '解答':
+                    marks = re.findall(r'（(\d+) 分）', ''.join(q['steps']))
+                    if sum(map(int, marks)) != q['pts']:
+                        raise ValueError(f"{paper['id']} {q['topic']} 分步评分与总分不一致")
         for i,q in enumerate(paper['items']):
             if not q['q'] or not q['a'] or not q['steps']:
                 raise ValueError((paper['id'], i))
